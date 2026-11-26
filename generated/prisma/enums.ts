@@ -140,6 +140,35 @@ export const PaymentProvider = {
 export type PaymentProvider = (typeof PaymentProvider)[keyof typeof PaymentProvider]
 
 
+export const CreditTransactionType = {
+  ALLOWANCE_GRANT: 'ALLOWANCE_GRANT',
+  PURCHASE: 'PURCHASE',
+  DEDUCTION_SCHEDULED_CALL: 'DEDUCTION_SCHEDULED_CALL',
+  REFUND: 'REFUND'
+} as const
+
+export type CreditTransactionType = (typeof CreditTransactionType)[keyof typeof CreditTransactionType]
+
+
+export const RelocationSource = {
+  JOB_POST: 'JOB_POST',
+  MESSAGE: 'MESSAGE',
+  INTERVIEW_REQUEST: 'INTERVIEW_REQUEST',
+  OFFER: 'OFFER'
+} as const
+
+export type RelocationSource = (typeof RelocationSource)[keyof typeof RelocationSource]
+
+
+export const RelocationInquiryStatus = {
+  OPEN: 'OPEN',
+  CONTACTED: 'CONTACTED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type RelocationInquiryStatus = (typeof RelocationInquiryStatus)[keyof typeof RelocationInquiryStatus]
+
+
 export const EmploymentType = {
   FULL_TIME: 'FULL_TIME',
   PART_TIME: 'PART_TIME',

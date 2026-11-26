@@ -8,6 +8,7 @@ import { audit } from "@/lib/audit";
 import { notifyAdmins } from "@/lib/notifications";
 import { employerBlockReason } from "@/lib/employer";
 import { jobSchema } from "@/lib/validation/job";
+import { detectRelocationIntent, routeToEnterpriseDesk, RELOCATION_PROMPT } from "@/lib/relocation";
 import { zodFieldErrors, type FormState } from "@/lib/forms";
 import type { EmploymentType } from "@/generated/prisma/client";
 
@@ -35,6 +36,11 @@ export async function createJob(_prev: FormState, formData: FormData): Promise<F
   if (!parsed.success) return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
   const data = parsed.data;
 
+  // US-5.1 — an overseas relocation post is held as a draft and routed to the
+  // Enterprise Placement Desk rather than entering the standard review queue.
+  const relocation = detectRelocationIntent(data.title, data.description);
+  const routed = relocation.flagged;
+
   const job = await prisma.job.create({
     data: {
       employerId: employer!.id,
@@ -49,7 +55,8 @@ export async function createJob(_prev: FormState, formData: FormData): Promise<F
       salaryCurrency: data.salaryCurrency,
       backgroundCheckRequired: data.backgroundCheckRequired,
       visibility: data.visibility,
-      status: "PENDING_REVIEW",
+      status: routed ? "DRAFT" : "PENDING_REVIEW",
+      reviewNotes: routed ? "Held for the Enterprise Placement Desk (international relocation)." : null,
       careTypes: {
         create: data.careTypeIds.map((careTypeId) => ({ careTypeId })),
       },
@@ -57,6 +64,21 @@ export async function createJob(_prev: FormState, formData: FormData): Promise<F
   });
 
   await audit({ userId: user.id, action: "job.created", entityType: "Job", entityId: job.id });
+
+  if (relocation.flagged) {
+    await routeToEnterpriseDesk({
+      employerId: employer!.id,
+      userId: user.id,
+      employerName: employer!.orgName ?? employer!.contactName ?? user.name ?? "An employer",
+      source: "JOB_POST",
+      terms: relocation.terms,
+      excerpt: relocation.excerpt,
+      jobId: job.id,
+    });
+    revalidatePath("/employer/jobs");
+    return { ok: true, code: "RELOCATION_ROUTED", message: RELOCATION_PROMPT };
+  }
+
   await notifyAdmins({
     type: "job.review",
     title: "Job post awaiting review",

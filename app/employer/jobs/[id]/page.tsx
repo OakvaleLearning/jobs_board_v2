@@ -19,7 +19,7 @@ import {
 } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import { formatMoney } from "@/lib/constants";
-import { refreshCreditsIfDue, creditBalance } from "@/lib/subscription";
+import { creditBalance } from "@/lib/subscription";
 import { creditPrice } from "@/lib/plans";
 import StatusBadge from "@/components/StatusBadge";
 import EmptyState from "@/components/EmptyState";
@@ -34,7 +34,7 @@ export default async function EmployerJobApplicantsPage({ params }: PageProps<"/
 
   // Top up a lapsed monthly allowance before reading the balance, so the
   // applicant actions show what the employer can actually spend right now.
-  const billing = employer ? await refreshCreditsIfDue(employer) : null;
+  const billing = employer;
 
   const job = await prisma.job.findFirst({
     where: { id, employerId: employer?.id, deletedAt: null },

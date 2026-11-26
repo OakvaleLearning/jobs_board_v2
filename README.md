@@ -62,6 +62,27 @@ Built with **Next.js 16 (App Router)**, **Prisma 7 + PostgreSQL**, **Material UI
   stays explainable. Weights recompute automatically on each review, placement end, replacement, or
   resolved complaint.
 
+### PRD billing, oversight & guardrails (stage 4)
+- **Four payment rails** behind one interface (`lib/payments.ts`): Paystack / Flutterwave for NGN
+  accounts, Stripe / PayPal for USD/GBP/CAD. Each runs in simulation mode until its keys are set.
+- **Recurring plans** — Diaspora plans are Stripe subscriptions (Checkout, prorated tier changes,
+  Customer Portal for cards); Local plans recur through Paystack when `PAYSTACK_PLAN_*` codes are
+  set. A plan period only opens or extends on a settled payment; gateway-renewed plans get a 3-day
+  grace window for late webhooks. Employers can cancel auto-renewal from Billing.
+- **Webhooks** at `/api/v1/webhooks/{paystack,stripe,paypal,flutterwave}` — signature-verified,
+  idempotent, and re-verify charges with the gateway before granting anything.
+- **Interview credit ledger** (`interview_credits_ledger`) — every grant, purchase, deduction and
+  refund with the resulting balance and candidate; shown on the employer Billing page. A declined
+  virtual interview refunds its credit.
+- **Bounded video rooms** — Daily.co rooms that open 15 min before the slot and close 2 h after
+  (tightened when the worker confirms). Falls back to Jitsi without `DAILY_API_KEY`.
+- **WhatsApp care-log trigger** — caregivers get a WhatsApp link to the care-log form when a
+  workspace opens, and sponsors can request an update (Twilio).
+- **International Relocation Guardrail (Module 5)** — job posts, employer messages, interview
+  requests and offers that signal overseas relocation are held, no credit is spent, and the case
+  goes to the **Enterprise Placement Desk** (`/admin/relocation`), where staff can close it or
+  release a false positive back to the normal flow.
+
 ## Requirements
 
 - Node.js 20.9+ (tested on 24)

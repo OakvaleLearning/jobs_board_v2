@@ -9,6 +9,8 @@ import { applicationBlockReason } from "@/lib/worker";
 import { generatePlacementContracts } from "@/lib/contracts";
 import { issuePlacementInvoice } from "@/lib/billing";
 import { ensureCareLogWorkspace } from "@/lib/carelogs";
+import { ensureMeetingLink } from "@/lib/interviews";
+import { refundInterviewCredit } from "@/lib/subscription";
 import { guaranteeWindowEnds, cpdCycleMonths } from "@/lib/placement";
 import type { FormState } from "@/lib/forms";
 
@@ -62,12 +64,34 @@ export async function respondToInterview(interviewId: string, confirmedTime: str
   });
   if (!interview || interview.application.worker.userId !== user.id) return;
 
+  const confirmedAt = !decline && confirmedTime ? new Date(confirmedTime) : null;
+  const employerId = interview.application.job.employerId;
+  const ledgerCtx = { candidateId: interview.application.workerId, applicationId: interview.applicationId };
+
+  // Narrow the video room to the confirmed slot (bounded link, PRD §5.2).
+  let meetingUrl = interview.meetingUrl;
+  if (confirmedAt && interview.format === "VIDEO") {
+    meetingUrl = await ensureMeetingLink(interview.applicationId, [confirmedAt]).catch(
+      () => interview.meetingUrl,
+    );
+  }
+
   await prisma.interview.update({
     where: { id: interviewId },
     data: decline
       ? { status: "CANCELLED" }
-      : { status: "CONFIRMED", confirmedTime: confirmedTime ? new Date(confirmedTime) : null },
+      : { status: "CONFIRMED", confirmedTime: confirmedAt, meetingUrl },
   });
+
+  // A declined virtual interview never happened, so its credit goes back. The
+  // conditional update guarantees a double-submitted decline refunds once.
+  if (decline && interview.creditCharged) {
+    const { count } = await prisma.interview.updateMany({
+      where: { id: interviewId, creditCharged: true },
+      data: { creditCharged: false },
+    });
+    if (count > 0) await refundInterviewCredit(employerId, ledgerCtx);
+  }
   await audit({
     userId: user.id,
     action: decline ? "interview.declined" : "interview.confirmed",

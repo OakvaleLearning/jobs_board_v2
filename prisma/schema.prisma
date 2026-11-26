@@ -111,6 +111,28 @@ enum PaymentProvider {
   PAYPAL
 }
 
+// US-3.1 / PRD §4 — every movement of the interview credit balance.
+enum CreditTransactionType {
+  ALLOWANCE_GRANT
+  PURCHASE
+  DEDUCTION_SCHEDULED_CALL
+  REFUND
+}
+
+// US-5.1 — where a relocation intent was detected.
+enum RelocationSource {
+  JOB_POST
+  MESSAGE
+  INTERVIEW_REQUEST
+  OFFER
+}
+
+enum RelocationInquiryStatus {
+  OPEN
+  CONTACTED
+  CLOSED
+}
+
 enum EmploymentType {
   FULL_TIME
   PART_TIME
@@ -463,14 +485,26 @@ model EmployerProfile {
   // End of the paid period. Also the boundary at which the monthly interview
   // allowance is re-granted (see lib/subscription.ts).
   periodEnd          DateTime?
+  // True while a gateway-managed subscription (Stripe / Paystack plan) will
+  // renew on its own. Grants a short grace window past `periodEnd` so a
+  // renewal webhook that lands a little late never locks the employer out.
+  autoRenew          Boolean            @default(false)
+
+  // Gateway-side identifiers for recurring billing (PRD §4 / §5).
+  stripeCustomerId         String? @unique
+  stripeSubscriptionId     String? @unique
+  paystackSubscriptionCode String? @unique
+  paystackEmailToken       String?
 
   // --- Interview credits (US-3.1) ---
   // Two buckets, because they behave differently at a period boundary: the
   // monthly allowance is replaced, purchased credits carry over untouched.
   // Spendable balance is the sum; spending draws on the allowance first.
-  allowanceCredits Int       @default(0)
-  purchasedCredits Int       @default(0)
-  creditsGrantedAt DateTime?
+  allowanceCredits    Int                          @default(0)
+  purchasedCredits    Int                          @default(0)
+  creditsGrantedAt    DateTime?
+  creditLedger        InterviewCreditTransaction[]
+  relocationInquiries RelocationInquiry[]
 
   // Organization fields
   orgName   String?
@@ -910,22 +944,92 @@ model Invoice {
   currency Currency      @default(NGN)
   status   InvoiceStatus @default(ISSUED)
 
-  dueAt       DateTime?
-  paidAt      DateTime?
+  dueAt              DateTime?
+  paidAt             DateTime?
   // Legacy NGN placement-fee reference, kept so existing rows stay resolvable.
-  paystackRef String?
+  paystackRef        String?
   // Gateway-agnostic reference used by every new checkout (plans, credits).
-  provider    PaymentProvider?
-  providerRef String?
-  lineItems   Json?
+  provider           PaymentProvider?
+  providerRef        String?
+  lineItems          Json?
   // What this invoice buys, structurally — e.g. { kind: "PLAN_SUBSCRIPTION",
   // tier: "PREMIUM" } or { kind: "INTERVIEW_CREDIT", quantity: 3 }. Read at
   // fulfilment so a callback, a webhook and an admin replay all agree.
-  purchase    Json?
+  purchase           Json?
+  // The gateway's own id for the hosted checkout (Stripe Checkout Session,
+  // PayPal order). Distinct from `providerRef`, which is Oakvale's reference.
+  providerCheckoutId String?          @unique
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@index([employerId])
+}
+
+// ----------------------------------------------------------------------------
+// PRD §4 — interview_credits_ledger
+// ----------------------------------------------------------------------------
+
+/**
+ * One row per change to an employer's interview credit balance. The balance
+ * itself lives on EmployerProfile (allowance + purchased buckets); this is the
+ * auditable history behind it.
+ */
+model InterviewCreditTransaction {
+  id         String          @id @default(cuid())
+  employerId String
+  employer   EmployerProfile @relation(fields: [employerId], references: [id], onDelete: Cascade)
+
+  type             CreditTransactionType
+  // Signed change to the balance: -1 for a scheduled call, +5 for a grant.
+  delta            Int
+  remainingBalance Int
+  // Which bucket moved: "allowance" or "purchased".
+  bucket           String
+
+  candidateId   String?
+  applicationId String?
+  invoiceId     String?
+
+  createdAt DateTime @default(now())
+
+  @@index([employerId, createdAt])
+  @@map("interview_credits_ledger")
+}
+
+// ----------------------------------------------------------------------------
+// Module 5 — International Relocation Guardrail
+// ----------------------------------------------------------------------------
+
+/**
+ * US-5.1 — an interaction routed to the Enterprise Placement Desk because it
+ * signalled overseas relocation. The interaction itself (job post, message,
+ * interview request, offer) is held back and no interview credit is spent.
+ */
+model RelocationInquiry {
+  id         String          @id @default(cuid())
+  employerId String
+  employer   EmployerProfile @relation(fields: [employerId], references: [id], onDelete: Cascade)
+
+  source       RelocationSource
+  status       RelocationInquiryStatus @default(OPEN)
+  matchedTerms String[]
+  // The text that triggered the flag, kept so the desk can read it in context.
+  excerpt      String
+
+  jobId          String?
+  applicationId  String?
+  conversationId String?
+  workerId       String?
+
+  adminNotes  String?
+  handledById String?
+  handledAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
   @@index([employerId])
 }
 

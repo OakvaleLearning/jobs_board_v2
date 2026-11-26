@@ -6,7 +6,12 @@ import Stack from "@mui/material/Stack";
 import Alert from "@mui/material/Alert";
 import { requireRole } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
-import { getBillingProfile, subscriptionActive, creditBalance } from "@/lib/subscription";
+import {
+  getBillingProfile,
+  subscriptionActive,
+  creditBalance,
+  creditsUsedThisCycle,
+} from "@/lib/subscription";
 import { gatewayFor } from "@/lib/payments";
 import { creditPrice, planTierLabels } from "@/lib/plans";
 import StatusBadge from "@/components/StatusBadge";
@@ -15,11 +20,25 @@ import PayInvoiceButton from "@/components/employer/PayInvoiceButton";
 import BillingCallback from "@/components/employer/BillingCallback";
 import PlanCallback from "@/components/employer/PlanCallback";
 import BuyCreditsCard from "@/components/employer/BuyCreditsCard";
+import ManageSubscription from "@/components/employer/ManageSubscription";
+import Table from "@mui/material/Table";
+import TableHead from "@mui/material/TableHead";
+import TableBody from "@mui/material/TableBody";
+import TableRow from "@mui/material/TableRow";
+import TableCell from "@mui/material/TableCell";
+import type { CreditTransactionType } from "@/generated/prisma/client";
 import LinkButton from "@/components/LinkButton";
 import Grid from "@mui/material/Grid";
 import { PageTransition } from "@/components/motion";
 import { invoiceStatusMeta, invoiceTypeLabels, formatMoney, currencySymbols } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
+
+const ledgerLabels: Record<CreditTransactionType, string> = {
+  ALLOWANCE_GRANT: "Monthly allowance",
+  PURCHASE: "Credits purchased",
+  DEDUCTION_SCHEDULED_CALL: "Virtual interview scheduled",
+  REFUND: "Refund — interview cancelled",
+};
 
 export default async function EmployerBillingPage({ searchParams }: PageProps<"/employer/billing">) {
   const user = await requireRole("EMPLOYER");
@@ -30,6 +49,21 @@ export default async function EmployerBillingPage({ searchParams }: PageProps<"/
   const invoices = employer
     ? await prisma.invoice.findMany({ where: { employerId: employer.id }, orderBy: { createdAt: "desc" } })
     : [];
+
+  const ledger = employer
+    ? await prisma.interviewCreditTransaction.findMany({
+        where: { employerId: employer.id },
+        orderBy: { createdAt: "desc" },
+        take: 25,
+      })
+    : [];
+  const usedThisCycle = employer ? await creditsUsedThisCycle(employer) : 0;
+  const candidateIds = ledger.map((l) => l.candidateId).filter((id): id is string => Boolean(id));
+  const candidates = await prisma.workerProfile.findMany({
+    where: { id: { in: candidateIds } },
+    select: { id: true, user: { select: { name: true } } },
+  });
+  const candidateName = new Map(candidates.map((c) => [c.id, c.user.name]));
 
   const currency = employer?.currency ?? "NGN";
   const gateway = employer ? gatewayFor(employer.accountType, currency) : null;
@@ -74,7 +108,9 @@ export default async function EmployerBillingPage({ searchParams }: PageProps<"/
                     {employer.accountType === "DIASPORA_GLOBAL" ? "Diaspora Sponsor" : "Local Employer"}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                    Renews {formatDate(employer.periodEnd)} · billed in {currency}
+                    {employer.autoRenew ? "Renews automatically" : "Access until"}{" "}
+                    {formatDate(employer.periodEnd)} · billed in {currency} · {usedThisCycle}{" "}
+                    interview{usedThisCycle === 1 ? "" : "s"} used this cycle
                   </Typography>
                 </>
               ) : (
@@ -82,9 +118,21 @@ export default async function EmployerBillingPage({ searchParams }: PageProps<"/
                   You don&apos;t have an active subscription.
                 </Typography>
               )}
+              {employer?.subscriptionStatus === "PAST_DUE" && (
+                <Alert severity="warning" sx={{ mb: 2 }}>
+                  Your last renewal payment failed. Update your card to keep access.
+                </Alert>
+              )}
               <LinkButton href="/employer/plans" variant={planActive ? "outlined" : "contained"}>
                 {planActive ? "Manage plan" : "Choose a plan"}
               </LinkButton>
+              {employer && (
+                <ManageSubscription
+                  autoRenew={employer.autoRenew}
+                  hasCardOnFile={Boolean(employer.stripeCustomerId)}
+                  periodEndLabel={formatDate(employer.periodEnd)}
+                />
+              )}
             </CardContent>
           </Card>
         </Grid>
@@ -98,6 +146,42 @@ export default async function EmployerBillingPage({ searchParams }: PageProps<"/
           />
         </Grid>
       </Grid>
+
+      {ledger.length > 0 && (
+        <Card variant="outlined" sx={{ mb: 3 }}>
+          <CardContent sx={{ p: 3 }}>
+            <Typography variant="h6" gutterBottom>
+              Interview credit history
+            </Typography>
+            <Box sx={{ overflowX: "auto" }}>
+              <Table size="small">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Date</TableCell>
+                    <TableCell>Activity</TableCell>
+                    <TableCell>Candidate</TableCell>
+                    <TableCell align="right">Change</TableCell>
+                    <TableCell align="right">Balance</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {ledger.map((l) => (
+                    <TableRow key={l.id}>
+                      <TableCell>{formatDate(l.createdAt)}</TableCell>
+                      <TableCell>{ledgerLabels[l.type]}</TableCell>
+                      <TableCell>{(l.candidateId && candidateName.get(l.candidateId)) || "—"}</TableCell>
+                      <TableCell align="right" sx={{ color: l.delta < 0 ? "error.main" : "success.main", fontWeight: 600 }}>
+                        {l.delta > 0 ? `+${l.delta}` : l.delta}
+                      </TableCell>
+                      <TableCell align="right">{l.remainingBalance}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Box>
+          </CardContent>
+        </Card>
+      )}
 
       <Typography variant="h6" gutterBottom>
         Invoices

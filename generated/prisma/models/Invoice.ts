@@ -48,6 +48,7 @@ export type InvoiceMinAggregateOutputType = {
   paystackRef: string | null
   provider: $Enums.PaymentProvider | null
   providerRef: string | null
+  providerCheckoutId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +67,7 @@ export type InvoiceMaxAggregateOutputType = {
   paystackRef: string | null
   provider: $Enums.PaymentProvider | null
   providerRef: string | null
+  providerCheckoutId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -86,6 +88,7 @@ export type InvoiceCountAggregateOutputType = {
   providerRef: number
   lineItems: number
   purchase: number
+  providerCheckoutId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -114,6 +117,7 @@ export type InvoiceMinAggregateInputType = {
   paystackRef?: true
   provider?: true
   providerRef?: true
+  providerCheckoutId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -132,6 +136,7 @@ export type InvoiceMaxAggregateInputType = {
   paystackRef?: true
   provider?: true
   providerRef?: true
+  providerCheckoutId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -152,6 +157,7 @@ export type InvoiceCountAggregateInputType = {
   providerRef?: true
   lineItems?: true
   purchase?: true
+  providerCheckoutId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -259,6 +265,7 @@ export type InvoiceGroupByOutputType = {
   providerRef: string | null
   lineItems: runtime.JsonValue | null
   purchase: runtime.JsonValue | null
+  providerCheckoutId: string | null
   createdAt: Date
   updatedAt: Date
   _count: InvoiceCountAggregateOutputType | null
@@ -302,6 +309,7 @@ export type InvoiceWhereInput = {
   providerRef?: Prisma.StringNullableFilter<"Invoice"> | string | null
   lineItems?: Prisma.JsonNullableFilter<"Invoice">
   purchase?: Prisma.JsonNullableFilter<"Invoice">
+  providerCheckoutId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   employer?: Prisma.XOR<Prisma.EmployerProfileScalarRelationFilter, Prisma.EmployerProfileWhereInput>
@@ -324,6 +332,7 @@ export type InvoiceOrderByWithRelationInput = {
   providerRef?: Prisma.SortOrderInput | Prisma.SortOrder
   lineItems?: Prisma.SortOrderInput | Prisma.SortOrder
   purchase?: Prisma.SortOrderInput | Prisma.SortOrder
+  providerCheckoutId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   employer?: Prisma.EmployerProfileOrderByWithRelationInput
@@ -333,6 +342,7 @@ export type InvoiceOrderByWithRelationInput = {
 export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   number?: string
+  providerCheckoutId?: string
   AND?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
   OR?: Prisma.InvoiceWhereInput[]
   NOT?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
@@ -353,7 +363,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   employer?: Prisma.XOR<Prisma.EmployerProfileScalarRelationFilter, Prisma.EmployerProfileWhereInput>
   placement?: Prisma.XOR<Prisma.PlacementNullableScalarRelationFilter, Prisma.PlacementWhereInput> | null
-}, "id" | "number">
+}, "id" | "number" | "providerCheckoutId">
 
 export type InvoiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -371,6 +381,7 @@ export type InvoiceOrderByWithAggregationInput = {
   providerRef?: Prisma.SortOrderInput | Prisma.SortOrder
   lineItems?: Prisma.SortOrderInput | Prisma.SortOrder
   purchase?: Prisma.SortOrderInput | Prisma.SortOrder
+  providerCheckoutId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InvoiceCountOrderByAggregateInput
@@ -399,6 +410,7 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   providerRef?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   lineItems?: Prisma.JsonNullableWithAggregatesFilter<"Invoice">
   purchase?: Prisma.JsonNullableWithAggregatesFilter<"Invoice">
+  providerCheckoutId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
 }
@@ -417,6 +429,7 @@ export type InvoiceCreateInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   employer: Prisma.EmployerProfileCreateNestedOneWithoutInvoicesInput
@@ -439,6 +452,7 @@ export type InvoiceUncheckedCreateInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -457,6 +471,7 @@ export type InvoiceUpdateInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employer?: Prisma.EmployerProfileUpdateOneRequiredWithoutInvoicesNestedInput
@@ -479,6 +494,7 @@ export type InvoiceUncheckedUpdateInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -499,6 +515,7 @@ export type InvoiceCreateManyInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -517,6 +534,7 @@ export type InvoiceUpdateManyMutationInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -537,6 +555,7 @@ export type InvoiceUncheckedUpdateManyInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -567,6 +586,7 @@ export type InvoiceCountOrderByAggregateInput = {
   providerRef?: Prisma.SortOrder
   lineItems?: Prisma.SortOrder
   purchase?: Prisma.SortOrder
+  providerCheckoutId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -589,6 +609,7 @@ export type InvoiceMaxOrderByAggregateInput = {
   paystackRef?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   providerRef?: Prisma.SortOrder
+  providerCheckoutId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -607,6 +628,7 @@ export type InvoiceMinOrderByAggregateInput = {
   paystackRef?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   providerRef?: Prisma.SortOrder
+  providerCheckoutId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -725,6 +747,7 @@ export type InvoiceCreateWithoutEmployerInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   placement?: Prisma.PlacementCreateNestedOneWithoutInvoicesInput
@@ -745,6 +768,7 @@ export type InvoiceUncheckedCreateWithoutEmployerInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -794,6 +818,7 @@ export type InvoiceScalarWhereInput = {
   providerRef?: Prisma.StringNullableFilter<"Invoice"> | string | null
   lineItems?: Prisma.JsonNullableFilter<"Invoice">
   purchase?: Prisma.JsonNullableFilter<"Invoice">
+  providerCheckoutId?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
 }
@@ -812,6 +837,7 @@ export type InvoiceCreateWithoutPlacementInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   employer: Prisma.EmployerProfileCreateNestedOneWithoutInvoicesInput
@@ -832,6 +858,7 @@ export type InvoiceUncheckedCreateWithoutPlacementInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -877,6 +904,7 @@ export type InvoiceCreateManyEmployerInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -895,6 +923,7 @@ export type InvoiceUpdateWithoutEmployerInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   placement?: Prisma.PlacementUpdateOneWithoutInvoicesNestedInput
@@ -915,6 +944,7 @@ export type InvoiceUncheckedUpdateWithoutEmployerInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -934,6 +964,7 @@ export type InvoiceUncheckedUpdateManyWithoutEmployerInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -953,6 +984,7 @@ export type InvoiceCreateManyPlacementInput = {
   providerRef?: string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -971,6 +1003,7 @@ export type InvoiceUpdateWithoutPlacementInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employer?: Prisma.EmployerProfileUpdateOneRequiredWithoutInvoicesNestedInput
@@ -991,6 +1024,7 @@ export type InvoiceUncheckedUpdateWithoutPlacementInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1010,6 +1044,7 @@ export type InvoiceUncheckedUpdateManyWithoutPlacementInput = {
   providerRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   purchase?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  providerCheckoutId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1032,6 +1067,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   providerRef?: boolean
   lineItems?: boolean
   purchase?: boolean
+  providerCheckoutId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   employer?: boolean | Prisma.EmployerProfileDefaultArgs<ExtArgs>
@@ -1054,6 +1090,7 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   providerRef?: boolean
   lineItems?: boolean
   purchase?: boolean
+  providerCheckoutId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   employer?: boolean | Prisma.EmployerProfileDefaultArgs<ExtArgs>
@@ -1076,6 +1113,7 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   providerRef?: boolean
   lineItems?: boolean
   purchase?: boolean
+  providerCheckoutId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   employer?: boolean | Prisma.EmployerProfileDefaultArgs<ExtArgs>
@@ -1098,11 +1136,12 @@ export type InvoiceSelectScalar = {
   providerRef?: boolean
   lineItems?: boolean
   purchase?: boolean
+  providerCheckoutId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "employerId" | "placementId" | "type" | "amount" | "currency" | "status" | "dueAt" | "paidAt" | "paystackRef" | "provider" | "providerRef" | "lineItems" | "purchase" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "number" | "employerId" | "placementId" | "type" | "amount" | "currency" | "status" | "dueAt" | "paidAt" | "paystackRef" | "provider" | "providerRef" | "lineItems" | "purchase" | "providerCheckoutId" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employer?: boolean | Prisma.EmployerProfileDefaultArgs<ExtArgs>
   placement?: boolean | Prisma.Invoice$placementArgs<ExtArgs>
@@ -1138,6 +1177,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     providerRef: string | null
     lineItems: runtime.JsonValue | null
     purchase: runtime.JsonValue | null
+    providerCheckoutId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["invoice"]>
@@ -1580,6 +1620,7 @@ export interface InvoiceFieldRefs {
   readonly providerRef: Prisma.FieldRef<"Invoice", 'String'>
   readonly lineItems: Prisma.FieldRef<"Invoice", 'Json'>
   readonly purchase: Prisma.FieldRef<"Invoice", 'Json'>
+  readonly providerCheckoutId: Prisma.FieldRef<"Invoice", 'String'>
   readonly createdAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Invoice", 'DateTime'>
 }

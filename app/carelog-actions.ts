@@ -6,7 +6,8 @@ import { requireRole } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notifications";
-import { sendCareLogDigest } from "@/lib/carelogs";
+import { sendCareLogDigest, nudgeCaregiver } from "@/lib/carelogs";
+import { canUseCareOversight } from "@/lib/subscription";
 import { invalidForm, type FormState } from "@/lib/forms";
 
 /**
@@ -141,4 +142,22 @@ export async function submitCareLog(_prev: FormState, formData: FormData): Promi
   revalidatePath("/worker/care-logs");
   revalidatePath(`/employer/care-logs/${workspace.id}`);
   return { ok: true, message: "Care log submitted. Your sponsor has been notified." };
+}
+
+/** Sponsor asks their caregiver for a fresh update (in-app + WhatsApp). */
+export async function requestCareUpdate(workspaceId: string): Promise<{ ok: boolean; message: string }> {
+  const user = await requireRole("EMPLOYER");
+  const employer = await prisma.employerProfile.findUnique({ where: { userId: user.id } });
+  if (!canUseCareOversight(employer)) {
+    return { ok: false, message: "Remote Care Oversight isn't included in your plan." };
+  }
+  const workspace = await prisma.careLogWorkspace.findFirst({
+    where: { id: workspaceId, placement: { employerId: employer!.id } },
+  });
+  if (!workspace) return { ok: false, message: "Care log not found." };
+
+  const sent = await nudgeCaregiver(workspace.id, user.id);
+  return sent
+    ? { ok: true, message: "Your caregiver has been asked for an update." }
+    : { ok: false, message: "An update was requested recently — try again in a few hours." };
 }

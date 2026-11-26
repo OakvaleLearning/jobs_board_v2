@@ -67,7 +67,9 @@ export default function JobForm({
           <Grid container spacing={2.5}>
             {state.message && (
               <Grid size={12}>
-                <Alert severity="error">{state.message}</Alert>
+                <Alert severity={state.code === "RELOCATION_ROUTED" ? "info" : "error"}>
+                  {state.message}
+                </Alert>
               </Grid>
             )}
 

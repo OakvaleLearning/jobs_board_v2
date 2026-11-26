@@ -3,7 +3,9 @@ import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notifications";
 import { planFor, planTierLabels } from "@/lib/plans";
 import { activatePlan, grantInterviewCredits } from "@/lib/subscription";
-import type { PlanTier } from "@/generated/prisma/client";
+import { nextInvoiceNumber } from "@/lib/billing";
+import { gatewayByProvider, type VerifyResult } from "@/lib/payments";
+import type { Currency, Invoice, PaymentProvider, PlanTier } from "@/generated/prisma/client";
 
 /**
  * Applies what a settled platform invoice bought.
@@ -43,7 +45,11 @@ export function readPurchase(value: unknown): Purchase {
  * Marks a platform invoice paid and grants what it bought. Idempotent — a
  * gateway callback and its webhook may both arrive for the same reference.
  */
-export async function fulfilInvoice(invoiceId: string, reference: string) {
+export async function fulfilInvoice(
+  invoiceId: string,
+  reference: string,
+  recurring?: VerifyResult["recurring"],
+) {
   const invoice = await prisma.invoice.findUnique({
     where: { id: invoiceId },
     include: { employer: true },
@@ -61,7 +67,23 @@ export async function fulfilInvoice(invoiceId: string, reference: string) {
   const purchase = readPurchase(invoice.purchase);
 
   if (invoice.type === "PLAN_SUBSCRIPTION" && purchase.kind === "PLAN_SUBSCRIPTION") {
-    await activatePlan(invoice.employerId, purchase.tier);
+    if (recurring) {
+      // Stripe subscription: remember it so renewals and cancellations from
+      // the webhook can find this employer.
+      await prisma.employerProfile.update({
+        where: { id: invoice.employerId },
+        data: {
+          stripeSubscriptionId: recurring.subscriptionId,
+          stripeCustomerId: recurring.customerId,
+        },
+      });
+    }
+    await activatePlan(invoice.employerId, purchase.tier, {
+      periodEnd: recurring?.periodEnd,
+      // Paystack recurring plans flip this on when `subscription.create` lands.
+      autoRenew: recurring ? true : undefined,
+      invoiceId,
+    });
     const plan = planFor(invoice.employer.accountType, purchase.tier);
     const allowance = plan.features.interviewsPerMonth;
     await notify({
@@ -75,7 +97,7 @@ export async function fulfilInvoice(invoiceId: string, reference: string) {
       email: true,
     });
   } else if (invoice.type === "INTERVIEW_CREDIT" && purchase.kind === "INTERVIEW_CREDIT") {
-    await grantInterviewCredits(invoice.employerId, purchase.quantity);
+    await grantInterviewCredits(invoice.employerId, purchase.quantity, { invoiceId });
     await notify({
       userId: invoice.employer.userId,
       type: "credits.added",
@@ -92,5 +114,112 @@ export async function fulfilInvoice(invoiceId: string, reference: string) {
     entityType: "Invoice",
     entityId: invoiceId,
     meta: { reference, type: invoice.type },
+  });
+}
+
+/**
+ * Confirms an invoice's checkout with its gateway and fulfils it if paid.
+ * The single entry point for the post-redirect callback and every webhook.
+ * Returns true when the invoice is (now) paid.
+ */
+export async function settleInvoice(invoice: Invoice): Promise<boolean> {
+  if (invoice.status === "PAID") return true;
+  if (!invoice.provider || !invoice.providerRef) return false;
+
+  const result = await gatewayByProvider(invoice.provider).verify({
+    reference: invoice.providerRef,
+    checkoutId: invoice.providerCheckoutId,
+    amount: invoice.amount,
+    currency: invoice.currency,
+  });
+  if (!result.paid) return false;
+
+  await fulfilInvoice(invoice.id, invoice.providerRef, result.recurring);
+  return true;
+}
+
+/**
+ * Records a gateway-initiated renewal (a recurring charge Oakvale didn't start)
+ * as a paid invoice and opens the next period. Idempotent on `gatewayRef`, so a
+ * redelivered webhook is a no-op.
+ */
+export async function recordRenewal(args: {
+  employerId: string;
+  tier: PlanTier;
+  provider: PaymentProvider;
+  gatewayRef: string;
+  amount: number;
+  currency: Currency;
+  periodEnd?: Date;
+  /**
+   * False records the charge without opening a new period — e.g. a proration
+   * invoice for a mid-period upgrade.
+   */
+  activate?: boolean;
+  description?: string;
+}) {
+  const existing = await prisma.invoice.findUnique({
+    where: { providerCheckoutId: args.gatewayRef },
+  });
+  if (existing) return;
+
+  const now = new Date();
+  let invoice: Invoice | null = null;
+  // Invoice numbers are count-based, so a concurrent insert can collide on
+  // `number`; retry a few times. A collision on `providerCheckoutId` means the
+  // same event was delivered twice — stop.
+  for (let attempt = 0; attempt < 3 && !invoice; attempt++) {
+    try {
+      invoice = await prisma.invoice.create({
+        data: {
+          number: await nextInvoiceNumber(),
+          employerId: args.employerId,
+          type: "PLAN_SUBSCRIPTION",
+          amount: args.amount,
+          currency: args.currency,
+          status: "PAID",
+          dueAt: now,
+          paidAt: now,
+          provider: args.provider,
+          providerRef: args.gatewayRef,
+          providerCheckoutId: args.gatewayRef,
+          lineItems: [
+            {
+              description:
+                args.description ?? `${planTierLabels[args.tier]} plan — monthly renewal`,
+              amount: args.amount,
+            },
+          ],
+          purchase: { kind: "PLAN_SUBSCRIPTION", tier: args.tier },
+        },
+      });
+    } catch (e) {
+      if ((e as { code?: string }).code !== "P2002") throw e;
+      const dup = await prisma.invoice.findUnique({ where: { providerCheckoutId: args.gatewayRef } });
+      if (dup) return;
+    }
+  }
+  if (!invoice) throw new Error("Could not allocate an invoice number for the renewal.");
+  if (args.activate === false) return;
+
+  const employer = await activatePlan(args.employerId, args.tier, {
+    periodEnd: args.periodEnd,
+    autoRenew: true,
+    invoiceId: invoice.id,
+  });
+  if (employer) {
+    await notify({
+      userId: employer.userId,
+      type: "subscription.renewed",
+      title: "Subscription renewed",
+      body: `Your ${planTierLabels[args.tier]} plan renewed and your interview allowance has been reset.`,
+      link: "/employer/billing",
+    });
+  }
+  await audit({
+    action: "subscription.renewed",
+    entityType: "Invoice",
+    entityId: invoice.id,
+    meta: { provider: args.provider, gatewayRef: args.gatewayRef },
   });
 }

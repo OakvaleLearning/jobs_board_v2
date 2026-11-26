@@ -4,11 +4,20 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { nextInvoiceNumber } from "@/lib/billing";
-import { gatewayFor, gatewayByProvider } from "@/lib/payments";
+import { audit } from "@/lib/audit";
+import { gatewayFor, type CheckoutPurchase } from "@/lib/payments";
 import { planPrice, planTierLabels, creditPrice } from "@/lib/plans";
-import { fulfilInvoice, MAX_CREDITS_PER_PURCHASE } from "@/lib/fulfilment";
+import { fulfilInvoice, settleInvoice, MAX_CREDITS_PER_PURCHASE } from "@/lib/fulfilment";
+import { subscriptionActive } from "@/lib/subscription";
+import {
+  stripeConfigured,
+  changeSubscriptionTier,
+  setCancelAtPeriodEnd,
+  billingPortalUrl,
+} from "@/lib/stripe";
+import { disableSubscription, paystackConfigured } from "@/lib/paystack";
 import { formatMoney } from "@/lib/constants";
-import type { PlanTier, Invoice, AccountType, Currency } from "@/generated/prisma/client";
+import type { PlanTier, Invoice, EmployerProfile } from "@/generated/prisma/client";
 
 /**
  * Checkout for plan subscriptions and add-on interview credits (US-1.1, US-3.1).
@@ -19,7 +28,7 @@ import type { PlanTier, Invoice, AccountType, Currency } from "@/generated/prism
  * immediately in simulation mode so the flow stays testable end to end.
  */
 
-export type CheckoutResponse = { url?: string; done?: boolean; error?: string };
+export type CheckoutResponse = { url?: string; done?: boolean; error?: string; notice?: string };
 
 const PLAN_TIERS: PlanTier[] = ["STANDARD", "PREMIUM"];
 
@@ -38,6 +47,31 @@ export async function subscribeToPlan(tier: string): Promise<CheckoutResponse> {
     amount = planPrice(employer.accountType, planTier, employer.currency);
   } catch {
     return { error: `This plan is not available in ${employer.currency}.` };
+  }
+
+  // A live Stripe subscription is changed in place — never a second one.
+  if (employer.stripeSubscriptionId && stripeConfigured() && subscriptionActive(employer)) {
+    if (employer.planTier === planTier && employer.autoRenew) {
+      return { error: "You're already on this plan and it renews automatically." };
+    }
+    try {
+      // Prorated; the webhook (`customer.subscription.updated`) applies the
+      // new tier and allowance once Stripe confirms.
+      await changeSubscriptionTier(employer.stripeSubscriptionId, planTier, employer.currency);
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : "Could not change your plan." };
+    }
+    await audit({
+      userId: user.id,
+      action: "subscription.tier_change_requested",
+      entityType: "EmployerProfile",
+      entityId: employer.id,
+      meta: { from: employer.planTier, to: planTier },
+    });
+    return {
+      done: true,
+      notice: `Switching to ${planTierLabels[planTier]}. The prorated difference is charged to your card on file and the new plan applies as soon as Stripe confirms.`,
+    };
   }
 
   const invoice = await prisma.invoice.create({
@@ -62,8 +96,8 @@ export async function subscribeToPlan(tier: string): Promise<CheckoutResponse> {
 
   return startCheckout(invoice, employer, user.email!, {
     description: `Oakvale ${planTierLabels[planTier]} subscription`,
-    metadata: { kind: "PLAN_SUBSCRIPTION", tier: planTier },
-    callbackPath: `/employer/plans?reference=`,
+    purchase: { kind: "PLAN_SUBSCRIPTION", tier: planTier },
+    returnPath: "/employer/plans",
   });
 }
 
@@ -103,17 +137,17 @@ export async function buyInterviewCredits(quantity: number): Promise<CheckoutRes
 
   return startCheckout(invoice, employer, user.email!, {
     description: `Oakvale interview credits ×${qty}`,
-    metadata: { kind: "INTERVIEW_CREDIT", quantity: qty },
-    callbackPath: `/employer/billing?reference=`,
+    purchase: { kind: "INTERVIEW_CREDIT", quantity: qty, unitAmount: unit },
+    returnPath: "/employer/billing",
   });
 }
 
 /** Shared gateway hand-off: redirect for live gateways, fulfil for simulated. */
 async function startCheckout(
   invoice: Invoice,
-  employer: { id: string; accountType: AccountType; currency: Currency },
+  employer: EmployerProfile,
   email: string,
-  opts: { description: string; metadata: Record<string, unknown>; callbackPath: string },
+  opts: { description: string; purchase: CheckoutPurchase; returnPath: string },
 ): Promise<CheckoutResponse> {
   const gateway = gatewayFor(employer.accountType, employer.currency);
   const reference = `${invoice.number}-${Date.now()}`;
@@ -125,16 +159,27 @@ async function startCheckout(
 
   try {
     const result = await gateway.checkout({
+      employerId: employer.id,
+      invoiceId: invoice.id,
       email,
       amount: invoice.amount,
       currency: invoice.currency,
       reference,
-      callbackPath: `${opts.callbackPath}${reference}`,
+      callbackPath: `${opts.returnPath}?reference=${encodeURIComponent(reference)}`,
+      cancelPath: opts.returnPath,
       description: opts.description,
-      metadata: { invoiceId: invoice.id, ...opts.metadata },
+      purchase: opts.purchase,
     });
 
-    if (result.kind === "redirect") return { url: result.url };
+    if (result.kind === "redirect") {
+      if (result.checkoutId) {
+        await prisma.invoice.update({
+          where: { id: invoice.id },
+          data: { providerCheckoutId: result.checkoutId },
+        });
+      }
+      return { url: result.url };
+    }
 
     // Simulation mode — settle immediately.
     await fulfilInvoice(invoice.id, reference);
@@ -154,14 +199,60 @@ export async function verifyPlanPayment(reference: string): Promise<boolean> {
     where: { providerRef: reference, employer: { userId: user.id } },
   });
   if (!invoice) return false;
-  if (invoice.status === "PAID") return true;
 
-  const gateway = gatewayByProvider(invoice.provider ?? "PAYSTACK");
-  const ok = await gateway.verify(reference);
-  if (!ok) return false;
+  const ok = await settleInvoice(invoice);
+  if (ok) {
+    revalidatePath("/employer/plans");
+    revalidatePath("/employer/billing");
+  }
+  return ok;
+}
 
-  await fulfilInvoice(invoice.id, reference);
+/**
+ * Turns off automatic renewal. The current paid period is kept; the plan
+ * simply isn't charged again.
+ */
+export async function cancelAutoRenew(): Promise<CheckoutResponse> {
+  const user = await requireRole("EMPLOYER");
+  const employer = await prisma.employerProfile.findUnique({ where: { userId: user.id } });
+  if (!employer?.autoRenew) return { error: "Your plan isn't set to renew automatically." };
+
+  try {
+    if (employer.stripeSubscriptionId && stripeConfigured()) {
+      await setCancelAtPeriodEnd(employer.stripeSubscriptionId, true);
+    } else if (employer.paystackSubscriptionCode && employer.paystackEmailToken && paystackConfigured()) {
+      const ok = await disableSubscription(employer.paystackSubscriptionCode, employer.paystackEmailToken);
+      if (!ok) return { error: "Paystack could not cancel the subscription. Try again shortly." };
+    }
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Could not cancel auto-renewal." };
+  }
+
+  await prisma.employerProfile.update({
+    where: { id: employer.id },
+    data: { autoRenew: false },
+  });
+  await audit({
+    userId: user.id,
+    action: "subscription.autorenew_cancelled",
+    entityType: "EmployerProfile",
+    entityId: employer.id,
+  });
   revalidatePath("/employer/plans");
   revalidatePath("/employer/billing");
-  return true;
+  return { done: true };
+}
+
+/** Opens Stripe's Customer Portal to update the card or view receipts. */
+export async function openBillingPortal(): Promise<CheckoutResponse> {
+  const user = await requireRole("EMPLOYER");
+  const employer = await prisma.employerProfile.findUnique({ where: { userId: user.id } });
+  if (!employer?.stripeCustomerId || !stripeConfigured()) {
+    return { error: "There's no card on file to manage." };
+  }
+  try {
+    return { url: await billingPortalUrl(employer.stripeCustomerId, "/employer/billing") };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Could not open the billing portal." };
+  }
 }

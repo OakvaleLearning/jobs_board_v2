@@ -52,6 +52,11 @@ export type EmployerProfileMinAggregateOutputType = {
   subscriptionStatus: $Enums.SubscriptionStatus | null
   subscribedAt: Date | null
   periodEnd: Date | null
+  autoRenew: boolean | null
+  stripeCustomerId: string | null
+  stripeSubscriptionId: string | null
+  paystackSubscriptionCode: string | null
+  paystackEmailToken: string | null
   allowanceCredits: number | null
   purchasedCredits: number | null
   creditsGrantedAt: Date | null
@@ -85,6 +90,11 @@ export type EmployerProfileMaxAggregateOutputType = {
   subscriptionStatus: $Enums.SubscriptionStatus | null
   subscribedAt: Date | null
   periodEnd: Date | null
+  autoRenew: boolean | null
+  stripeCustomerId: string | null
+  stripeSubscriptionId: string | null
+  paystackSubscriptionCode: string | null
+  paystackEmailToken: string | null
   allowanceCredits: number | null
   purchasedCredits: number | null
   creditsGrantedAt: Date | null
@@ -118,6 +128,11 @@ export type EmployerProfileCountAggregateOutputType = {
   subscriptionStatus: number
   subscribedAt: number
   periodEnd: number
+  autoRenew: number
+  stripeCustomerId: number
+  stripeSubscriptionId: number
+  paystackSubscriptionCode: number
+  paystackEmailToken: number
   allowanceCredits: number
   purchasedCredits: number
   creditsGrantedAt: number
@@ -167,6 +182,11 @@ export type EmployerProfileMinAggregateInputType = {
   subscriptionStatus?: true
   subscribedAt?: true
   periodEnd?: true
+  autoRenew?: true
+  stripeCustomerId?: true
+  stripeSubscriptionId?: true
+  paystackSubscriptionCode?: true
+  paystackEmailToken?: true
   allowanceCredits?: true
   purchasedCredits?: true
   creditsGrantedAt?: true
@@ -200,6 +220,11 @@ export type EmployerProfileMaxAggregateInputType = {
   subscriptionStatus?: true
   subscribedAt?: true
   periodEnd?: true
+  autoRenew?: true
+  stripeCustomerId?: true
+  stripeSubscriptionId?: true
+  paystackSubscriptionCode?: true
+  paystackEmailToken?: true
   allowanceCredits?: true
   purchasedCredits?: true
   creditsGrantedAt?: true
@@ -233,6 +258,11 @@ export type EmployerProfileCountAggregateInputType = {
   subscriptionStatus?: true
   subscribedAt?: true
   periodEnd?: true
+  autoRenew?: true
+  stripeCustomerId?: true
+  stripeSubscriptionId?: true
+  paystackSubscriptionCode?: true
+  paystackEmailToken?: true
   allowanceCredits?: true
   purchasedCredits?: true
   creditsGrantedAt?: true
@@ -353,6 +383,11 @@ export type EmployerProfileGroupByOutputType = {
   subscriptionStatus: $Enums.SubscriptionStatus
   subscribedAt: Date | null
   periodEnd: Date | null
+  autoRenew: boolean
+  stripeCustomerId: string | null
+  stripeSubscriptionId: string | null
+  paystackSubscriptionCode: string | null
+  paystackEmailToken: string | null
   allowanceCredits: number
   purchasedCredits: number
   creditsGrantedAt: Date | null
@@ -409,6 +444,11 @@ export type EmployerProfileWhereInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFilter<"EmployerProfile"> | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
   periodEnd?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
+  autoRenew?: Prisma.BoolFilter<"EmployerProfile"> | boolean
+  stripeCustomerId?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  stripeSubscriptionId?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  paystackSubscriptionCode?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  paystackEmailToken?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   allowanceCredits?: Prisma.IntFilter<"EmployerProfile"> | number
   purchasedCredits?: Prisma.IntFilter<"EmployerProfile"> | number
   creditsGrantedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
@@ -430,6 +470,8 @@ export type EmployerProfileWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   employerType?: Prisma.XOR<Prisma.EmployerTypeNullableScalarRelationFilter, Prisma.EmployerTypeWhereInput> | null
+  creditLedger?: Prisma.InterviewCreditTransactionListRelationFilter
+  relocationInquiries?: Prisma.RelocationInquiryListRelationFilter
   assignedAgent?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   documents?: Prisma.EmployerDocumentListRelationFilter
   jobs?: Prisma.JobListRelationFilter
@@ -451,6 +493,11 @@ export type EmployerProfileOrderByWithRelationInput = {
   subscriptionStatus?: Prisma.SortOrder
   subscribedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   periodEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  paystackSubscriptionCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  paystackEmailToken?: Prisma.SortOrderInput | Prisma.SortOrder
   allowanceCredits?: Prisma.SortOrder
   purchasedCredits?: Prisma.SortOrder
   creditsGrantedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -472,6 +519,8 @@ export type EmployerProfileOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   employerType?: Prisma.EmployerTypeOrderByWithRelationInput
+  creditLedger?: Prisma.InterviewCreditTransactionOrderByRelationAggregateInput
+  relocationInquiries?: Prisma.RelocationInquiryOrderByRelationAggregateInput
   assignedAgent?: Prisma.UserOrderByWithRelationInput
   documents?: Prisma.EmployerDocumentOrderByRelationAggregateInput
   jobs?: Prisma.JobOrderByRelationAggregateInput
@@ -484,6 +533,9 @@ export type EmployerProfileOrderByWithRelationInput = {
 export type EmployerProfileWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   userId?: string
+  stripeCustomerId?: string
+  stripeSubscriptionId?: string
+  paystackSubscriptionCode?: string
   AND?: Prisma.EmployerProfileWhereInput | Prisma.EmployerProfileWhereInput[]
   OR?: Prisma.EmployerProfileWhereInput[]
   NOT?: Prisma.EmployerProfileWhereInput | Prisma.EmployerProfileWhereInput[]
@@ -496,6 +548,8 @@ export type EmployerProfileWhereUniqueInput = Prisma.AtLeast<{
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFilter<"EmployerProfile"> | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
   periodEnd?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
+  autoRenew?: Prisma.BoolFilter<"EmployerProfile"> | boolean
+  paystackEmailToken?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   allowanceCredits?: Prisma.IntFilter<"EmployerProfile"> | number
   purchasedCredits?: Prisma.IntFilter<"EmployerProfile"> | number
   creditsGrantedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
@@ -517,6 +571,8 @@ export type EmployerProfileWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   employerType?: Prisma.XOR<Prisma.EmployerTypeNullableScalarRelationFilter, Prisma.EmployerTypeWhereInput> | null
+  creditLedger?: Prisma.InterviewCreditTransactionListRelationFilter
+  relocationInquiries?: Prisma.RelocationInquiryListRelationFilter
   assignedAgent?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   documents?: Prisma.EmployerDocumentListRelationFilter
   jobs?: Prisma.JobListRelationFilter
@@ -524,7 +580,7 @@ export type EmployerProfileWhereUniqueInput = Prisma.AtLeast<{
   placements?: Prisma.PlacementListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
   assessments?: Prisma.AssessmentListRelationFilter
-}, "id" | "userId">
+}, "id" | "userId" | "stripeCustomerId" | "stripeSubscriptionId" | "paystackSubscriptionCode">
 
 export type EmployerProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -538,6 +594,11 @@ export type EmployerProfileOrderByWithAggregationInput = {
   subscriptionStatus?: Prisma.SortOrder
   subscribedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   periodEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  paystackSubscriptionCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  paystackEmailToken?: Prisma.SortOrderInput | Prisma.SortOrder
   allowanceCredits?: Prisma.SortOrder
   purchasedCredits?: Prisma.SortOrder
   creditsGrantedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -579,6 +640,11 @@ export type EmployerProfileScalarWhereWithAggregatesInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusWithAggregatesFilter<"EmployerProfile"> | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"EmployerProfile"> | Date | string | null
   periodEnd?: Prisma.DateTimeNullableWithAggregatesFilter<"EmployerProfile"> | Date | string | null
+  autoRenew?: Prisma.BoolWithAggregatesFilter<"EmployerProfile"> | boolean
+  stripeCustomerId?: Prisma.StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+  stripeSubscriptionId?: Prisma.StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+  paystackSubscriptionCode?: Prisma.StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
+  paystackEmailToken?: Prisma.StringNullableWithAggregatesFilter<"EmployerProfile"> | string | null
   allowanceCredits?: Prisma.IntWithAggregatesFilter<"EmployerProfile"> | number
   purchasedCredits?: Prisma.IntWithAggregatesFilter<"EmployerProfile"> | number
   creditsGrantedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"EmployerProfile"> | Date | string | null
@@ -610,6 +676,11 @@ export type EmployerProfileCreateInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -630,6 +701,8 @@ export type EmployerProfileCreateInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
@@ -651,6 +724,11 @@ export type EmployerProfileUncheckedCreateInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -670,6 +748,8 @@ export type EmployerProfileUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
@@ -688,6 +768,11 @@ export type EmployerProfileUpdateInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -708,6 +793,8 @@ export type EmployerProfileUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
@@ -729,6 +816,11 @@ export type EmployerProfileUncheckedUpdateInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -748,6 +840,8 @@ export type EmployerProfileUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
@@ -768,6 +862,11 @@ export type EmployerProfileCreateManyInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -799,6 +898,11 @@ export type EmployerProfileUpdateManyMutationInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -831,6 +935,11 @@ export type EmployerProfileUncheckedUpdateManyInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -879,6 +988,11 @@ export type EmployerProfileCountOrderByAggregateInput = {
   subscriptionStatus?: Prisma.SortOrder
   subscribedAt?: Prisma.SortOrder
   periodEnd?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrder
+  paystackSubscriptionCode?: Prisma.SortOrder
+  paystackEmailToken?: Prisma.SortOrder
   allowanceCredits?: Prisma.SortOrder
   purchasedCredits?: Prisma.SortOrder
   creditsGrantedAt?: Prisma.SortOrder
@@ -919,6 +1033,11 @@ export type EmployerProfileMaxOrderByAggregateInput = {
   subscriptionStatus?: Prisma.SortOrder
   subscribedAt?: Prisma.SortOrder
   periodEnd?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrder
+  paystackSubscriptionCode?: Prisma.SortOrder
+  paystackEmailToken?: Prisma.SortOrder
   allowanceCredits?: Prisma.SortOrder
   purchasedCredits?: Prisma.SortOrder
   creditsGrantedAt?: Prisma.SortOrder
@@ -952,6 +1071,11 @@ export type EmployerProfileMinOrderByAggregateInput = {
   subscriptionStatus?: Prisma.SortOrder
   subscribedAt?: Prisma.SortOrder
   periodEnd?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  stripeCustomerId?: Prisma.SortOrder
+  stripeSubscriptionId?: Prisma.SortOrder
+  paystackSubscriptionCode?: Prisma.SortOrder
+  paystackEmailToken?: Prisma.SortOrder
   allowanceCredits?: Prisma.SortOrder
   purchasedCredits?: Prisma.SortOrder
   creditsGrantedAt?: Prisma.SortOrder
@@ -1187,6 +1311,34 @@ export type EmployerProfileUpdateOneRequiredWithoutInvoicesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EmployerProfileUpdateToOneWithWhereWithoutInvoicesInput, Prisma.EmployerProfileUpdateWithoutInvoicesInput>, Prisma.EmployerProfileUncheckedUpdateWithoutInvoicesInput>
 }
 
+export type EmployerProfileCreateNestedOneWithoutCreditLedgerInput = {
+  create?: Prisma.XOR<Prisma.EmployerProfileCreateWithoutCreditLedgerInput, Prisma.EmployerProfileUncheckedCreateWithoutCreditLedgerInput>
+  connectOrCreate?: Prisma.EmployerProfileCreateOrConnectWithoutCreditLedgerInput
+  connect?: Prisma.EmployerProfileWhereUniqueInput
+}
+
+export type EmployerProfileUpdateOneRequiredWithoutCreditLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployerProfileCreateWithoutCreditLedgerInput, Prisma.EmployerProfileUncheckedCreateWithoutCreditLedgerInput>
+  connectOrCreate?: Prisma.EmployerProfileCreateOrConnectWithoutCreditLedgerInput
+  upsert?: Prisma.EmployerProfileUpsertWithoutCreditLedgerInput
+  connect?: Prisma.EmployerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmployerProfileUpdateToOneWithWhereWithoutCreditLedgerInput, Prisma.EmployerProfileUpdateWithoutCreditLedgerInput>, Prisma.EmployerProfileUncheckedUpdateWithoutCreditLedgerInput>
+}
+
+export type EmployerProfileCreateNestedOneWithoutRelocationInquiriesInput = {
+  create?: Prisma.XOR<Prisma.EmployerProfileCreateWithoutRelocationInquiriesInput, Prisma.EmployerProfileUncheckedCreateWithoutRelocationInquiriesInput>
+  connectOrCreate?: Prisma.EmployerProfileCreateOrConnectWithoutRelocationInquiriesInput
+  connect?: Prisma.EmployerProfileWhereUniqueInput
+}
+
+export type EmployerProfileUpdateOneRequiredWithoutRelocationInquiriesNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployerProfileCreateWithoutRelocationInquiriesInput, Prisma.EmployerProfileUncheckedCreateWithoutRelocationInquiriesInput>
+  connectOrCreate?: Prisma.EmployerProfileCreateOrConnectWithoutRelocationInquiriesInput
+  upsert?: Prisma.EmployerProfileUpsertWithoutRelocationInquiriesInput
+  connect?: Prisma.EmployerProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmployerProfileUpdateToOneWithWhereWithoutRelocationInquiriesInput, Prisma.EmployerProfileUpdateWithoutRelocationInquiriesInput>, Prisma.EmployerProfileUncheckedUpdateWithoutRelocationInquiriesInput>
+}
+
 export type EmployerProfileCreateNestedOneWithoutAssessmentsInput = {
   create?: Prisma.XOR<Prisma.EmployerProfileCreateWithoutAssessmentsInput, Prisma.EmployerProfileUncheckedCreateWithoutAssessmentsInput>
   connectOrCreate?: Prisma.EmployerProfileCreateOrConnectWithoutAssessmentsInput
@@ -1211,6 +1363,11 @@ export type EmployerProfileCreateWithoutUserInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1230,6 +1387,8 @@ export type EmployerProfileCreateWithoutUserInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
@@ -1250,6 +1409,11 @@ export type EmployerProfileUncheckedCreateWithoutUserInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1269,6 +1433,8 @@ export type EmployerProfileUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
@@ -1292,6 +1458,11 @@ export type EmployerProfileCreateWithoutAssignedAgentInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1312,6 +1483,8 @@ export type EmployerProfileCreateWithoutAssignedAgentInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistCreateNestedManyWithoutEmployerInput
@@ -1332,6 +1505,11 @@ export type EmployerProfileUncheckedCreateWithoutAssignedAgentInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1350,6 +1528,8 @@ export type EmployerProfileUncheckedCreateWithoutAssignedAgentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
@@ -1389,6 +1569,11 @@ export type EmployerProfileUpdateWithoutUserInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1408,6 +1593,8 @@ export type EmployerProfileUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
@@ -1428,6 +1615,11 @@ export type EmployerProfileUncheckedUpdateWithoutUserInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1447,6 +1639,8 @@ export type EmployerProfileUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
@@ -1486,6 +1680,11 @@ export type EmployerProfileScalarWhereInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFilter<"EmployerProfile"> | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
   periodEnd?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
+  autoRenew?: Prisma.BoolFilter<"EmployerProfile"> | boolean
+  stripeCustomerId?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  stripeSubscriptionId?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  paystackSubscriptionCode?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
+  paystackEmailToken?: Prisma.StringNullableFilter<"EmployerProfile"> | string | null
   allowanceCredits?: Prisma.IntFilter<"EmployerProfile"> | number
   purchasedCredits?: Prisma.IntFilter<"EmployerProfile"> | number
   creditsGrantedAt?: Prisma.DateTimeNullableFilter<"EmployerProfile"> | Date | string | null
@@ -1517,6 +1716,11 @@ export type EmployerProfileCreateWithoutDocumentsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1537,6 +1741,8 @@ export type EmployerProfileCreateWithoutDocumentsInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistCreateNestedManyWithoutEmployerInput
@@ -1557,6 +1763,11 @@ export type EmployerProfileUncheckedCreateWithoutDocumentsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1576,6 +1787,8 @@ export type EmployerProfileUncheckedCreateWithoutDocumentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
   placements?: Prisma.PlacementUncheckedCreateNestedManyWithoutEmployerInput
@@ -1609,6 +1822,11 @@ export type EmployerProfileUpdateWithoutDocumentsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1629,6 +1847,8 @@ export type EmployerProfileUpdateWithoutDocumentsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUpdateManyWithoutEmployerNestedInput
@@ -1649,6 +1869,11 @@ export type EmployerProfileUncheckedUpdateWithoutDocumentsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1668,6 +1893,8 @@ export type EmployerProfileUncheckedUpdateWithoutDocumentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
   placements?: Prisma.PlacementUncheckedUpdateManyWithoutEmployerNestedInput
@@ -1685,6 +1912,11 @@ export type EmployerProfileCreateWithoutEmployerTypeInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1704,6 +1936,8 @@ export type EmployerProfileCreateWithoutEmployerTypeInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
@@ -1724,6 +1958,11 @@ export type EmployerProfileUncheckedCreateWithoutEmployerTypeInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1743,6 +1982,8 @@ export type EmployerProfileUncheckedCreateWithoutEmployerTypeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
@@ -1787,6 +2028,11 @@ export type EmployerProfileCreateWithoutJobsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1807,6 +2053,8 @@ export type EmployerProfileCreateWithoutJobsInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistCreateNestedManyWithoutEmployerInput
@@ -1827,6 +2075,11 @@ export type EmployerProfileUncheckedCreateWithoutJobsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1846,6 +2099,8 @@ export type EmployerProfileUncheckedCreateWithoutJobsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
   placements?: Prisma.PlacementUncheckedCreateNestedManyWithoutEmployerInput
@@ -1879,6 +2134,11 @@ export type EmployerProfileUpdateWithoutJobsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1899,6 +2159,8 @@ export type EmployerProfileUpdateWithoutJobsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUpdateManyWithoutEmployerNestedInput
@@ -1919,6 +2181,11 @@ export type EmployerProfileUncheckedUpdateWithoutJobsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1938,6 +2205,8 @@ export type EmployerProfileUncheckedUpdateWithoutJobsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
   placements?: Prisma.PlacementUncheckedUpdateManyWithoutEmployerNestedInput
@@ -1955,6 +2224,11 @@ export type EmployerProfileCreateWithoutShortlistsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -1975,6 +2249,8 @@ export type EmployerProfileCreateWithoutShortlistsInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
@@ -1995,6 +2271,11 @@ export type EmployerProfileUncheckedCreateWithoutShortlistsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2014,6 +2295,8 @@ export type EmployerProfileUncheckedCreateWithoutShortlistsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   placements?: Prisma.PlacementUncheckedCreateNestedManyWithoutEmployerInput
@@ -2047,6 +2330,11 @@ export type EmployerProfileUpdateWithoutShortlistsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2067,6 +2355,8 @@ export type EmployerProfileUpdateWithoutShortlistsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
@@ -2087,6 +2377,11 @@ export type EmployerProfileUncheckedUpdateWithoutShortlistsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2106,6 +2401,8 @@ export type EmployerProfileUncheckedUpdateWithoutShortlistsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   placements?: Prisma.PlacementUncheckedUpdateManyWithoutEmployerNestedInput
@@ -2123,6 +2420,11 @@ export type EmployerProfileCreateWithoutPlacementsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2143,6 +2445,8 @@ export type EmployerProfileCreateWithoutPlacementsInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
@@ -2163,6 +2467,11 @@ export type EmployerProfileUncheckedCreateWithoutPlacementsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2182,6 +2491,8 @@ export type EmployerProfileUncheckedCreateWithoutPlacementsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
@@ -2215,6 +2526,11 @@ export type EmployerProfileUpdateWithoutPlacementsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2235,6 +2551,8 @@ export type EmployerProfileUpdateWithoutPlacementsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
@@ -2255,6 +2573,11 @@ export type EmployerProfileUncheckedUpdateWithoutPlacementsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2274,6 +2597,8 @@ export type EmployerProfileUncheckedUpdateWithoutPlacementsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
@@ -2291,6 +2616,11 @@ export type EmployerProfileCreateWithoutInvoicesInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2311,6 +2641,8 @@ export type EmployerProfileCreateWithoutInvoicesInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
@@ -2331,6 +2663,11 @@ export type EmployerProfileUncheckedCreateWithoutInvoicesInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2350,6 +2687,8 @@ export type EmployerProfileUncheckedCreateWithoutInvoicesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
@@ -2383,6 +2722,11 @@ export type EmployerProfileUpdateWithoutInvoicesInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2403,6 +2747,8 @@ export type EmployerProfileUpdateWithoutInvoicesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
@@ -2423,6 +2769,11 @@ export type EmployerProfileUncheckedUpdateWithoutInvoicesInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2442,6 +2793,8 @@ export type EmployerProfileUncheckedUpdateWithoutInvoicesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
@@ -2449,7 +2802,7 @@ export type EmployerProfileUncheckedUpdateWithoutInvoicesInput = {
   assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutEmployerNestedInput
 }
 
-export type EmployerProfileCreateWithoutAssessmentsInput = {
+export type EmployerProfileCreateWithoutCreditLedgerInput = {
   id?: string
   kind: $Enums.EmployerKind
   accountType?: $Enums.AccountType
@@ -2459,6 +2812,11 @@ export type EmployerProfileCreateWithoutAssessmentsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2479,6 +2837,400 @@ export type EmployerProfileCreateWithoutAssessmentsInput = {
   deletedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
   employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
+  assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
+  documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
+  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
+  shortlists?: Prisma.ShortlistCreateNestedManyWithoutEmployerInput
+  placements?: Prisma.PlacementCreateNestedManyWithoutEmployerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutEmployerInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutEmployerInput
+}
+
+export type EmployerProfileUncheckedCreateWithoutCreditLedgerInput = {
+  id?: string
+  userId: string
+  kind: $Enums.EmployerKind
+  employerTypeId?: string | null
+  accountType?: $Enums.AccountType
+  currency?: $Enums.Currency
+  countryCode?: string | null
+  planTier?: $Enums.PlanTier | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  subscribedAt?: Date | string | null
+  periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
+  allowanceCredits?: number
+  purchasedCredits?: number
+  creditsGrantedAt?: Date | string | null
+  orgName?: string | null
+  sector?: string | null
+  cacNumber?: string | null
+  contactName?: string | null
+  address?: string | null
+  country?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  reviewNotes?: string | null
+  suspendedAt?: Date | string | null
+  suspendedReason?: string | null
+  ratingAvg?: number | null
+  ratingCount?: number
+  assignedAgentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
+  documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
+  shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
+  placements?: Prisma.PlacementUncheckedCreateNestedManyWithoutEmployerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutEmployerInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutEmployerInput
+}
+
+export type EmployerProfileCreateOrConnectWithoutCreditLedgerInput = {
+  where: Prisma.EmployerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployerProfileCreateWithoutCreditLedgerInput, Prisma.EmployerProfileUncheckedCreateWithoutCreditLedgerInput>
+}
+
+export type EmployerProfileUpsertWithoutCreditLedgerInput = {
+  update: Prisma.XOR<Prisma.EmployerProfileUpdateWithoutCreditLedgerInput, Prisma.EmployerProfileUncheckedUpdateWithoutCreditLedgerInput>
+  create: Prisma.XOR<Prisma.EmployerProfileCreateWithoutCreditLedgerInput, Prisma.EmployerProfileUncheckedCreateWithoutCreditLedgerInput>
+  where?: Prisma.EmployerProfileWhereInput
+}
+
+export type EmployerProfileUpdateToOneWithWhereWithoutCreditLedgerInput = {
+  where?: Prisma.EmployerProfileWhereInput
+  data: Prisma.XOR<Prisma.EmployerProfileUpdateWithoutCreditLedgerInput, Prisma.EmployerProfileUncheckedUpdateWithoutCreditLedgerInput>
+}
+
+export type EmployerProfileUpdateWithoutCreditLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planTier?: Prisma.NullableEnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  orgName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sector?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cacNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  reviewNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAvg?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
+  employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
+  assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
+  documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
+  shortlists?: Prisma.ShortlistUpdateManyWithoutEmployerNestedInput
+  placements?: Prisma.PlacementUpdateManyWithoutEmployerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutEmployerNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutEmployerNestedInput
+}
+
+export type EmployerProfileUncheckedUpdateWithoutCreditLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+  employerTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planTier?: Prisma.NullableEnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  orgName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sector?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cacNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  reviewNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAvg?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  assignedAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
+  documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
+  shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
+  placements?: Prisma.PlacementUncheckedUpdateManyWithoutEmployerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutEmployerNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutEmployerNestedInput
+}
+
+export type EmployerProfileCreateWithoutRelocationInquiriesInput = {
+  id?: string
+  kind: $Enums.EmployerKind
+  accountType?: $Enums.AccountType
+  currency?: $Enums.Currency
+  countryCode?: string | null
+  planTier?: $Enums.PlanTier | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  subscribedAt?: Date | string | null
+  periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
+  allowanceCredits?: number
+  purchasedCredits?: number
+  creditsGrantedAt?: Date | string | null
+  orgName?: string | null
+  sector?: string | null
+  cacNumber?: string | null
+  contactName?: string | null
+  address?: string | null
+  country?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  reviewNotes?: string | null
+  suspendedAt?: Date | string | null
+  suspendedReason?: string | null
+  ratingAvg?: number | null
+  ratingCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
+  employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
+  documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
+  jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
+  shortlists?: Prisma.ShortlistCreateNestedManyWithoutEmployerInput
+  placements?: Prisma.PlacementCreateNestedManyWithoutEmployerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutEmployerInput
+  assessments?: Prisma.AssessmentCreateNestedManyWithoutEmployerInput
+}
+
+export type EmployerProfileUncheckedCreateWithoutRelocationInquiriesInput = {
+  id?: string
+  userId: string
+  kind: $Enums.EmployerKind
+  employerTypeId?: string | null
+  accountType?: $Enums.AccountType
+  currency?: $Enums.Currency
+  countryCode?: string | null
+  planTier?: $Enums.PlanTier | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  subscribedAt?: Date | string | null
+  periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
+  allowanceCredits?: number
+  purchasedCredits?: number
+  creditsGrantedAt?: Date | string | null
+  orgName?: string | null
+  sector?: string | null
+  cacNumber?: string | null
+  contactName?: string | null
+  address?: string | null
+  country?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  reviewNotes?: string | null
+  suspendedAt?: Date | string | null
+  suspendedReason?: string | null
+  ratingAvg?: number | null
+  ratingCount?: number
+  assignedAgentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
+  shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
+  placements?: Prisma.PlacementUncheckedCreateNestedManyWithoutEmployerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutEmployerInput
+  assessments?: Prisma.AssessmentUncheckedCreateNestedManyWithoutEmployerInput
+}
+
+export type EmployerProfileCreateOrConnectWithoutRelocationInquiriesInput = {
+  where: Prisma.EmployerProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployerProfileCreateWithoutRelocationInquiriesInput, Prisma.EmployerProfileUncheckedCreateWithoutRelocationInquiriesInput>
+}
+
+export type EmployerProfileUpsertWithoutRelocationInquiriesInput = {
+  update: Prisma.XOR<Prisma.EmployerProfileUpdateWithoutRelocationInquiriesInput, Prisma.EmployerProfileUncheckedUpdateWithoutRelocationInquiriesInput>
+  create: Prisma.XOR<Prisma.EmployerProfileCreateWithoutRelocationInquiriesInput, Prisma.EmployerProfileUncheckedCreateWithoutRelocationInquiriesInput>
+  where?: Prisma.EmployerProfileWhereInput
+}
+
+export type EmployerProfileUpdateToOneWithWhereWithoutRelocationInquiriesInput = {
+  where?: Prisma.EmployerProfileWhereInput
+  data: Prisma.XOR<Prisma.EmployerProfileUpdateWithoutRelocationInquiriesInput, Prisma.EmployerProfileUncheckedUpdateWithoutRelocationInquiriesInput>
+}
+
+export type EmployerProfileUpdateWithoutRelocationInquiriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planTier?: Prisma.NullableEnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  orgName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sector?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cacNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  reviewNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAvg?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
+  employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
+  documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
+  shortlists?: Prisma.ShortlistUpdateManyWithoutEmployerNestedInput
+  placements?: Prisma.PlacementUpdateManyWithoutEmployerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutEmployerNestedInput
+  assessments?: Prisma.AssessmentUpdateManyWithoutEmployerNestedInput
+}
+
+export type EmployerProfileUncheckedUpdateWithoutRelocationInquiriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumEmployerKindFieldUpdateOperationsInput | $Enums.EmployerKind
+  employerTypeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountType?: Prisma.EnumAccountTypeFieldUpdateOperationsInput | $Enums.AccountType
+  currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  planTier?: Prisma.NullableEnumPlanTierFieldUpdateOperationsInput | $Enums.PlanTier | null
+  subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
+  creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  orgName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sector?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cacNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  reviewNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  suspendedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  suspendedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ratingAvg?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  ratingCount?: Prisma.IntFieldUpdateOperationsInput | number
+  assignedAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
+  shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
+  placements?: Prisma.PlacementUncheckedUpdateManyWithoutEmployerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutEmployerNestedInput
+  assessments?: Prisma.AssessmentUncheckedUpdateManyWithoutEmployerNestedInput
+}
+
+export type EmployerProfileCreateWithoutAssessmentsInput = {
+  id?: string
+  kind: $Enums.EmployerKind
+  accountType?: $Enums.AccountType
+  currency?: $Enums.Currency
+  countryCode?: string | null
+  planTier?: $Enums.PlanTier | null
+  subscriptionStatus?: $Enums.SubscriptionStatus
+  subscribedAt?: Date | string | null
+  periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
+  allowanceCredits?: number
+  purchasedCredits?: number
+  creditsGrantedAt?: Date | string | null
+  orgName?: string | null
+  sector?: string | null
+  cacNumber?: string | null
+  contactName?: string | null
+  address?: string | null
+  country?: string | null
+  verificationStatus?: $Enums.VerificationStatus
+  reviewNotes?: string | null
+  suspendedAt?: Date | string | null
+  suspendedReason?: string | null
+  ratingAvg?: number | null
+  ratingCount?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutEmployerProfileInput
+  employerType?: Prisma.EmployerTypeCreateNestedOneWithoutEmployersInput
+  creditLedger?: Prisma.InterviewCreditTransactionCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryCreateNestedManyWithoutEmployerInput
   assignedAgent?: Prisma.UserCreateNestedOneWithoutAssignedEmployersInput
   documents?: Prisma.EmployerDocumentCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobCreateNestedManyWithoutEmployerInput
@@ -2499,6 +3251,11 @@ export type EmployerProfileUncheckedCreateWithoutAssessmentsInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2518,6 +3275,8 @@ export type EmployerProfileUncheckedCreateWithoutAssessmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedCreateNestedManyWithoutEmployerInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedCreateNestedManyWithoutEmployerInput
   documents?: Prisma.EmployerDocumentUncheckedCreateNestedManyWithoutEmployerInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutEmployerInput
   shortlists?: Prisma.ShortlistUncheckedCreateNestedManyWithoutEmployerInput
@@ -2551,6 +3310,11 @@ export type EmployerProfileUpdateWithoutAssessmentsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2571,6 +3335,8 @@ export type EmployerProfileUpdateWithoutAssessmentsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
@@ -2591,6 +3357,11 @@ export type EmployerProfileUncheckedUpdateWithoutAssessmentsInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2610,6 +3381,8 @@ export type EmployerProfileUncheckedUpdateWithoutAssessmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
@@ -2629,6 +3402,11 @@ export type EmployerProfileCreateManyAssignedAgentInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2659,6 +3437,11 @@ export type EmployerProfileUpdateWithoutAssignedAgentInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2679,6 +3462,8 @@ export type EmployerProfileUpdateWithoutAssignedAgentInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
   employerType?: Prisma.EmployerTypeUpdateOneWithoutEmployersNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUpdateManyWithoutEmployerNestedInput
@@ -2699,6 +3484,11 @@ export type EmployerProfileUncheckedUpdateWithoutAssignedAgentInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2717,6 +3507,8 @@ export type EmployerProfileUncheckedUpdateWithoutAssignedAgentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
@@ -2737,6 +3529,11 @@ export type EmployerProfileUncheckedUpdateManyWithoutAssignedAgentInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2768,6 +3565,11 @@ export type EmployerProfileCreateManyEmployerTypeInput = {
   subscriptionStatus?: $Enums.SubscriptionStatus
   subscribedAt?: Date | string | null
   periodEnd?: Date | string | null
+  autoRenew?: boolean
+  stripeCustomerId?: string | null
+  stripeSubscriptionId?: string | null
+  paystackSubscriptionCode?: string | null
+  paystackEmailToken?: string | null
   allowanceCredits?: number
   purchasedCredits?: number
   creditsGrantedAt?: Date | string | null
@@ -2799,6 +3601,11 @@ export type EmployerProfileUpdateWithoutEmployerTypeInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2818,6 +3625,8 @@ export type EmployerProfileUpdateWithoutEmployerTypeInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutEmployerProfileNestedInput
+  creditLedger?: Prisma.InterviewCreditTransactionUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUpdateManyWithoutEmployerNestedInput
   assignedAgent?: Prisma.UserUpdateOneWithoutAssignedEmployersNestedInput
   documents?: Prisma.EmployerDocumentUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUpdateManyWithoutEmployerNestedInput
@@ -2838,6 +3647,11 @@ export type EmployerProfileUncheckedUpdateWithoutEmployerTypeInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2857,6 +3671,8 @@ export type EmployerProfileUncheckedUpdateWithoutEmployerTypeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creditLedger?: Prisma.InterviewCreditTransactionUncheckedUpdateManyWithoutEmployerNestedInput
+  relocationInquiries?: Prisma.RelocationInquiryUncheckedUpdateManyWithoutEmployerNestedInput
   documents?: Prisma.EmployerDocumentUncheckedUpdateManyWithoutEmployerNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutEmployerNestedInput
   shortlists?: Prisma.ShortlistUncheckedUpdateManyWithoutEmployerNestedInput
@@ -2876,6 +3692,11 @@ export type EmployerProfileUncheckedUpdateManyWithoutEmployerTypeInput = {
   subscriptionStatus?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
   subscribedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   periodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackSubscriptionCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paystackEmailToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   allowanceCredits?: Prisma.IntFieldUpdateOperationsInput | number
   purchasedCredits?: Prisma.IntFieldUpdateOperationsInput | number
   creditsGrantedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2903,6 +3724,8 @@ export type EmployerProfileUncheckedUpdateManyWithoutEmployerTypeInput = {
  */
 
 export type EmployerProfileCountOutputType = {
+  creditLedger: number
+  relocationInquiries: number
   documents: number
   jobs: number
   shortlists: number
@@ -2912,6 +3735,8 @@ export type EmployerProfileCountOutputType = {
 }
 
 export type EmployerProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  creditLedger?: boolean | EmployerProfileCountOutputTypeCountCreditLedgerArgs
+  relocationInquiries?: boolean | EmployerProfileCountOutputTypeCountRelocationInquiriesArgs
   documents?: boolean | EmployerProfileCountOutputTypeCountDocumentsArgs
   jobs?: boolean | EmployerProfileCountOutputTypeCountJobsArgs
   shortlists?: boolean | EmployerProfileCountOutputTypeCountShortlistsArgs
@@ -2928,6 +3753,20 @@ export type EmployerProfileCountOutputTypeDefaultArgs<ExtArgs extends runtime.Ty
    * Select specific fields to fetch from the EmployerProfileCountOutputType
    */
   select?: Prisma.EmployerProfileCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * EmployerProfileCountOutputType without action
+ */
+export type EmployerProfileCountOutputTypeCountCreditLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InterviewCreditTransactionWhereInput
+}
+
+/**
+ * EmployerProfileCountOutputType without action
+ */
+export type EmployerProfileCountOutputTypeCountRelocationInquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RelocationInquiryWhereInput
 }
 
 /**
@@ -2985,6 +3824,11 @@ export type EmployerProfileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   subscriptionStatus?: boolean
   subscribedAt?: boolean
   periodEnd?: boolean
+  autoRenew?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  paystackSubscriptionCode?: boolean
+  paystackEmailToken?: boolean
   allowanceCredits?: boolean
   purchasedCredits?: boolean
   creditsGrantedAt?: boolean
@@ -3006,6 +3850,8 @@ export type EmployerProfileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   deletedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   employerType?: boolean | Prisma.EmployerProfile$employerTypeArgs<ExtArgs>
+  creditLedger?: boolean | Prisma.EmployerProfile$creditLedgerArgs<ExtArgs>
+  relocationInquiries?: boolean | Prisma.EmployerProfile$relocationInquiriesArgs<ExtArgs>
   assignedAgent?: boolean | Prisma.EmployerProfile$assignedAgentArgs<ExtArgs>
   documents?: boolean | Prisma.EmployerProfile$documentsArgs<ExtArgs>
   jobs?: boolean | Prisma.EmployerProfile$jobsArgs<ExtArgs>
@@ -3028,6 +3874,11 @@ export type EmployerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   subscriptionStatus?: boolean
   subscribedAt?: boolean
   periodEnd?: boolean
+  autoRenew?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  paystackSubscriptionCode?: boolean
+  paystackEmailToken?: boolean
   allowanceCredits?: boolean
   purchasedCredits?: boolean
   creditsGrantedAt?: boolean
@@ -3064,6 +3915,11 @@ export type EmployerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   subscriptionStatus?: boolean
   subscribedAt?: boolean
   periodEnd?: boolean
+  autoRenew?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  paystackSubscriptionCode?: boolean
+  paystackEmailToken?: boolean
   allowanceCredits?: boolean
   purchasedCredits?: boolean
   creditsGrantedAt?: boolean
@@ -3100,6 +3956,11 @@ export type EmployerProfileSelectScalar = {
   subscriptionStatus?: boolean
   subscribedAt?: boolean
   periodEnd?: boolean
+  autoRenew?: boolean
+  stripeCustomerId?: boolean
+  stripeSubscriptionId?: boolean
+  paystackSubscriptionCode?: boolean
+  paystackEmailToken?: boolean
   allowanceCredits?: boolean
   purchasedCredits?: boolean
   creditsGrantedAt?: boolean
@@ -3121,10 +3982,12 @@ export type EmployerProfileSelectScalar = {
   deletedAt?: boolean
 }
 
-export type EmployerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "kind" | "employerTypeId" | "accountType" | "currency" | "countryCode" | "planTier" | "subscriptionStatus" | "subscribedAt" | "periodEnd" | "allowanceCredits" | "purchasedCredits" | "creditsGrantedAt" | "orgName" | "sector" | "cacNumber" | "contactName" | "address" | "country" | "verificationStatus" | "reviewNotes" | "suspendedAt" | "suspendedReason" | "ratingAvg" | "ratingCount" | "assignedAgentId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["employerProfile"]>
+export type EmployerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "kind" | "employerTypeId" | "accountType" | "currency" | "countryCode" | "planTier" | "subscriptionStatus" | "subscribedAt" | "periodEnd" | "autoRenew" | "stripeCustomerId" | "stripeSubscriptionId" | "paystackSubscriptionCode" | "paystackEmailToken" | "allowanceCredits" | "purchasedCredits" | "creditsGrantedAt" | "orgName" | "sector" | "cacNumber" | "contactName" | "address" | "country" | "verificationStatus" | "reviewNotes" | "suspendedAt" | "suspendedReason" | "ratingAvg" | "ratingCount" | "assignedAgentId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["employerProfile"]>
 export type EmployerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   employerType?: boolean | Prisma.EmployerProfile$employerTypeArgs<ExtArgs>
+  creditLedger?: boolean | Prisma.EmployerProfile$creditLedgerArgs<ExtArgs>
+  relocationInquiries?: boolean | Prisma.EmployerProfile$relocationInquiriesArgs<ExtArgs>
   assignedAgent?: boolean | Prisma.EmployerProfile$assignedAgentArgs<ExtArgs>
   documents?: boolean | Prisma.EmployerProfile$documentsArgs<ExtArgs>
   jobs?: boolean | Prisma.EmployerProfile$jobsArgs<ExtArgs>
@@ -3150,6 +4013,8 @@ export type $EmployerProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     employerType: Prisma.$EmployerTypePayload<ExtArgs> | null
+    creditLedger: Prisma.$InterviewCreditTransactionPayload<ExtArgs>[]
+    relocationInquiries: Prisma.$RelocationInquiryPayload<ExtArgs>[]
     assignedAgent: Prisma.$UserPayload<ExtArgs> | null
     documents: Prisma.$EmployerDocumentPayload<ExtArgs>[]
     jobs: Prisma.$JobPayload<ExtArgs>[]
@@ -3170,6 +4035,11 @@ export type $EmployerProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
     subscriptionStatus: $Enums.SubscriptionStatus
     subscribedAt: Date | null
     periodEnd: Date | null
+    autoRenew: boolean
+    stripeCustomerId: string | null
+    stripeSubscriptionId: string | null
+    paystackSubscriptionCode: string | null
+    paystackEmailToken: string | null
     allowanceCredits: number
     purchasedCredits: number
     creditsGrantedAt: Date | null
@@ -3585,6 +4455,8 @@ export interface Prisma__EmployerProfileClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   employerType<T extends Prisma.EmployerProfile$employerTypeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployerProfile$employerTypeArgs<ExtArgs>>): Prisma.Prisma__EmployerTypeClient<runtime.Types.Result.GetResult<Prisma.$EmployerTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  creditLedger<T extends Prisma.EmployerProfile$creditLedgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployerProfile$creditLedgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InterviewCreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  relocationInquiries<T extends Prisma.EmployerProfile$relocationInquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployerProfile$relocationInquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RelocationInquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedAgent<T extends Prisma.EmployerProfile$assignedAgentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployerProfile$assignedAgentArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   documents<T extends Prisma.EmployerProfile$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployerProfile$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployerDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobs<T extends Prisma.EmployerProfile$jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployerProfile$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3632,6 +4504,11 @@ export interface EmployerProfileFieldRefs {
   readonly subscriptionStatus: Prisma.FieldRef<"EmployerProfile", 'SubscriptionStatus'>
   readonly subscribedAt: Prisma.FieldRef<"EmployerProfile", 'DateTime'>
   readonly periodEnd: Prisma.FieldRef<"EmployerProfile", 'DateTime'>
+  readonly autoRenew: Prisma.FieldRef<"EmployerProfile", 'Boolean'>
+  readonly stripeCustomerId: Prisma.FieldRef<"EmployerProfile", 'String'>
+  readonly stripeSubscriptionId: Prisma.FieldRef<"EmployerProfile", 'String'>
+  readonly paystackSubscriptionCode: Prisma.FieldRef<"EmployerProfile", 'String'>
+  readonly paystackEmailToken: Prisma.FieldRef<"EmployerProfile", 'String'>
   readonly allowanceCredits: Prisma.FieldRef<"EmployerProfile", 'Int'>
   readonly purchasedCredits: Prisma.FieldRef<"EmployerProfile", 'Int'>
   readonly creditsGrantedAt: Prisma.FieldRef<"EmployerProfile", 'DateTime'>
@@ -4068,6 +4945,54 @@ export type EmployerProfile$employerTypeArgs<ExtArgs extends runtime.Types.Exten
    */
   include?: Prisma.EmployerTypeInclude<ExtArgs> | null
   where?: Prisma.EmployerTypeWhereInput
+}
+
+/**
+ * EmployerProfile.creditLedger
+ */
+export type EmployerProfile$creditLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InterviewCreditTransaction
+   */
+  select?: Prisma.InterviewCreditTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InterviewCreditTransaction
+   */
+  omit?: Prisma.InterviewCreditTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InterviewCreditTransactionInclude<ExtArgs> | null
+  where?: Prisma.InterviewCreditTransactionWhereInput
+  orderBy?: Prisma.InterviewCreditTransactionOrderByWithRelationInput | Prisma.InterviewCreditTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.InterviewCreditTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InterviewCreditTransactionScalarFieldEnum | Prisma.InterviewCreditTransactionScalarFieldEnum[]
+}
+
+/**
+ * EmployerProfile.relocationInquiries
+ */
+export type EmployerProfile$relocationInquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RelocationInquiry
+   */
+  select?: Prisma.RelocationInquirySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RelocationInquiry
+   */
+  omit?: Prisma.RelocationInquiryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RelocationInquiryInclude<ExtArgs> | null
+  where?: Prisma.RelocationInquiryWhereInput
+  orderBy?: Prisma.RelocationInquiryOrderByWithRelationInput | Prisma.RelocationInquiryOrderByWithRelationInput[]
+  cursor?: Prisma.RelocationInquiryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RelocationInquiryScalarFieldEnum | Prisma.RelocationInquiryScalarFieldEnum[]
 }
 
 /**

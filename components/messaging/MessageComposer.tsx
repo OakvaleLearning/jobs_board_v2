@@ -31,7 +31,7 @@ export default function MessageComposer({ conversationId }: { conversationId: st
   return (
     <Box>
       {state.message && !state.ok && (
-        <Alert severity="warning" sx={{ mb: 1 }}>
+        <Alert severity={state.code === "RELOCATION_ROUTED" ? "info" : "warning"} sx={{ mb: 1 }}>
           {state.message}
         </Alert>
       )}

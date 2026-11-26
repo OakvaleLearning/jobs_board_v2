@@ -11,6 +11,7 @@ import { prisma } from "@/lib/prisma";
 import { getBillingProfile, canUseCareOversight } from "@/lib/subscription";
 import CareLogTimeline from "@/components/carelogs/CareLogTimeline";
 import LinkButton from "@/components/LinkButton";
+import RequestUpdateButton from "@/components/carelogs/RequestUpdateButton";
 import { PageTransition } from "@/components/motion";
 import { formatDate } from "@/lib/format";
 
@@ -56,6 +57,7 @@ export default async function CareLogDetailPage({
       <Typography color="text.secondary" sx={{ mb: 3 }}>
         {placement.roleTitle} · started {formatDate(placement.startDate)}
       </Typography>
+      {workspace.active && <RequestUpdateButton workspaceId={workspace.id} />}
 
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 4 }}>

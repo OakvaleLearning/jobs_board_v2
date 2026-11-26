@@ -143,6 +143,22 @@ export type ComplaintDocument = Prisma.ComplaintDocumentModel
  */
 export type Invoice = Prisma.InvoiceModel
 /**
+ * Model InterviewCreditTransaction
+ * *
+ *  * One row per change to an employer's interview credit balance. The balance
+ *  * itself lives on EmployerProfile (allowance + purchased buckets); this is the
+ *  * auditable history behind it.
+ */
+export type InterviewCreditTransaction = Prisma.InterviewCreditTransactionModel
+/**
+ * Model RelocationInquiry
+ * *
+ *  * US-5.1 — an interaction routed to the Enterprise Placement Desk because it
+ *  * signalled overseas relocation. The interaction itself (job post, message,
+ *  * interview request, offer) is held back and no interview credit is spent.
+ */
+export type RelocationInquiry = Prisma.RelocationInquiryModel
+/**
  * Model Assessment
  * 
  */

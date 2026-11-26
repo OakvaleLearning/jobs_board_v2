@@ -13,6 +13,7 @@ import SupportAgentRoundedIcon from "@mui/icons-material/SupportAgentRounded";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 import BadgeRoundedIcon from "@mui/icons-material/BadgeRounded";
 import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
+import FlightTakeoffRoundedIcon from "@mui/icons-material/FlightTakeoffRounded";
 
 // Operational review pages — agents and admins both work here.
 const operationalNav = [
@@ -21,6 +22,7 @@ const operationalNav = [
   { label: "Certificates", href: "/admin/certificates", icon: <WorkspacePremiumRoundedIcon /> },
   { label: "Job Posts", href: "/admin/jobs", icon: <WorkRoundedIcon /> },
   { label: "Offers", href: "/admin/offers", icon: <LocalOfferRoundedIcon /> },
+  { label: "Relocation Desk", href: "/admin/relocation", icon: <FlightTakeoffRoundedIcon /> },
 ];
 
 // Configuration pages — Platform Admin only.

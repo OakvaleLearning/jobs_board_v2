@@ -422,6 +422,8 @@ export const ModelName = {
   ComplaintEvent: 'ComplaintEvent',
   ComplaintDocument: 'ComplaintDocument',
   Invoice: 'Invoice',
+  InterviewCreditTransaction: 'InterviewCreditTransaction',
+  RelocationInquiry: 'RelocationInquiry',
   Assessment: 'Assessment',
   CareLogWorkspace: 'CareLogWorkspace',
   CareLogEntry: 'CareLogEntry',
@@ -446,7 +448,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "workerProfile" | "education" | "experience" | "reference" | "workerDocument" | "employerProfile" | "employerDocument" | "workforceCategory" | "employerType" | "careType" | "job" | "jobCareType" | "application" | "shortlist" | "interview" | "offer" | "placement" | "contractTemplate" | "contract" | "welfareCheck" | "complaint" | "complaintEvent" | "complaintDocument" | "invoice" | "assessment" | "careLogWorkspace" | "careLogEntry" | "conversation" | "message" | "notification" | "auditLog" | "review" | "matchingModel"
+    modelProps: "user" | "workerProfile" | "education" | "experience" | "reference" | "workerDocument" | "employerProfile" | "employerDocument" | "workforceCategory" | "employerType" | "careType" | "job" | "jobCareType" | "application" | "shortlist" | "interview" | "offer" | "placement" | "contractTemplate" | "contract" | "welfareCheck" | "complaint" | "complaintEvent" | "complaintDocument" | "invoice" | "interviewCreditTransaction" | "relocationInquiry" | "assessment" | "careLogWorkspace" | "careLogEntry" | "conversation" | "message" | "notification" | "auditLog" | "review" | "matchingModel"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2300,6 +2302,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InterviewCreditTransaction: {
+      payload: Prisma.$InterviewCreditTransactionPayload<ExtArgs>
+      fields: Prisma.InterviewCreditTransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InterviewCreditTransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InterviewCreditTransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.InterviewCreditTransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InterviewCreditTransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>
+        }
+        findMany: {
+          args: Prisma.InterviewCreditTransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>[]
+        }
+        create: {
+          args: Prisma.InterviewCreditTransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>
+        }
+        createMany: {
+          args: Prisma.InterviewCreditTransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InterviewCreditTransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.InterviewCreditTransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>
+        }
+        update: {
+          args: Prisma.InterviewCreditTransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.InterviewCreditTransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InterviewCreditTransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InterviewCreditTransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.InterviewCreditTransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InterviewCreditTransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.InterviewCreditTransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInterviewCreditTransaction>
+        }
+        groupBy: {
+          args: Prisma.InterviewCreditTransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterviewCreditTransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InterviewCreditTransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InterviewCreditTransactionCountAggregateOutputType> | number
+        }
+      }
+    }
+    RelocationInquiry: {
+      payload: Prisma.$RelocationInquiryPayload<ExtArgs>
+      fields: Prisma.RelocationInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RelocationInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RelocationInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.RelocationInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RelocationInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.RelocationInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.RelocationInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.RelocationInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RelocationInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.RelocationInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>
+        }
+        update: {
+          args: Prisma.RelocationInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.RelocationInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RelocationInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RelocationInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.RelocationInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelocationInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.RelocationInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRelocationInquiry>
+        }
+        groupBy: {
+          args: Prisma.RelocationInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RelocationInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RelocationInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RelocationInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
     Assessment: {
       payload: Prisma.$AssessmentPayload<ExtArgs>
       fields: Prisma.AssessmentFieldRefs
@@ -3128,6 +3278,11 @@ export const EmployerProfileScalarFieldEnum = {
   subscriptionStatus: 'subscriptionStatus',
   subscribedAt: 'subscribedAt',
   periodEnd: 'periodEnd',
+  autoRenew: 'autoRenew',
+  stripeCustomerId: 'stripeCustomerId',
+  stripeSubscriptionId: 'stripeSubscriptionId',
+  paystackSubscriptionCode: 'paystackSubscriptionCode',
+  paystackEmailToken: 'paystackEmailToken',
   allowanceCredits: 'allowanceCredits',
   purchasedCredits: 'purchasedCredits',
   creditsGrantedAt: 'creditsGrantedAt',
@@ -3452,11 +3607,49 @@ export const InvoiceScalarFieldEnum = {
   providerRef: 'providerRef',
   lineItems: 'lineItems',
   purchase: 'purchase',
+  providerCheckoutId: 'providerCheckoutId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InterviewCreditTransactionScalarFieldEnum = {
+  id: 'id',
+  employerId: 'employerId',
+  type: 'type',
+  delta: 'delta',
+  remainingBalance: 'remainingBalance',
+  bucket: 'bucket',
+  candidateId: 'candidateId',
+  applicationId: 'applicationId',
+  invoiceId: 'invoiceId',
+  createdAt: 'createdAt'
+} as const
+
+export type InterviewCreditTransactionScalarFieldEnum = (typeof InterviewCreditTransactionScalarFieldEnum)[keyof typeof InterviewCreditTransactionScalarFieldEnum]
+
+
+export const RelocationInquiryScalarFieldEnum = {
+  id: 'id',
+  employerId: 'employerId',
+  source: 'source',
+  status: 'status',
+  matchedTerms: 'matchedTerms',
+  excerpt: 'excerpt',
+  jobId: 'jobId',
+  applicationId: 'applicationId',
+  conversationId: 'conversationId',
+  workerId: 'workerId',
+  adminNotes: 'adminNotes',
+  handledById: 'handledById',
+  handledAt: 'handledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RelocationInquiryScalarFieldEnum = (typeof RelocationInquiryScalarFieldEnum)[keyof typeof RelocationInquiryScalarFieldEnum]
 
 
 export const AssessmentScalarFieldEnum = {
@@ -4170,6 +4363,48 @@ export type ListEnumPaymentProviderFieldRefInput<$PrismaModel> = FieldRefInputTy
 
 
 /**
+ * Reference to a field of type 'CreditTransactionType'
+ */
+export type EnumCreditTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditTransactionType'>
+    
+
+
+/**
+ * Reference to a field of type 'CreditTransactionType[]'
+ */
+export type ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CreditTransactionType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'RelocationSource'
+ */
+export type EnumRelocationSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelocationSource'>
+    
+
+
+/**
+ * Reference to a field of type 'RelocationSource[]'
+ */
+export type ListEnumRelocationSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelocationSource[]'>
+    
+
+
+/**
+ * Reference to a field of type 'RelocationInquiryStatus'
+ */
+export type EnumRelocationInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelocationInquiryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'RelocationInquiryStatus[]'
+ */
+export type ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelocationInquiryStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'AssessmentType'
  */
 export type EnumAssessmentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssessmentType'>
@@ -4386,6 +4621,8 @@ export type GlobalOmitConfig = {
   complaintEvent?: Prisma.ComplaintEventOmit
   complaintDocument?: Prisma.ComplaintDocumentOmit
   invoice?: Prisma.InvoiceOmit
+  interviewCreditTransaction?: Prisma.InterviewCreditTransactionOmit
+  relocationInquiry?: Prisma.RelocationInquiryOmit
   assessment?: Prisma.AssessmentOmit
   careLogWorkspace?: Prisma.CareLogWorkspaceOmit
   careLogEntry?: Prisma.CareLogEntryOmit

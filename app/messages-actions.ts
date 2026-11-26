@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { audit } from "@/lib/audit";
 import { notify } from "@/lib/notifications";
 import { containsContactInfo, getOrCreateConversation } from "@/lib/messaging";
+import { detectRelocationIntent, routeToEnterpriseDesk, RELOCATION_PROMPT } from "@/lib/relocation";
 import type { FormState } from "@/lib/forms";
 
 /** Employer starts (or reopens) a conversation with a worker, then opens the thread. */
@@ -45,6 +46,33 @@ export async function sendMessage(_prev: FormState, formData: FormData): Promise
     },
   });
   if (!conversation) return { ok: false, message: "Conversation not found." };
+
+  // US-5.1 — an employer raising overseas relocation is routed to the
+  // Enterprise Placement Desk; the message is held, not delivered.
+  if (user.role === "EMPLOYER") {
+    const relocation = detectRelocationIntent(body);
+    if (relocation.flagged) {
+      const employer = await prisma.employerProfile.findUnique({ where: { userId: user.id } });
+      const worker = await prisma.workerProfile.findUnique({
+        where: { userId: conversation.workerUserId },
+        select: { id: true },
+      });
+      if (employer) {
+        await routeToEnterpriseDesk({
+          employerId: employer.id,
+          userId: user.id,
+          employerName: employer.orgName ?? employer.contactName ?? user.name ?? "An employer",
+          source: "MESSAGE",
+          terms: relocation.terms,
+          excerpt: relocation.excerpt,
+          conversationId,
+          jobId: conversation.jobId ?? undefined,
+          workerId: worker?.id,
+        });
+      }
+      return { ok: false, code: "RELOCATION_ROUTED", message: RELOCATION_PROMPT };
+    }
+  }
 
   await prisma.message.create({ data: { conversationId, senderId: user.id, body } });
   await prisma.conversation.update({ where: { id: conversationId }, data: { updatedAt: new Date() } });

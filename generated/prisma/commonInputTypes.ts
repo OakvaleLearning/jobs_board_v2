@@ -888,6 +888,57 @@ export type EnumPaymentProviderNullableWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumPaymentProviderNullableFilter<$PrismaModel>
 }
 
+export type EnumCreditTransactionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditTransactionType | Prisma.EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTransactionTypeFilter<$PrismaModel> | $Enums.CreditTransactionType
+}
+
+export type EnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditTransactionType | Prisma.EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreditTransactionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+}
+
+export type EnumRelocationSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationSource | Prisma.EnumRelocationSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationSourceFilter<$PrismaModel> | $Enums.RelocationSource
+}
+
+export type EnumRelocationInquiryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationInquiryStatus | Prisma.EnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationInquiryStatusFilter<$PrismaModel> | $Enums.RelocationInquiryStatus
+}
+
+export type EnumRelocationSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationSource | Prisma.EnumRelocationSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationSourceWithAggregatesFilter<$PrismaModel> | $Enums.RelocationSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelocationSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelocationSourceFilter<$PrismaModel>
+}
+
+export type EnumRelocationInquiryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationInquiryStatus | Prisma.EnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationInquiryStatusWithAggregatesFilter<$PrismaModel> | $Enums.RelocationInquiryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelocationInquiryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelocationInquiryStatusFilter<$PrismaModel>
+}
+
 export type EnumAssessmentTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.AssessmentType | Prisma.EnumAssessmentTypeFieldRefInput<$PrismaModel>
   in?: $Enums.AssessmentType[] | Prisma.ListEnumAssessmentTypeFieldRefInput<$PrismaModel>
@@ -1759,6 +1810,57 @@ export type NestedEnumPaymentProviderNullableWithAggregatesFilter<$PrismaModel =
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPaymentProviderNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPaymentProviderNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumCreditTransactionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditTransactionType | Prisma.EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTransactionTypeFilter<$PrismaModel> | $Enums.CreditTransactionType
+}
+
+export type NestedEnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CreditTransactionType | Prisma.EnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CreditTransactionType[] | Prisma.ListEnumCreditTransactionTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCreditTransactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.CreditTransactionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCreditTransactionTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumRelocationSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationSource | Prisma.EnumRelocationSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationSourceFilter<$PrismaModel> | $Enums.RelocationSource
+}
+
+export type NestedEnumRelocationInquiryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationInquiryStatus | Prisma.EnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationInquiryStatusFilter<$PrismaModel> | $Enums.RelocationInquiryStatus
+}
+
+export type NestedEnumRelocationSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationSource | Prisma.EnumRelocationSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationSource[] | Prisma.ListEnumRelocationSourceFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationSourceWithAggregatesFilter<$PrismaModel> | $Enums.RelocationSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelocationSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelocationSourceFilter<$PrismaModel>
+}
+
+export type NestedEnumRelocationInquiryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelocationInquiryStatus | Prisma.EnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RelocationInquiryStatus[] | Prisma.ListEnumRelocationInquiryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRelocationInquiryStatusWithAggregatesFilter<$PrismaModel> | $Enums.RelocationInquiryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelocationInquiryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelocationInquiryStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumAssessmentTypeFilter<$PrismaModel = never> = {

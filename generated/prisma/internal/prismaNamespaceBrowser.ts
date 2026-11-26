@@ -76,6 +76,8 @@ export const ModelName = {
   ComplaintEvent: 'ComplaintEvent',
   ComplaintDocument: 'ComplaintDocument',
   Invoice: 'Invoice',
+  InterviewCreditTransaction: 'InterviewCreditTransaction',
+  RelocationInquiry: 'RelocationInquiry',
   Assessment: 'Assessment',
   CareLogWorkspace: 'CareLogWorkspace',
   CareLogEntry: 'CareLogEntry',
@@ -226,6 +228,11 @@ export const EmployerProfileScalarFieldEnum = {
   subscriptionStatus: 'subscriptionStatus',
   subscribedAt: 'subscribedAt',
   periodEnd: 'periodEnd',
+  autoRenew: 'autoRenew',
+  stripeCustomerId: 'stripeCustomerId',
+  stripeSubscriptionId: 'stripeSubscriptionId',
+  paystackSubscriptionCode: 'paystackSubscriptionCode',
+  paystackEmailToken: 'paystackEmailToken',
   allowanceCredits: 'allowanceCredits',
   purchasedCredits: 'purchasedCredits',
   creditsGrantedAt: 'creditsGrantedAt',
@@ -550,11 +557,49 @@ export const InvoiceScalarFieldEnum = {
   providerRef: 'providerRef',
   lineItems: 'lineItems',
   purchase: 'purchase',
+  providerCheckoutId: 'providerCheckoutId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InterviewCreditTransactionScalarFieldEnum = {
+  id: 'id',
+  employerId: 'employerId',
+  type: 'type',
+  delta: 'delta',
+  remainingBalance: 'remainingBalance',
+  bucket: 'bucket',
+  candidateId: 'candidateId',
+  applicationId: 'applicationId',
+  invoiceId: 'invoiceId',
+  createdAt: 'createdAt'
+} as const
+
+export type InterviewCreditTransactionScalarFieldEnum = (typeof InterviewCreditTransactionScalarFieldEnum)[keyof typeof InterviewCreditTransactionScalarFieldEnum]
+
+
+export const RelocationInquiryScalarFieldEnum = {
+  id: 'id',
+  employerId: 'employerId',
+  source: 'source',
+  status: 'status',
+  matchedTerms: 'matchedTerms',
+  excerpt: 'excerpt',
+  jobId: 'jobId',
+  applicationId: 'applicationId',
+  conversationId: 'conversationId',
+  workerId: 'workerId',
+  adminNotes: 'adminNotes',
+  handledById: 'handledById',
+  handledAt: 'handledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RelocationInquiryScalarFieldEnum = (typeof RelocationInquiryScalarFieldEnum)[keyof typeof RelocationInquiryScalarFieldEnum]
 
 
 export const AssessmentScalarFieldEnum = {

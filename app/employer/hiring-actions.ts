@@ -9,10 +9,16 @@ import { zodFieldErrors, type FormState } from "@/lib/forms";
 import { z } from "zod";
 import {
   spendInterviewCredit,
-  refreshCreditsIfDue,
+  refundInterviewCredit,
   subscriptionActive,
 } from "@/lib/subscription";
-import { meetingUrlFor } from "@/lib/interviews";
+import { ensureMeetingLink } from "@/lib/interviews";
+import {
+  detectRelocationIntent,
+  jobHasOpenRelocationInquiry,
+  routeToEnterpriseDesk,
+  RELOCATION_PROMPT,
+} from "@/lib/relocation";
 import { CURRENCIES } from "@/lib/constants";
 import type { EmploymentType, InterviewFormat } from "@/generated/prisma/client";
 
@@ -56,14 +62,31 @@ export async function requestInterview(_prev: FormState, formData: FormData): Pr
   const employer = await prisma.employerProfile.findUnique({ where: { userId: user.id } });
   if (!employer) return { ok: false, message: "Complete your company profile first." };
 
+  // US-5.1 AC3 — a booking against a relocation job is routed to the
+  // Enterprise Placement Desk *before* any credit is touched.
+  const relocation = detectRelocationIntent(app.job.title, app.job.description);
+  if (relocation.flagged || (await jobHasOpenRelocationInquiry(app.jobId))) {
+    await routeToEnterpriseDesk({
+      employerId: employer.id,
+      userId: user.id,
+      employerName: employer.orgName ?? employer.contactName ?? user.name ?? "An employer",
+      source: "INTERVIEW_REQUEST",
+      terms: relocation.flagged ? relocation.terms : ["job already flagged"],
+      excerpt: relocation.flagged ? relocation.excerpt : app.job.title,
+      jobId: app.jobId,
+      applicationId,
+      workerId: app.workerId,
+    });
+    return { ok: false, code: "RELOCATION_ROUTED", message: RELOCATION_PROMPT };
+  }
+
   const metered = format === "VIDEO";
   // Only charge once per interview, even across reschedules and format changes.
   const mustCharge = metered && !existing?.creditCharged;
   let meetingUrl = existing?.meetingUrl ?? null;
 
   if (metered) {
-    const fresh = await refreshCreditsIfDue(employer);
-    if (!subscriptionActive(fresh)) {
+    if (!subscriptionActive(employer)) {
       return {
         ok: false,
         code: "NO_SUBSCRIPTION",
@@ -71,7 +94,10 @@ export async function requestInterview(_prev: FormState, formData: FormData): Pr
       };
     }
     if (mustCharge) {
-      const spend = await spendInterviewCredit(employer.id);
+      const spend = await spendInterviewCredit(employer.id, {
+        candidateId: app.workerId,
+        applicationId,
+      });
       if (!spend.ok) {
         // The client turns this into the upgrade / buy-a-credit dialog.
         return spend.reason === "no_credits"
@@ -87,7 +113,19 @@ export async function requestInterview(_prev: FormState, formData: FormData): Pr
             };
       }
     }
-    meetingUrl ??= meetingUrlFor(applicationId);
+    try {
+      // Re-bound on every (re)schedule so the room window follows the slots.
+      meetingUrl = await ensureMeetingLink(applicationId, parsed.data.times);
+    } catch (e) {
+      // Never keep a credit for an interview we couldn't create a room for.
+      if (mustCharge) {
+        await refundInterviewCredit(employer.id, { candidateId: app.workerId, applicationId });
+      }
+      return {
+        ok: false,
+        message: e instanceof Error ? e.message : "Could not create the video room. Try again.",
+      };
+    }
   }
 
   await prisma.interview.upsert({
@@ -167,6 +205,26 @@ export async function makeOffer(_prev: FormState, formData: FormData): Promise<F
   });
   if (!parsed.success) return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
   const d = parsed.data;
+
+  // US-5.1 — an offer that signals overseas relocation goes to the desk.
+  const relocation = detectRelocationIntent(d.roleTitle, d.location, d.conditions, d.hours);
+  if (relocation.flagged) {
+    const employer = await prisma.employerProfile.findUnique({ where: { userId: user.id } });
+    if (employer) {
+      await routeToEnterpriseDesk({
+        employerId: employer.id,
+        userId: user.id,
+        employerName: employer.orgName ?? employer.contactName ?? user.name ?? "An employer",
+        source: "OFFER",
+        terms: relocation.terms,
+        excerpt: relocation.excerpt,
+        jobId: app.jobId,
+        applicationId,
+        workerId: app.workerId,
+      });
+    }
+    return { ok: false, code: "RELOCATION_ROUTED", message: RELOCATION_PROMPT };
+  }
 
   // Offers are reviewed by Oakvale before reaching the worker.
   await prisma.offer.upsert({

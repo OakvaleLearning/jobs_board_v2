@@ -4,6 +4,7 @@ import { notify } from "@/lib/notifications";
 import { sendEmail, emailLayout } from "@/lib/email";
 import { canUseCareOversight } from "@/lib/subscription";
 import { formatDate } from "@/lib/format";
+import { sendWhatsApp } from "@/lib/whatsapp";
 
 /**
  * Module 4 — the Digital Care Log workspace (US-4.1).
@@ -45,6 +46,13 @@ export async function ensureCareLogWorkspace(placementId: string) {
     body: `Your sponsor for "${placement.roleTitle}" receives care updates through Oakvale. Add an entry after each shift.`,
     link: "/worker/care-logs",
     email: true,
+  });
+  // US-4.1 AC2 — the WhatsApp trigger: a one-tap link to the mobile form.
+  await sendWhatsApp({
+    phone: placement.worker.user.phone,
+    name: placement.worker.user.name,
+    message: `your sponsor for "${placement.roleTitle}" receives daily care updates through Oakvale. Tap the link after each shift to add an entry.`,
+    link: "/worker/care-logs",
   });
 
   await notify({
@@ -186,4 +194,47 @@ function escapeHtml(value: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/** Minimum gap between sponsor nudges, so a caregiver isn't spammed. */
+const NUDGE_INTERVAL_MS = 6 * 60 * 60 * 1000;
+
+/**
+ * A sponsor asks the caregiver for a fresh update — sent in-app and over
+ * WhatsApp. Returns false when a nudge was sent too recently.
+ */
+export async function nudgeCaregiver(workspaceId: string, sponsorUserId: string): Promise<boolean> {
+  const since = new Date(Date.now() - NUDGE_INTERVAL_MS);
+  const recent = await prisma.auditLog.count({
+    where: { action: "carelog.nudge", entityId: workspaceId, createdAt: { gte: since } },
+  });
+  if (recent > 0) return false;
+
+  const workspace = await prisma.careLogWorkspace.findUnique({
+    where: { id: workspaceId },
+    include: { placement: { include: { worker: { include: { user: true } } } } },
+  });
+  if (!workspace?.active) return false;
+  const { worker, roleTitle } = workspace.placement;
+
+  await notify({
+    userId: worker.userId,
+    type: "carelog.nudge",
+    title: "Care update requested",
+    body: `Your sponsor for "${roleTitle}" would like a care log update.`,
+    link: "/worker/care-logs",
+  });
+  await sendWhatsApp({
+    phone: worker.user.phone,
+    name: worker.user.name,
+    message: `your sponsor for "${roleTitle}" has asked for a care update. Tap to add one now.`,
+    link: "/worker/care-logs",
+  });
+  await audit({
+    userId: sponsorUserId,
+    action: "carelog.nudge",
+    entityType: "CareLogWorkspace",
+    entityId: workspaceId,
+  });
+  return true;
 }

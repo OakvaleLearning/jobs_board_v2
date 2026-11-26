@@ -13,7 +13,7 @@ export type FormState = {
    * message" isn't the right response. Used by the interview flow to open the
    * upgrade / buy-a-credit dialog instead of surfacing an error.
    */
-  code?: "OUT_OF_CREDITS" | "NO_SUBSCRIPTION";
+  code?: "OUT_OF_CREDITS" | "NO_SUBSCRIPTION" | "RELOCATION_ROUTED";
   /**
    * The raw values the user submitted. React 19 automatically resets an
    * uncontrolled `<form action={fn}>` after the action runs — including on a

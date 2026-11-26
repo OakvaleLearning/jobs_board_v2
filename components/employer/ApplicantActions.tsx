@@ -114,7 +114,9 @@ export default function ApplicantActions({
             <input type="hidden" name="applicationId" value={applicationId} />
             <Stack spacing={2} sx={{ mt: 1 }}>
               {ivState.message && !ivState.ok && ivState.code !== "OUT_OF_CREDITS" && (
-                <Alert severity="error">{ivState.message}</Alert>
+                <Alert severity={ivState.code === "RELOCATION_ROUTED" ? "info" : "error"}>
+                  {ivState.message}
+                </Alert>
               )}
               <TextField
                 select
@@ -164,7 +166,9 @@ export default function ApplicantActions({
             <Grid container spacing={2} sx={{ mt: 0.5 }}>
               {offerState.message && !offerState.ok && (
                 <Grid size={12}>
-                  <Alert severity="error">{offerState.message}</Alert>
+                  <Alert severity={offerState.code === "RELOCATION_ROUTED" ? "info" : "error"}>
+                    {offerState.message}
+                  </Alert>
                 </Grid>
               )}
               <Grid size={12}>

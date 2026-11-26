@@ -130,8 +130,12 @@ export default async function EmployerPlansPage({ searchParams }: PageProps<"/em
           {active && employer.planTier && (
             <Alert severity="success" sx={{ mt: 2.5 }}>
               <strong>{planTierLabels[employer.planTier]}</strong> plan active
-              {employer.periodEnd ? ` until ${formatDate(employer.periodEnd)}` : ""}. Your monthly
-              interview allowance is re-granted at the start of each period.
+              {employer.periodEnd
+                ? employer.autoRenew
+                  ? ` — renews automatically on ${formatDate(employer.periodEnd)}`
+                  : ` until ${formatDate(employer.periodEnd)}`
+                : ""}
+              . Your interview allowance is re-granted each time the plan renews.
             </Alert>
           )}
           {!active && (
@@ -146,8 +150,8 @@ export default async function EmployerPlansPage({ searchParams }: PageProps<"/em
       {!gateway.isLive() && (
         <Alert severity="info" sx={{ mb: 3 }}>
           {diaspora
-            ? "The Stripe/PayPal integration isn't wired to live credentials yet, so diaspora checkouts run in simulation mode — plans activate immediately and no money moves."
-            : "Paystack isn't configured, so checkout runs in simulation mode."}
+            ? "Neither Stripe nor PayPal has live credentials configured, so checkout runs in simulation mode — plans activate immediately and no money moves."
+            : "Neither Paystack nor Flutterwave has live credentials configured, so checkout runs in simulation mode."}
         </Alert>
       )}
 

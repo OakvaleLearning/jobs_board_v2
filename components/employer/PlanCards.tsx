@@ -41,6 +41,7 @@ export default function PlanCards({
 }) {
   const [pendingTier, setPendingTier] = useState<PlanTier | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [, startTransition] = useTransition();
   const router = useRouter();
 
@@ -54,7 +55,10 @@ export default function PlanCards({
       }
       setPendingTier(null);
       if (res.error) setError(res.error);
-      else router.refresh();
+      else {
+        if (res.notice) setNotice(res.notice);
+        router.refresh();
+      }
     });
   }
 
@@ -132,6 +136,11 @@ export default function PlanCards({
       <Snackbar open={!!error} autoHideDuration={6000} onClose={() => setError(null)}>
         <Alert severity="error" onClose={() => setError(null)}>
           {error}
+        </Alert>
+      </Snackbar>
+      <Snackbar open={!!notice} autoHideDuration={8000} onClose={() => setNotice(null)}>
+        <Alert severity="info" onClose={() => setNotice(null)}>
+          {notice}
         </Alert>
       </Snackbar>
     </>
