@@ -76,7 +76,7 @@ export default function WorkerCard({ worker }: { worker: WorkerCardData }) {
           {worker.diasporaReady && (
             <Chip
               icon={<VideocamRoundedIcon />}
-              label="Diaspora-ready"
+              label="Remote-ready"
               color="secondary"
               size="small"
             />

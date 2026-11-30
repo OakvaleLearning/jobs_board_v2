@@ -13,6 +13,7 @@ import {
   creditsUsedThisCycle,
 } from "@/lib/subscription";
 import { gatewayFor } from "@/lib/payments";
+import { syncEmployerRegion } from "@/lib/region";
 import { creditPrice, planTierLabels } from "@/lib/plans";
 import StatusBadge from "@/components/StatusBadge";
 import EmptyState from "@/components/EmptyState";
@@ -42,7 +43,8 @@ const ledgerLabels: Record<CreditTransactionType, string> = {
 
 export default async function EmployerBillingPage({ searchParams }: PageProps<"/employer/billing">) {
   const user = await requireRole("EMPLOYER");
-  const employer = await getBillingProfile(user.id);
+  const profile = await getBillingProfile(user.id);
+  const employer = profile ? await syncEmployerRegion(profile) : null;
   const sp = await searchParams;
   const reference = typeof sp.reference === "string" ? sp.reference : null;
 
@@ -104,8 +106,7 @@ export default async function EmployerBillingPage({ searchParams }: PageProps<"/
               {planActive && employer?.planTier ? (
                 <>
                   <Typography sx={{ fontWeight: 600, mb: 0.5 }}>
-                    {planTierLabels[employer.planTier]} ·{" "}
-                    {employer.accountType === "DIASPORA_GLOBAL" ? "Diaspora Sponsor" : "Local Employer"}
+                    {planTierLabels[employer.planTier]}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                     {employer.autoRenew ? "Renews automatically" : "Access until"}{" "}

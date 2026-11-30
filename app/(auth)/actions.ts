@@ -9,13 +9,11 @@ import { audit } from "@/lib/audit";
 import { notifyAdmins } from "@/lib/notifications";
 import { signupSchema, loginSchema } from "@/lib/validation/auth";
 import { zodFieldErrors, type FormState } from "@/lib/forms";
+import { detectRegion } from "@/lib/region";
 
 export async function signupAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const raw = {
     role: formData.get("role"),
-    accountType: formData.get("accountType") || undefined,
-    currency: formData.get("currency") || undefined,
-    countryCode: formData.get("countryCode") || undefined,
     name: formData.get("name"),
     email: formData.get("email"),
     phone: formData.get("phone"),
@@ -37,6 +35,10 @@ export async function signupAction(_prev: FormState, formData: FormData): Promis
 
   const passwordHash = await bcrypt.hash(data.password, 10);
 
+  // The employer's region (plans, currency, payment gateway) comes from the
+  // country they sign up from — never asked, never shown.
+  const { region } = await detectRegion();
+
   const user = await prisma.user.create({
     data: {
       email: data.email,
@@ -48,20 +50,18 @@ export async function signupAction(_prev: FormState, formData: FormData): Promis
       referrerName: data.referralSource === "PERSONAL_REFERRAL" ? data.referrerName : null,
       // Workers get a draft profile immediately so onboarding can auto-save.
       workerProfile: data.role === "WORKER" ? { create: {} } : undefined,
-      // US-1.1 AC4 — the employer's account type, currency and country are
-      // recorded at signup so plan pricing and gateway routing are settled
-      // before they reach the dashboard. `kind` is provisional: the onboarding
-      // step immediately asks whether they are an individual or organization.
+      // Region is detected, not chosen. Billing itself is set up later from
+      // the dashboard. `kind` is provisional: onboarding asks individual vs
+      // organization.
       employerProfile:
         data.role === "EMPLOYER"
           ? {
               create: {
                 kind: "INDIVIDUAL",
-                accountType: data.accountType!,
-                currency: data.currency!,
-                countryCode:
-                  data.accountType === "LOCAL_NG" ? "NG" : data.countryCode!.toUpperCase(),
-                country: data.accountType === "LOCAL_NG" ? "Nigeria" : null,
+                accountType: region.accountType,
+                currency: region.currency,
+                countryCode: region.countryCode,
+                country: region.countryCode === "NG" ? "Nigeria" : null,
               },
             }
           : undefined,
@@ -73,7 +73,7 @@ export async function signupAction(_prev: FormState, formData: FormData): Promis
     action: "user.signup",
     entityType: "User",
     entityId: user.id,
-    meta: { role: data.role, accountType: data.accountType, currency: data.currency },
+    meta: { role: data.role, ...(data.role === "EMPLOYER" ? { region: region.countryCode } : {}) },
   });
 
   if (data.role === "WORKER") {

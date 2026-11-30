@@ -57,8 +57,8 @@ export default async function WorkerProfileView({ params }: PageProps<"/employer
   const reviews = await visibleReviewsForWorker(worker.userId);
   const selfie = worker.documents.find((d) => d.type === "SELFIE");
 
-  // US-2.1 — the pack itself is Diaspora-only, but the section is rendered for
-  // everyone so a local employer gets the explanation rather than silence.
+  // US-2.1 — the pack is only offered to accounts outside Nigeria; for them it
+  // is shown locked (with an upgrade prompt) until they hold a plan.
   const vettingUnlocked = canViewVettingPack(profile);
   const videoIntro = worker.documents.find((d) => d.type === "VIDEO_INTRO");
   const hasDoc = (types: string[]) => worker.documents.some((d) => types.includes(d.type));
@@ -221,13 +221,15 @@ export default async function WorkerProfileView({ params }: PageProps<"/employer
             </CardContent>
           </Card>
 
-          <VettingPackSection
-            workerId={worker.id}
-            workerName={worker.user.name}
-            unlocked={vettingUnlocked}
-            videoUrl={videoIntro?.fileUrl ?? null}
-            checks={vettingChecks}
-          />
+          {profile?.accountType === "DIASPORA_GLOBAL" && (
+            <VettingPackSection
+              workerId={worker.id}
+              workerName={worker.user.name}
+              unlocked={vettingUnlocked}
+              videoUrl={videoIntro?.fileUrl ?? null}
+              checks={vettingChecks}
+            />
+          )}
         </Grid>
       </Grid>
     </PageTransition>

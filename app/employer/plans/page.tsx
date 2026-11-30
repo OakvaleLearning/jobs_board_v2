@@ -11,20 +11,20 @@ import {
   plansFor,
   planTierLabels,
   planPrice,
-  gatewayLabels,
-  accountTypeLabels,
   creditPrice,
 } from "@/lib/plans";
 import { gatewayFor } from "@/lib/payments";
-import { formatMoney, currencyLabels } from "@/lib/constants";
+import { formatMoney } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import PlanCards, { type PlanCardModel } from "@/components/employer/PlanCards";
 import PlanCallback from "@/components/employer/PlanCallback";
+import { syncEmployerRegion } from "@/lib/region";
 import { PageTransition } from "@/components/motion";
 
 export default async function EmployerPlansPage({ searchParams }: PageProps<"/employer/plans">) {
   const user = await requireRole("EMPLOYER");
-  const employer = await getBillingProfile(user.id);
+  const profile = await getBillingProfile(user.id);
+  const employer = profile ? await syncEmployerRegion(profile) : null;
   const sp = await searchParams;
   const reference = typeof sp.reference === "string" ? sp.reference : null;
 
@@ -42,7 +42,6 @@ export default async function EmployerPlansPage({ searchParams }: PageProps<"/em
   const { accountType, currency } = employer;
   const active = subscriptionActive(employer);
   const gateway = gatewayFor(accountType, currency);
-  const diaspora = accountType === "DIASPORA_GLOBAL";
 
   const cards: PlanCardModel[] = plansFor(accountType).map((plan) => ({
     tier: plan.tier,
@@ -53,8 +52,8 @@ export default async function EmployerPlansPage({ searchParams }: PageProps<"/em
     features: [
       {
         label: plan.features.diasporaReadyPool
-          ? "Full verified + diaspora-ready candidate pool"
-          : "Full verified local candidate pool",
+          ? "Full verified candidate pool, with remote-ready profiles flagged"
+          : "Full verified candidate pool",
         included: true,
       },
       {
@@ -103,21 +102,11 @@ export default async function EmployerPlansPage({ searchParams }: PageProps<"/em
           >
             <Box>
               <Typography variant="subtitle2" color="text.secondary">
-                Account type
+                Current plan
               </Typography>
-              <Typography sx={{ fontWeight: 600 }}>{accountTypeLabels[accountType]}</Typography>
-            </Box>
-            <Box>
-              <Typography variant="subtitle2" color="text.secondary">
-                Billing currency
+              <Typography sx={{ fontWeight: 600 }}>
+                {active && employer.planTier ? planTierLabels[employer.planTier] : "None"}
               </Typography>
-              <Typography sx={{ fontWeight: 600 }}>{currencyLabels[currency]}</Typography>
-            </Box>
-            <Box>
-              <Typography variant="subtitle2" color="text.secondary">
-                Payment routing
-              </Typography>
-              <Typography sx={{ fontWeight: 600 }}>{gatewayLabels[accountType]}</Typography>
             </Box>
             <Box>
               <Typography variant="subtitle2" color="text.secondary">
@@ -149,9 +138,8 @@ export default async function EmployerPlansPage({ searchParams }: PageProps<"/em
 
       {!gateway.isLive() && (
         <Alert severity="info" sx={{ mb: 3 }}>
-          {diaspora
-            ? "Neither Stripe nor PayPal has live credentials configured, so checkout runs in simulation mode — plans activate immediately and no money moves."
-            : "Neither Paystack nor Flutterwave has live credentials configured, so checkout runs in simulation mode."}
+          Checkout is running in simulation mode — plans activate immediately and no money
+          moves.
         </Alert>
       )}
 

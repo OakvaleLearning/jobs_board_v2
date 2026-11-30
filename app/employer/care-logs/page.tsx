@@ -9,7 +9,8 @@ import Button from "@mui/material/Button";
 import Link from "next/link";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import { requireRole } from "@/lib/session";
-import { getBillingProfile, canUseCareOversight } from "@/lib/subscription";
+import { notFound } from "next/navigation";
+import { getBillingProfile, canUseCareOversight, accountTypeOf } from "@/lib/subscription";
 import { workspacesForEmployer } from "@/lib/carelogs";
 import EmptyState from "@/components/EmptyState";
 import LinkButton from "@/components/LinkButton";
@@ -21,6 +22,8 @@ export default async function EmployerCareLogsPage() {
   const user = await requireRole("EMPLOYER");
   const employer = await getBillingProfile(user.id);
 
+  if (accountTypeOf(employer) !== "DIASPORA_GLOBAL") notFound();
+
   if (!canUseCareOversight(employer)) {
     return (
       <PageTransition>
@@ -28,9 +31,8 @@ export default async function EmployerCareLogsPage() {
           Care oversight
         </Typography>
         <Alert severity="info" sx={{ mb: 2 }}>
-          The Remote Care Oversight Suite — digital care logs and progress reports from the caregiver
-          — is included with Diaspora Sponsor plans, for families managing care in Nigeria from
-          abroad.
+          Care oversight — digital care logs and progress reports from your caregiver — is included
+          with every plan. Choose one to get started.
         </Alert>
         <LinkButton href="/employer/plans" variant="contained">
           Compare plans

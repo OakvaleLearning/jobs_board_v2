@@ -1,5 +1,7 @@
 import DashboardShell from "@/components/shell/DashboardShell";
 import { requireRole } from "@/lib/session";
+import { getBillingProfile } from "@/lib/subscription";
+import { syncEmployerRegion } from "@/lib/region";
 import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
 import WorkRoundedIcon from "@mui/icons-material/WorkRounded";
 import PeopleAltRoundedIcon from "@mui/icons-material/PeopleAltRounded";
@@ -32,8 +34,15 @@ const nav = [
 
 export default async function EmployerLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole("EMPLOYER");
+  const profile = await getBillingProfile(user.id);
+  const employer = profile ? await syncEmployerRegion(profile) : null;
+  // Remote care oversight only exists for accounts outside Nigeria.
+  const items =
+    employer?.accountType === "DIASPORA_GLOBAL"
+      ? nav
+      : nav.filter((item) => item.href !== "/employer/care-logs");
   return (
-    <DashboardShell nav={nav} roleLabel="Employer" userName={user.name ?? "Employer"}>
+    <DashboardShell nav={items} roleLabel="Employer" userName={user.name ?? "Employer"}>
       {children}
     </DashboardShell>
   );

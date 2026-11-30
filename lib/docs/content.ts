@@ -791,8 +791,8 @@ export const docs: DocArticle[] = [
       {
         type: "list",
         items: [
-          "Diaspora families are invoiced in pounds or dollars (GBP/USD). Once your payment is confirmed, the placement is triggered and can begin.",
-          "Corporate employers are invoiced in naira (NGN) through Paystack, usually on 30-day payment terms.",
+          "You're invoiced in your local currency. Once your payment is confirmed, the placement is triggered and can begin.",
+          "Corporate employers are usually on 30-day payment terms.",
           "You can track every invoice's status — Issued, Received, or Overdue — from your Billing dashboard, so you always know what's outstanding.",
         ],
       },
