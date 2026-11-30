@@ -280,7 +280,7 @@ function Hero({ data }: { data: LandingData }) {
       </Container>
 
       {/* Hero image with floating badges */}
-      <Container maxWidth="md" sx={{ position: "relative", zIndex: 1, mt: { xs: 5, md: 7 } }}>
+      <Container maxWidth="md" sx={{ position: "relative", zIndex: 1, mt: { xs: 5, md: 7 }, mb: { xs: 2, md: 4 } }}>
         <MotionBox
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -291,7 +291,7 @@ function Hero({ data }: { data: LandingData }) {
             sx={{
               position: "relative",
               aspectRatio: { xs: "4 / 3", md: "16 / 9" },
-              borderRadius: "32px 32px 0 0",
+              borderRadius: "32px",
               overflow: "hidden",
               backgroundImage: "url(/landing-hero.png)",
               backgroundSize: "cover",
@@ -358,51 +358,6 @@ function Hero({ data }: { data: LandingData }) {
           </MotionBox>
         </MotionBox>
       </Container>
-    </Box>
-  );
-}
-
-function Marquee({ data }: { data: LandingData }) {
-  const reduce = useReducedMotion();
-  const fallback = ["Nannies", "Elderly carers", "Home care aides", "Care assistants", "Live in carers"];
-  const names = data.categories.length >= 3 ? data.categories.map((c) => c.name) : fallback;
-  const items = [
-    ...names.map((n) => ({ label: n, icon: categoryIcon(n) })),
-    { label: "Verified identity", icon: <VerifiedRoundedIcon /> },
-    { label: "Conduct screened", icon: <ShieldRoundedIcon /> },
-    { label: "Managed placements", icon: <HandshakeRoundedIcon /> },
-  ];
-  const loop = [...items, ...items];
-
-  return (
-    <Box
-      sx={{
-        position: "relative",
-        zIndex: 2,
-        overflow: "hidden",
-        py: 2.25,
-        color: "#fff",
-        background: `linear-gradient(90deg, ${FOREST} 0%, #2B8C2B 50%, ${FOREST} 100%)`,
-      }}
-    >
-      <MotionBox
-        animate={reduce ? undefined : { x: ["0%", "-50%"] }}
-        transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-        sx={{ display: "flex", width: "max-content", gap: 6 }}
-      >
-        {loop.map((item, i) => (
-          <Stack
-            key={i}
-            direction="row"
-            spacing={1}
-            aria-hidden={i >= items.length}
-            sx={{ alignItems: "center", whiteSpace: "nowrap", fontWeight: 600, "& svg": { fontSize: 22 } }}
-          >
-            {item.icon}
-            <span>{item.label}</span>
-          </Stack>
-        ))}
-      </MotionBox>
     </Box>
   );
 }
@@ -950,7 +905,6 @@ export default function LandingView({ data }: { data: LandingData }) {
   return (
     <Box sx={{ bgcolor: "#fff" }}>
       <Hero data={data} />
-      <Marquee data={data} />
       <LatestRoles data={data} />
       <HowItWorks />
       <Marketplace data={data} />

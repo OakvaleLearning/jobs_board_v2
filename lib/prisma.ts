@@ -1,5 +1,6 @@
 import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { databaseUrl } from "@/lib/db-url";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof createClient> | undefined;
@@ -25,7 +26,7 @@ function isConnectionClosed(err: unknown): boolean {
 function createClient() {
   const adapter = new PrismaPg(
     {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: databaseUrl(),
       // Recycle idle connections client-side before the server drops them,
       // and keep sockets alive, to reduce the P1017 race window.
       idleTimeoutMillis: 5_000,
