@@ -1,31 +1,28 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import Image from "next/image";
 
-/** Oakvale wordmark with a leaf glyph — brand green + gold. */
+// Both logo files share the same ~3.57:1 aspect ratio.
+const ASPECT = 603 / 169;
+
+/** Oakvale brand logo — colour version on light backgrounds, white on dark. */
 export default function Logo({
   dark = false,
   size = 26,
 }: {
   dark?: boolean;
+  /** Visual scale; the rendered logo height is ~1.4× this value. */
   size?: number;
 }) {
+  const height = Math.round(size * 1.4);
+  const width = Math.round(height * ASPECT);
+
   return (
-    <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1 }}>
-      <Typography
-        component="span"
-        sx={{
-          fontWeight: 800,
-          fontSize: size * 0.72,
-          letterSpacing: "-0.02em",
-          color: dark ? "#fff" : "text.primary",
-          lineHeight: 1,
-        }}
-      >
-        Oakvale{" "}
-        <Box component="span" sx={{ color: dark ? "#E0C158" : "secondary.dark" }}>
-          Jobs
-        </Box>
-      </Typography>
-    </Box>
+    <Image
+      src={dark ? "/oakvale-logo-white.svg" : "/oakvale-new-300x84.png"}
+      alt="Oakvale"
+      width={width}
+      height={height}
+      priority
+      style={{ display: "block", width, height }}
+    />
   );
 }
