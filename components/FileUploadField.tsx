@@ -42,13 +42,13 @@ export default function FileUploadField({
         sx={{
           border: "1.5px dashed",
           borderColor: error ? "error.main" : dragOver ? "primary.main" : "divider",
-          bgcolor: dragOver ? "rgba(27,94,32,0.04)" : "background.paper",
+          bgcolor: dragOver ? "rgba(31, 122, 31,0.04)" : "background.paper",
           borderRadius: 3,
           p: 3,
           textAlign: "center",
           cursor: "pointer",
           transition: "all 0.2s",
-          "&:hover": { borderColor: "primary.main", bgcolor: "rgba(27,94,32,0.03)" },
+          "&:hover": { borderColor: "primary.main", bgcolor: "rgba(31, 122, 31,0.03)" },
         }}
       >
         {fileName ? (

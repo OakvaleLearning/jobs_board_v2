@@ -1,6 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
-const OAKVALE_GREEN = rgb(0.106, 0.369, 0.125); // #1B5E20
+const OAKVALE_GREEN = rgb(0.106, 0.369, 0.125); // #1F7A1F
 const GOLD = rgb(0.788, 0.635, 0.153); // #C9A227
 const INK = rgb(0.13, 0.13, 0.13);
 

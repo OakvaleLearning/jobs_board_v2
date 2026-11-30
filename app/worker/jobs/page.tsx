@@ -18,13 +18,30 @@ import LinkButton from "@/components/LinkButton";
 import CardLink from "@/components/CardLink";
 import { PageTransition } from "@/components/motion";
 
-export default async function WorkerJobsPage() {
+export default async function WorkerJobsPage({ searchParams }: PageProps<"/worker/jobs">) {
   const user = await requireRole("WORKER");
+  const sp = await searchParams;
+  const q = typeof sp.q === "string" ? sp.q.trim() : "";
+  const state = typeof sp.state === "string" ? sp.state.trim() : "";
   const worker = await getWorkerProfileByUserId(user.id);
   const block = worker ? applicationBlockReason(worker) : "Complete your profile first.";
 
   const jobs = await prisma.job.findMany({
-    where: { status: "APPROVED", visibility: "PUBLIC", deletedAt: null },
+    where: {
+      status: "APPROVED",
+      visibility: "PUBLIC",
+      deletedAt: null,
+      ...(state ? { state } : {}),
+      ...(q
+        ? {
+            OR: [
+              { title: { contains: q, mode: "insensitive" as const } },
+              { description: { contains: q, mode: "insensitive" as const } },
+              { workforceCategory: { name: { contains: q, mode: "insensitive" as const } } },
+            ],
+          }
+        : {}),
+    },
     include: {
       employer: { select: { orgName: true, kind: true } },
       workforceCategory: { select: { name: true } },
@@ -44,6 +61,19 @@ export default async function WorkerJobsPage() {
         Open roles from verified employers. Apply to the ones that match you.
       </Typography>
 
+      {(q || state) && (
+        <Stack direction="row" spacing={1} sx={{ mb: 3, alignItems: "center", flexWrap: "wrap", gap: 1 }}>
+          <Typography variant="body2" color="text.secondary">
+            Showing results for
+          </Typography>
+          {q && <Chip label={`“${q}”`} size="small" />}
+          {state && <Chip label={state} size="small" icon={<PlaceRoundedIcon />} />}
+          <LinkButton href="/worker/jobs" size="small">
+            Clear
+          </LinkButton>
+        </Stack>
+      )}
+
       {block && (
         <Alert severity="warning" sx={{ mb: 3 }}>
           {block} You can browse, but you&apos;ll need clearance to apply.
@@ -51,7 +81,14 @@ export default async function WorkerJobsPage() {
       )}
 
       {jobs.length === 0 ? (
-        <EmptyState title="No open jobs right now" description="Check back soon — new roles are posted regularly." />
+        <EmptyState
+          title={q || state ? "No matching jobs" : "No open jobs right now"}
+          description={
+            q || state
+              ? "Try a different search, or clear the filters to see every open role."
+              : "Check back soon — new roles are posted regularly."
+          }
+        />
       ) : (
         <Grid container spacing={2.5}>
           {jobs.map((j) => {

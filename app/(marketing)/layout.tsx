@@ -4,12 +4,42 @@ import Container from "@mui/material/Container";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import Grid from "@mui/material/Grid";
+import Divider from "@mui/material/Divider";
 import Link from "next/link";
+import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
 import Logo from "@/components/Logo";
 import LinkButton from "@/components/LinkButton";
 import UserMenu from "@/components/shell/UserMenu";
 import { getSessionUser, roleHome } from "@/lib/session";
 import type { Role } from "@/generated/prisma/client";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/worker/jobs", label: "Find work" },
+  { href: "/signup?role=employer", label: "Hire talent" },
+  { href: "/docs", label: "Help centre" },
+];
+
+const footerColumns = [
+  {
+    title: "Platform",
+    links: [
+      { href: "/worker/jobs", label: "Browse jobs" },
+      { href: "/signup?role=worker", label: "Join as a care worker" },
+      { href: "/signup?role=employer", label: "Hire trusted staff" },
+      { href: "/login", label: "Log in" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { href: "/docs", label: "Help centre" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms & Conditions" },
+    ],
+  },
+];
 
 const roleLabels: Record<Role, string> = {
   WORKER: "Worker",
@@ -29,11 +59,29 @@ export default async function MarketingLayout({
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <AppBar position="sticky">
         <Container maxWidth="lg">
-          <Toolbar disableGutters sx={{ gap: { xs: 1, sm: 2 } }}>
+          <Toolbar disableGutters sx={{ gap: { xs: 1, sm: 2 }, minHeight: { md: 72 } }}>
             <Link href="/" aria-label="Oakvale Jobs home">
               <Logo />
             </Link>
-            <Box sx={{ flexGrow: 1 }} />
+            <Box sx={{ flexGrow: 1, display: "flex", justifyContent: "center" }}>
+              <Stack component="nav" direction="row" spacing={4} sx={{ display: { xs: "none", md: "flex" } }}>
+                {navLinks.map((l) => (
+                  <Link key={l.href} href={l.href}>
+                    <Typography
+                      component="span"
+                      sx={{
+                        fontSize: 14,
+                        fontWeight: 500,
+                        transition: "color .2s",
+                        "&:hover": { color: "primary.main" },
+                      }}
+                    >
+                      {l.label}
+                    </Typography>
+                  </Link>
+                ))}
+              </Stack>
+            </Box>
             <Stack direction="row" spacing={{ xs: 0.5, sm: 1 }} sx={{ alignItems: "center" }}>
               {user ? (
                 <UserMenu
@@ -46,17 +94,26 @@ export default async function MarketingLayout({
                 <>
                   <LinkButton
                     href="/login"
+                    variant="outlined"
                     color="inherit"
-                    sx={{ px: { xs: 1.5, sm: 2.5 }, whiteSpace: "nowrap" }}
+                    size="small"
+                    startIcon={<PersonOutlineRoundedIcon sx={{ display: { xs: "none", sm: "block" } }} />}
+                    sx={{ px: { xs: 1.5, sm: 2 }, whiteSpace: "nowrap", borderColor: "divider" }}
                   >
                     Log in
                   </LinkButton>
                   <LinkButton
-                    href="/signup"
+                    href="/signup?role=employer"
                     variant="contained"
-                    sx={{ px: { xs: 2, sm: 2.5 }, whiteSpace: "nowrap" }}
+                    size="small"
+                    sx={{
+                      px: { xs: 1.75, sm: 2.25 },
+                      whiteSpace: "nowrap",
+                      background: "#0E2B12 !important",
+                      boxShadow: "none !important",
+                    }}
                   >
-                    Get started
+                    Post a job
                   </LinkButton>
                 </>
               )}
@@ -65,51 +122,59 @@ export default async function MarketingLayout({
         </Container>
       </AppBar>
 
-      <Box component="main" sx={{ flexGrow: 1 }}>
+      <Box component="main" sx={{ flexGrow: 1, pb: 8, bgcolor: "#fff" }}>
         {children}
       </Box>
 
-      <Box component="footer" sx={{ borderTop: "1px solid", borderColor: "divider", py: 4, mt: 8 }}>
+      <Box
+        component="footer"
+        sx={{
+          color: "#fff",
+          pt: { xs: 18, md: 20 },
+          pb: 4,
+          background: "radial-gradient(800px 400px at 15% 0%, rgba(31,122,31,0.35), transparent 70%), #0E2B12",
+        }}
+      >
         <Container maxWidth="lg">
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={2}
-            sx={{
-              justifyContent: "space-between",
-              alignItems: { xs: "flex-start", sm: "center" },
-            }}
-          >
-            <Logo size={20} />
-            <Stack
-              direction={{ xs: "column", sm: "row" }}
-              spacing={{ xs: 1, sm: 3 }}
-              sx={{ alignItems: { xs: "flex-start", sm: "center" } }}
-            >
-              <Stack direction="row" spacing={2}>
-                <Link href="/privacy" style={{ textDecoration: "none" }}>
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ "&:hover": { textDecoration: "underline" } }}
-                  >
-                    Privacy Policy
-                  </Typography>
-                </Link>
-                <Link href="/terms" style={{ textDecoration: "none" }}>
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ "&:hover": { textDecoration: "underline" } }}
-                  >
-                    Terms &amp; Conditions
-                  </Typography>
-                </Link>
-              </Stack>
-              <Typography variant="body2" color="text.secondary">
-                © {new Date().getFullYear()} Oakvale Learning Ltd · jobs.oakvaleltd.com
+          <Grid container spacing={{ xs: 4, md: 6 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Logo dark />
+              <Typography sx={{ mt: 2, fontSize: 14, opacity: 0.7, maxWidth: 300 }}>
+                Nigeria&apos;s credentialed care work marketplace, connecting certified caregivers with
+                families and organisations who need them.
               </Typography>
-            </Stack>
-          </Stack>
+            </Grid>
+            {footerColumns.map((col) => (
+              <Grid key={col.title} size={{ xs: 6, md: 2 }}>
+                <Typography sx={{ fontWeight: 600, mb: 2 }}>{col.title}</Typography>
+                <Stack spacing={1.25}>
+                  {col.links.map((l) => (
+                    <Link key={l.href} href={l.href}>
+                      <Typography
+                        component="span"
+                        sx={{ fontSize: 14, opacity: 0.7, transition: "opacity .2s", "&:hover": { opacity: 1 } }}
+                      >
+                        {l.label}
+                      </Typography>
+                    </Link>
+                  ))}
+                </Stack>
+              </Grid>
+            ))}
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Typography sx={{ fontWeight: 600, mb: 2 }}>Ready to get started?</Typography>
+              <Typography sx={{ fontSize: 14, opacity: 0.7, mb: 2.5 }}>
+                Create a free account in minutes as a care worker or an employer.
+              </Typography>
+              <LinkButton href="/signup" variant="contained" size="small" sx={{ px: 2.5 }}>
+                Create an account
+              </LinkButton>
+            </Grid>
+          </Grid>
+          <Divider sx={{ my: 4, borderColor: "rgba(255,255,255,0.12)" }} />
+          <Typography sx={{ fontSize: 13, opacity: 0.6, textAlign: "center" }}>
+            © {new Date().getFullYear()} Oakvale Learning Ltd · jobs.oakvaleltd.com
+          </Typography>
         </Container>
       </Box>
     </Box>

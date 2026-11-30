@@ -50,7 +50,7 @@ function QueueCard({
                 display: "grid",
                 placeItems: "center",
                 color: "primary.main",
-                bgcolor: "rgba(27,94,32,0.08)",
+                bgcolor: "rgba(31, 122, 31,0.08)",
               }}
             >
               {icon}

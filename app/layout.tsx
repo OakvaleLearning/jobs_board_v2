@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Oakvale Jobs — Verified Care Work in Nigeria",
+  title: "Oakvale Jobs | Verified Care Work in Nigeria",
   description:
     "A gated, credential-verified workforce marketplace connecting certified caregivers with trusted employers.",
 };

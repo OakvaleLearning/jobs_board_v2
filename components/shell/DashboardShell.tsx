@@ -72,9 +72,9 @@ export default function DashboardShell({
                 borderRadius: 2.5,
                 mb: 0.5,
                 color: active ? "primary.main" : "text.secondary",
-                bgcolor: active ? "rgba(27,94,32,0.08)" : "transparent",
+                bgcolor: active ? "rgba(31, 122, 31,0.08)" : "transparent",
                 fontWeight: active ? 700 : 500,
-                "&:hover": { bgcolor: "rgba(27,94,32,0.06)" },
+                "&:hover": { bgcolor: "rgba(31, 122, 31,0.06)" },
               }}
             >
               <ListItemIcon sx={{ minWidth: 40, color: "inherit" }}>{item.icon}</ListItemIcon>

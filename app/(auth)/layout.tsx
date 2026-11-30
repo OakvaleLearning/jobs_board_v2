@@ -39,7 +39,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             position: "absolute",
             inset: 0,
             background:
-              "radial-gradient(900px 400px at 20% 0%, rgba(201,162,39,0.32), transparent 60%), linear-gradient(160deg, rgba(27,94,32,0.9), rgba(15,61,20,0.88))",
+              "radial-gradient(900px 400px at 20% 0%, rgba(201,162,39,0.32), transparent 60%), linear-gradient(160deg, rgba(31, 122, 31,0.9), rgba(15,61,20,0.88))",
           }}
         />
 
@@ -59,7 +59,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </Link>
           <Box>
             <Typography variant="h3" sx={{ mb: 3, maxWidth: 420 }}>
-              Care work you can trust — verified end to end.
+              Care work you can trust  verified end to end.
             </Typography>
             <Stack spacing={2.5}>
               {points.map((p) => (

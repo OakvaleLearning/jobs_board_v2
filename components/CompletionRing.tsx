@@ -27,7 +27,7 @@ export default function CompletionRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(27,94,32,0.12)"
+          stroke="rgba(31, 122, 31,0.12)"
           strokeWidth={stroke}
         />
         <motion.circle

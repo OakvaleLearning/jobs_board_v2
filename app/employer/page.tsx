@@ -30,7 +30,7 @@ function StatCard({ icon, label, value }: { icon: ReactNode; label: string; valu
             display: "grid",
             placeItems: "center",
             color: "primary.main",
-            bgcolor: "rgba(27,94,32,0.08)",
+            bgcolor: "rgba(31, 122, 31,0.08)",
             mb: 1.5,
           }}
         >

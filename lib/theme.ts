@@ -2,9 +2,9 @@
 
 import { createTheme, responsiveFontSizes, alpha } from "@mui/material/styles";
 
-// Oakvale brand: deep green + gold, light theme only (no dark mode).
-const OAKVALE_GREEN = "#1B5E20";
-const OAKVALE_GREEN_LIGHT = "#2E7D32";
+// Oakvale brand: forest green + gold, light theme only (no dark mode).
+const OAKVALE_GREEN = "#1F7A1F";
+const OAKVALE_GREEN_LIGHT = "#2B8C2B";
 const OAKVALE_GOLD = "#C9A227";
 
 const theme = createTheme({
@@ -14,7 +14,7 @@ const theme = createTheme({
     primary: {
       main: OAKVALE_GREEN,
       light: OAKVALE_GREEN_LIGHT,
-      dark: "#0F3D14",
+      dark: "#145214",
       contrastText: "#FFFFFF",
     },
     secondary: {
@@ -28,14 +28,14 @@ const theme = createTheme({
     error: { main: "#C62828" },
     info: { main: "#0277BD" },
     background: {
-      default: "#F7F9F6",
+      default: "#F6F9F5",
       paper: "#FFFFFF",
     },
     text: {
       primary: "#1A2419",
       secondary: "#586055",
     },
-    divider: alpha("#1B5E20", 0.12),
+    divider: alpha("#1F7A1F", 0.12),
   },
   shape: { borderRadius: 14 },
   typography: {
@@ -72,7 +72,7 @@ const theme = createTheme({
       defaultProps: { elevation: 0 },
       styleOverrides: {
         root: {
-          border: `1px solid ${alpha("#1B5E20", 0.1)}`,
+          border: `1px solid ${alpha("#1F7A1F", 0.1)}`,
           boxShadow: "0 1px 2px rgba(16,40,16,0.04), 0 8px 24px rgba(16,40,16,0.05)",
         },
       },
@@ -101,7 +101,7 @@ const theme = createTheme({
         root: {
           backdropFilter: "saturate(180%) blur(10px)",
           backgroundColor: alpha("#FFFFFF", 0.8),
-          borderBottom: `1px solid ${alpha("#1B5E20", 0.1)}`,
+          borderBottom: `1px solid ${alpha("#1F7A1F", 0.1)}`,
         },
       },
     },

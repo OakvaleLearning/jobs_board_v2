@@ -34,9 +34,9 @@ a {
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(27, 94, 32, 0.25);
+  background: rgba(31, 122, 31, 0.25);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(27, 94, 32, 0.4);
+  background: rgba(31, 122, 31, 0.4);
 }
