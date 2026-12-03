@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy · Oakvale Learning",
+  title: "Privacy Policy | Oakvale Jobs",
   description:
     "How Oakvale Learning looks after your personal data when you visit our website, and your privacy rights.",
 };

@@ -10,7 +10,6 @@ import Stack from "@mui/material/Stack";
 import Chip from "@mui/material/Chip";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
-import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import LockRoundedIcon from "@mui/icons-material/LockRounded";
@@ -64,6 +63,17 @@ export default function PlanCards({
 
   return (
     <>
+      {/* Inline (not a timed toast) so a payment problem can't vanish before it's read. */}
+      {error && (
+        <Alert severity="error" onClose={() => setError(null)} sx={{ mb: 3 }}>
+          {error}
+        </Alert>
+      )}
+      {notice && (
+        <Alert severity="info" onClose={() => setNotice(null)} sx={{ mb: 3 }}>
+          {notice}
+        </Alert>
+      )}
       <Grid container spacing={3}>
         {plans.map((plan) => {
           const isCurrent = active && currentTier === plan.tier;
@@ -133,16 +143,6 @@ export default function PlanCards({
         })}
       </Grid>
 
-      <Snackbar open={!!error} autoHideDuration={6000} onClose={() => setError(null)}>
-        <Alert severity="error" onClose={() => setError(null)}>
-          {error}
-        </Alert>
-      </Snackbar>
-      <Snackbar open={!!notice} autoHideDuration={8000} onClose={() => setNotice(null)}>
-        <Alert severity="info" onClose={() => setNotice(null)}>
-          {notice}
-        </Alert>
-      </Snackbar>
     </>
   );
 }

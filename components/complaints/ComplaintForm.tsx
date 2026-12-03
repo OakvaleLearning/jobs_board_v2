@@ -10,7 +10,7 @@ import TextField from "@mui/material/TextField";
 import MenuItem from "@mui/material/MenuItem";
 import Alert from "@mui/material/Alert";
 import { raiseComplaint } from "@/app/complaints-actions";
-import { initialFormState } from "@/lib/forms";
+import { initialFormState, keepValue } from "@/lib/forms";
 import SubmitButton from "@/components/SubmitButton";
 import { complaintCategoryLabels } from "@/lib/constants";
 import type { ComplaintCategory } from "@/generated/prisma/client";
@@ -62,7 +62,7 @@ export default function ComplaintForm({
                 select
                 name="category"
                 label="Category"
-                defaultValue=""
+                defaultValue={keepValue(state.values, "category")}
                 error={!!state.fieldErrors?.category}
                 helperText={state.fieldErrors?.category}
               >
@@ -74,7 +74,7 @@ export default function ComplaintForm({
               </TextField>
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField select name="placementId" label="Related placement (optional)" defaultValue="">
+              <TextField select name="placementId" label="Related placement (optional)" defaultValue={keepValue(state.values, "placementId")}>
                 <MenuItem value="">None</MenuItem>
                 {placements.map((p) => (
                   <MenuItem key={p.id} value={p.id}>
@@ -84,12 +84,13 @@ export default function ComplaintForm({
               </TextField>
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField type="date" name="incidentDate" label="Date of incident" slotProps={{ inputLabel: { shrink: true } }} />
+              <TextField type="date" name="incidentDate" label="Date of incident" defaultValue={keepValue(state.values, "incidentDate")} slotProps={{ inputLabel: { shrink: true } }} />
             </Grid>
             <Grid size={12}>
               <TextField
                 name="description"
                 label="Description"
+                defaultValue={keepValue(state.values, "description")}
                 multiline
                 minRows={4}
                 placeholder="Describe what happened (minimum 50 characters)."
@@ -98,7 +99,7 @@ export default function ComplaintForm({
               />
             </Grid>
             <Grid size={12}>
-              <TextField name="preferredResolution" label="Preferred resolution (optional)" multiline minRows={2} />
+              <TextField name="preferredResolution" label="Preferred resolution (optional)" defaultValue={keepValue(state.values, "preferredResolution")} multiline minRows={2} />
             </Grid>
             <Grid size={12}>
               <SubmitButton>Submit complaint</SubmitButton>

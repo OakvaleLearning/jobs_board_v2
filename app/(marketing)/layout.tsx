@@ -16,7 +16,7 @@ import type { Role } from "@/generated/prisma/client";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/worker/jobs", label: "Find work" },
+  { href: "/jobs", label: "Find work" },
   { href: "/signup?role=employer", label: "Hire talent" },
   { href: "/docs", label: "Help centre" },
 ];
@@ -25,7 +25,7 @@ const footerColumns = [
   {
     title: "Platform",
     links: [
-      { href: "/worker/jobs", label: "Browse jobs" },
+      { href: "/jobs", label: "Browse jobs" },
       { href: "/signup?role=worker", label: "Join as a care worker" },
       { href: "/signup?role=employer", label: "Hire trusted staff" },
       { href: "/login", label: "Log in" },

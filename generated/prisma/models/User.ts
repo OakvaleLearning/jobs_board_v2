@@ -31,6 +31,7 @@ export type UserMinAggregateOutputType = {
   role: $Enums.Role | null
   name: string | null
   phone: string | null
+  emailVerifiedAt: Date | null
   referralSource: $Enums.ReferralSource | null
   referrerName: string | null
   createdAt: Date | null
@@ -45,6 +46,7 @@ export type UserMaxAggregateOutputType = {
   role: $Enums.Role | null
   name: string | null
   phone: string | null
+  emailVerifiedAt: Date | null
   referralSource: $Enums.ReferralSource | null
   referrerName: string | null
   createdAt: Date | null
@@ -59,6 +61,7 @@ export type UserCountAggregateOutputType = {
   role: number
   name: number
   phone: number
+  emailVerifiedAt: number
   referralSource: number
   referrerName: number
   createdAt: number
@@ -75,6 +78,7 @@ export type UserMinAggregateInputType = {
   role?: true
   name?: true
   phone?: true
+  emailVerifiedAt?: true
   referralSource?: true
   referrerName?: true
   createdAt?: true
@@ -89,6 +93,7 @@ export type UserMaxAggregateInputType = {
   role?: true
   name?: true
   phone?: true
+  emailVerifiedAt?: true
   referralSource?: true
   referrerName?: true
   createdAt?: true
@@ -103,6 +108,7 @@ export type UserCountAggregateInputType = {
   role?: true
   name?: true
   phone?: true
+  emailVerifiedAt?: true
   referralSource?: true
   referrerName?: true
   createdAt?: true
@@ -190,6 +196,7 @@ export type UserGroupByOutputType = {
   role: $Enums.Role
   name: string
   phone: string | null
+  emailVerifiedAt: Date | null
   referralSource: $Enums.ReferralSource | null
   referrerName: string | null
   createdAt: Date
@@ -225,6 +232,7 @@ export type UserWhereInput = {
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   name?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   referralSource?: Prisma.EnumReferralSourceNullableFilter<"User"> | $Enums.ReferralSource | null
   referrerName?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -254,6 +262,7 @@ export type UserOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   referralSource?: Prisma.SortOrderInput | Prisma.SortOrder
   referrerName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -286,6 +295,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   name?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   referralSource?: Prisma.EnumReferralSourceNullableFilter<"User"> | $Enums.ReferralSource | null
   referrerName?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -315,6 +325,7 @@ export type UserOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   referralSource?: Prisma.SortOrderInput | Prisma.SortOrder
   referrerName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -335,6 +346,7 @@ export type UserScalarWhereWithAggregatesInput = {
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   referralSource?: Prisma.EnumReferralSourceNullableWithAggregatesFilter<"User"> | $Enums.ReferralSource | null
   referrerName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -349,6 +361,7 @@ export type UserCreateInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -378,6 +391,7 @@ export type UserUncheckedCreateInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -407,6 +421,7 @@ export type UserUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -436,6 +451,7 @@ export type UserUncheckedUpdateInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -465,6 +481,7 @@ export type UserCreateManyInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -479,6 +496,7 @@ export type UserUpdateManyMutationInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -493,6 +511,7 @@ export type UserUncheckedUpdateManyInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -507,6 +526,7 @@ export type UserCountOrderByAggregateInput = {
   role?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
   referralSource?: Prisma.SortOrder
   referrerName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -521,6 +541,7 @@ export type UserMaxOrderByAggregateInput = {
   role?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
   referralSource?: Prisma.SortOrder
   referrerName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -535,6 +556,7 @@ export type UserMinOrderByAggregateInput = {
   role?: Prisma.SortOrder
   name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  emailVerifiedAt?: Prisma.SortOrder
   referralSource?: Prisma.SortOrder
   referrerName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -564,16 +586,16 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type NullableEnumReferralSourceFieldUpdateOperationsInput = {
   set?: $Enums.ReferralSource | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type UserCreateNestedOneWithoutWorkerProfileInput = {
@@ -809,6 +831,7 @@ export type UserCreateWithoutWorkerProfileInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -837,6 +860,7 @@ export type UserUncheckedCreateWithoutWorkerProfileInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -881,6 +905,7 @@ export type UserUpdateWithoutWorkerProfileInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -909,6 +934,7 @@ export type UserUncheckedUpdateWithoutWorkerProfileInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -937,6 +963,7 @@ export type UserCreateWithoutEmployerProfileInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -965,6 +992,7 @@ export type UserUncheckedCreateWithoutEmployerProfileInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -998,6 +1026,7 @@ export type UserCreateWithoutAssignedEmployersInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1026,6 +1055,7 @@ export type UserUncheckedCreateWithoutAssignedEmployersInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1070,6 +1100,7 @@ export type UserUpdateWithoutEmployerProfileInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1098,6 +1129,7 @@ export type UserUncheckedUpdateWithoutEmployerProfileInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1137,6 +1169,7 @@ export type UserUpdateWithoutAssignedEmployersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1165,6 +1198,7 @@ export type UserUncheckedUpdateWithoutAssignedEmployersInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1193,6 +1227,7 @@ export type UserCreateWithoutManagedPlacementsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1221,6 +1256,7 @@ export type UserUncheckedCreateWithoutManagedPlacementsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1265,6 +1301,7 @@ export type UserUpdateWithoutManagedPlacementsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1293,6 +1330,7 @@ export type UserUncheckedUpdateWithoutManagedPlacementsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1321,6 +1359,7 @@ export type UserCreateWithoutWelfareChecksInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1349,6 +1388,7 @@ export type UserUncheckedCreateWithoutWelfareChecksInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1393,6 +1433,7 @@ export type UserUpdateWithoutWelfareChecksInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1421,6 +1462,7 @@ export type UserUncheckedUpdateWithoutWelfareChecksInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1449,6 +1491,7 @@ export type UserCreateWithoutComplaintsRaisedInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1477,6 +1520,7 @@ export type UserUncheckedCreateWithoutComplaintsRaisedInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1510,6 +1554,7 @@ export type UserCreateWithoutComplaintsAgainstInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1538,6 +1583,7 @@ export type UserUncheckedCreateWithoutComplaintsAgainstInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1571,6 +1617,7 @@ export type UserCreateWithoutAssignedComplaintsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1599,6 +1646,7 @@ export type UserUncheckedCreateWithoutAssignedComplaintsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1643,6 +1691,7 @@ export type UserUpdateWithoutComplaintsRaisedInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1671,6 +1720,7 @@ export type UserUncheckedUpdateWithoutComplaintsRaisedInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1710,6 +1760,7 @@ export type UserUpdateWithoutComplaintsAgainstInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1738,6 +1789,7 @@ export type UserUncheckedUpdateWithoutComplaintsAgainstInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1777,6 +1829,7 @@ export type UserUpdateWithoutAssignedComplaintsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1805,6 +1858,7 @@ export type UserUncheckedUpdateWithoutAssignedComplaintsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1833,6 +1887,7 @@ export type UserCreateWithoutComplaintEventsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1861,6 +1916,7 @@ export type UserUncheckedCreateWithoutComplaintEventsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1905,6 +1961,7 @@ export type UserUpdateWithoutComplaintEventsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1933,6 +1990,7 @@ export type UserUncheckedUpdateWithoutComplaintEventsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1961,6 +2019,7 @@ export type UserCreateWithoutSentMessagesInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -1989,6 +2048,7 @@ export type UserUncheckedCreateWithoutSentMessagesInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2033,6 +2093,7 @@ export type UserUpdateWithoutSentMessagesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2061,6 +2122,7 @@ export type UserUncheckedUpdateWithoutSentMessagesInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2089,6 +2151,7 @@ export type UserCreateWithoutNotificationsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2117,6 +2180,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2161,6 +2225,7 @@ export type UserUpdateWithoutNotificationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2189,6 +2254,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2217,6 +2283,7 @@ export type UserCreateWithoutAuditLogsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2245,6 +2312,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2289,6 +2357,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2317,6 +2386,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2345,6 +2415,7 @@ export type UserCreateWithoutReviewsAuthoredInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2373,6 +2444,7 @@ export type UserUncheckedCreateWithoutReviewsAuthoredInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2406,6 +2478,7 @@ export type UserCreateWithoutReviewsReceivedInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2434,6 +2507,7 @@ export type UserUncheckedCreateWithoutReviewsReceivedInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2467,6 +2541,7 @@ export type UserCreateWithoutReviewsHiddenInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2495,6 +2570,7 @@ export type UserUncheckedCreateWithoutReviewsHiddenInput = {
   role: $Enums.Role
   name: string
   phone?: string | null
+  emailVerifiedAt?: Date | string | null
   referralSource?: $Enums.ReferralSource | null
   referrerName?: string | null
   createdAt?: Date | string
@@ -2539,6 +2615,7 @@ export type UserUpdateWithoutReviewsAuthoredInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2567,6 +2644,7 @@ export type UserUncheckedUpdateWithoutReviewsAuthoredInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2606,6 +2684,7 @@ export type UserUpdateWithoutReviewsReceivedInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2634,6 +2713,7 @@ export type UserUncheckedUpdateWithoutReviewsReceivedInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2673,6 +2753,7 @@ export type UserUpdateWithoutReviewsHiddenInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2701,6 +2782,7 @@ export type UserUncheckedUpdateWithoutReviewsHiddenInput = {
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   name?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   referralSource?: Prisma.NullableEnumReferralSourceFieldUpdateOperationsInput | $Enums.ReferralSource | null
   referrerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2868,6 +2950,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   role?: boolean
   name?: boolean
   phone?: boolean
+  emailVerifiedAt?: boolean
   referralSource?: boolean
   referrerName?: boolean
   createdAt?: boolean
@@ -2898,6 +2981,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   name?: boolean
   phone?: boolean
+  emailVerifiedAt?: boolean
   referralSource?: boolean
   referrerName?: boolean
   createdAt?: boolean
@@ -2912,6 +2996,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   role?: boolean
   name?: boolean
   phone?: boolean
+  emailVerifiedAt?: boolean
   referralSource?: boolean
   referrerName?: boolean
   createdAt?: boolean
@@ -2926,6 +3011,7 @@ export type UserSelectScalar = {
   role?: boolean
   name?: boolean
   phone?: boolean
+  emailVerifiedAt?: boolean
   referralSource?: boolean
   referrerName?: boolean
   createdAt?: boolean
@@ -2933,7 +3019,7 @@ export type UserSelectScalar = {
   deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "role" | "name" | "phone" | "referralSource" | "referrerName" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "role" | "name" | "phone" | "emailVerifiedAt" | "referralSource" | "referrerName" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workerProfile?: boolean | Prisma.User$workerProfileArgs<ExtArgs>
   employerProfile?: boolean | Prisma.User$employerProfileArgs<ExtArgs>
@@ -2981,6 +3067,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     role: $Enums.Role
     name: string
     phone: string | null
+    /**
+     * Set when the user clicks the link in their verification email.
+     */
+    emailVerifiedAt: Date | null
     referralSource: $Enums.ReferralSource | null
     referrerName: string | null
     createdAt: Date
@@ -3430,6 +3520,7 @@ export interface UserFieldRefs {
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly referralSource: Prisma.FieldRef<"User", 'ReferralSource'>
   readonly referrerName: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>

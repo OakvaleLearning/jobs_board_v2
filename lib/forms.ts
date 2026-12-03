@@ -1,4 +1,24 @@
-import type { ZodError } from "zod";
+import { z, type ZodError } from "zod";
+
+/**
+ * Plain-English fallbacks for validation issues that a schema doesn't word
+ * itself (Zod's defaults read like "Invalid option: expected one of
+ * WORKER_NON_ATTENDANCE|..."). Messages written on a schema still win.
+ */
+z.config({
+  customError: (issue) => {
+    switch (issue.code) {
+      case "invalid_value":
+        return "Please choose one of the options.";
+      case "invalid_type":
+        return issue.input === undefined || issue.input === null || issue.input === ""
+          ? "This field is required."
+          : "Please enter a valid value.";
+      default:
+        return undefined;
+    }
+  },
+});
 
 /** A single submitted field, echoed back so the client can repopulate it. */
 export type FormValues = Record<string, string | string[]>;

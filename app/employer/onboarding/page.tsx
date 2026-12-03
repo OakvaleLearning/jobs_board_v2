@@ -12,10 +12,14 @@ export default async function EmployerOnboardingPage() {
   return (
     <PageTransition sx={{ maxWidth: 760, mx: "auto" }}>
       <Typography variant="h4" gutterBottom>
-        {profile ? "Company profile" : "Welcome — let's set up your account"}
+        {!profile?.address
+          ? "Welcome! Let's set up your account"
+          : profile.kind === "ORGANIZATION"
+            ? "Company profile"
+            : "Your profile"}
       </Typography>
       <Typography color="text.secondary" sx={{ mb: 3 }}>
-        {profile
+        {profile?.address
           ? "Keep your details up to date."
           : "A few details to get you verified and ready to hire."}
       </Typography>

@@ -15,7 +15,7 @@ import Collapse from "@mui/material/Collapse";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
 import BusinessRoundedIcon from "@mui/icons-material/BusinessRounded";
 import { saveEmployerOnboarding } from "@/app/employer/actions";
-import { initialFormState } from "@/lib/forms";
+import { initialFormState, keepValue } from "@/lib/forms";
 import SubmitButton from "@/components/SubmitButton";
 import FileUploadField from "@/components/FileUploadField";
 import StatusBadge from "@/components/StatusBadge";
@@ -39,12 +39,14 @@ type Props = {
 export default function OnboardingForm({ defaults, verificationStatus, cacFileName }: Props) {
   const [state, action] = useActionState(saveEmployerOnboarding, initialFormState);
   const [kind, setKind] = useState<EmployerKind>(defaults.kind);
+  // After a failed save React resets the form; fall back to what was just typed.
+  const v = (key: keyof typeof defaults) => keepValue(state.values, key, String(defaults[key] ?? ""));
 
   return (
     <Card>
       <CardContent sx={{ p: { xs: 2.5, sm: 4 } }}>
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1 }}>
-          <Typography variant="h5">Company profile</Typography>
+          <Typography variant="h5">{kind === "ORGANIZATION" ? "Company profile" : "Your details"}</Typography>
           {verificationStatus && <StatusBadge meta={verificationStatusMeta[verificationStatus]} />}
         </Box>
         <Typography color="text.secondary" sx={{ mb: 3 }}>
@@ -82,7 +84,7 @@ export default function OnboardingForm({ defaults, verificationStatus, cacFileNa
                   <TextField
                     name="orgName"
                     label="Organization name"
-                    defaultValue={defaults.orgName}
+                    defaultValue={v("orgName")}
                     error={!!state.fieldErrors?.orgName}
                     helperText={state.fieldErrors?.orgName}
                   />
@@ -92,9 +94,7 @@ export default function OnboardingForm({ defaults, verificationStatus, cacFileNa
                     select
                     name="sector"
                     label="Sector / industry"
-                    defaultValue={
-                      EMPLOYER_SECTORS.includes(defaults.sector) ? defaults.sector : ""
-                    }
+                    defaultValue={EMPLOYER_SECTORS.includes(v("sector")) ? v("sector") : ""}
                     error={!!state.fieldErrors?.sector}
                     helperText={state.fieldErrors?.sector}
                   >
@@ -110,7 +110,7 @@ export default function OnboardingForm({ defaults, verificationStatus, cacFileNa
                     name="cacNumber"
                     label="CAC registration number"
                     placeholder="RC1234567"
-                    defaultValue={defaults.cacNumber}
+                    defaultValue={v("cacNumber")}
                     error={!!state.fieldErrors?.cacNumber}
                     helperText={state.fieldErrors?.cacNumber}
                   />
@@ -133,7 +133,7 @@ export default function OnboardingForm({ defaults, verificationStatus, cacFileNa
               <TextField
                 name="contactName"
                 label="Primary contact name"
-                defaultValue={defaults.contactName}
+                defaultValue={v("contactName")}
                 error={!!state.fieldErrors?.contactName}
                 helperText={state.fieldErrors?.contactName}
               />
@@ -143,7 +143,7 @@ export default function OnboardingForm({ defaults, verificationStatus, cacFileNa
                 name="country"
                 label="Country"
                 placeholder="e.g. Nigeria or United Kingdom"
-                defaultValue={defaults.country}
+                defaultValue={v("country")}
                 error={!!state.fieldErrors?.country}
                 helperText={state.fieldErrors?.country}
               />
@@ -154,13 +154,13 @@ export default function OnboardingForm({ defaults, verificationStatus, cacFileNa
                 label="Address"
                 multiline
                 minRows={2}
-                defaultValue={defaults.address}
+                defaultValue={v("address")}
                 error={!!state.fieldErrors?.address}
                 helperText={state.fieldErrors?.address}
               />
             </Grid>
             <Grid size={12}>
-              <SubmitButton size="large">Save company profile</SubmitButton>
+              <SubmitButton size="large">{kind === "ORGANIZATION" ? "Save company profile" : "Save my details"}</SubmitButton>
             </Grid>
           </Grid>
         </Box>

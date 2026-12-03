@@ -35,11 +35,13 @@ export default function DocsShell({
   items,
   roleLabel,
   backHref,
+  backLabel = "Back to dashboard",
   children,
 }: {
   items: DocNavItem[];
   roleLabel: string;
   backHref: string;
+  backLabel?: string;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -90,7 +92,7 @@ export default function DocsShell({
           }}
         >
           <ArrowBackRoundedIcon sx={{ fontSize: 16 }} />
-          Back to dashboard
+          {backLabel}
         </Box>
       </Box>
 

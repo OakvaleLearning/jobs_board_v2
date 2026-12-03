@@ -9,7 +9,7 @@ import Button from "@mui/material/Button";
 import Link from "next/link";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import { requireRole } from "@/lib/session";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import { getBillingProfile, canUseCareOversight, accountTypeOf } from "@/lib/subscription";
 import { workspacesForEmployer } from "@/lib/carelogs";
 import EmptyState from "@/components/EmptyState";
@@ -22,7 +22,8 @@ export default async function EmployerCareLogsPage() {
   const user = await requireRole("EMPLOYER");
   const employer = await getBillingProfile(user.id);
 
-  if (accountTypeOf(employer) !== "DIASPORA_GLOBAL") notFound();
+  // Remote care oversight is for families abroad; everyone else goes back to the dashboard.
+  if (accountTypeOf(employer) !== "DIASPORA_GLOBAL") redirect("/employer");
 
   if (!canUseCareOversight(employer)) {
     return (

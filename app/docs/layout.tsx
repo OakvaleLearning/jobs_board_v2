@@ -1,10 +1,11 @@
-import { requireUser, roleHome } from "@/lib/session";
+import { getSessionUser, roleHome } from "@/lib/session";
 import { docsForRole, roleDocLabel } from "@/lib/docs/access";
 import DocsShell, { type DocNavItem } from "@/components/docs/DocsShell";
 
 export default async function DocsLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireUser();
-  const items: DocNavItem[] = docsForRole(user.role).map((doc) => ({
+  const user = await getSessionUser();
+  const role = user?.role ?? null;
+  const items: DocNavItem[] = docsForRole(role).map((doc) => ({
     slug: doc.slug,
     title: doc.title,
     description: doc.description,
@@ -13,7 +14,12 @@ export default async function DocsLayout({ children }: { children: React.ReactNo
   }));
 
   return (
-    <DocsShell items={items} roleLabel={roleDocLabel(user.role)} backHref={roleHome(user.role)}>
+    <DocsShell
+      items={items}
+      roleLabel={roleDocLabel(role)}
+      backHref={user ? roleHome(user.role) : "/"}
+      backLabel={user ? "Back to dashboard" : "Back to home"}
+    >
       {children}
     </DocsShell>
   );

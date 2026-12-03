@@ -20,7 +20,8 @@ import Switch from "@mui/material/Switch";
 import { createJob } from "@/app/employer/jobs/actions";
 import { initialFormState } from "@/lib/forms";
 import {
-  NIGERIAN_STATES,
+  SERVICE_STATES,
+  stateLabel,
   employmentTypeLabels,
   currencyLabels,
   CARE_CATEGORY_ORDER,
@@ -143,13 +144,18 @@ export default function JobForm({
             </Grid>
 
             <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField select name="state" label="State" defaultValue="">
-                <MenuItem value="">
-                  <em>Flexible / remote</em>
-                </MenuItem>
-                {NIGERIAN_STATES.map((s) => (
+              <TextField
+                select
+                required
+                name="state"
+                label="State"
+                defaultValue=""
+                error={!!state.fieldErrors?.state}
+                helperText={state.fieldErrors?.state}
+              >
+                {SERVICE_STATES.map((s) => (
                   <MenuItem key={s} value={s}>
-                    {s}
+                    {stateLabel(s)}
                   </MenuItem>
                 ))}
               </TextField>

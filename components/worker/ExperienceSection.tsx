@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Alert from "@mui/material/Alert";
@@ -32,6 +32,13 @@ function fmt(d: string | null) {
 
 export default function ExperienceSection({ items }: { items: Item[] }) {
   const [state, action] = useActionState(addExperience, initialFormState);
+  const [current, setCurrent] = useState(false);
+  // Clear the checkbox once an entry is added; keep it after a failed submit.
+  const [seenState, setSeenState] = useState(state);
+  if (seenState !== state) {
+    setSeenState(state);
+    if (state.ok) setCurrent(false);
+  }
 
   return (
     <Box>
@@ -112,6 +119,8 @@ export default function ExperienceSection({ items }: { items: Item[] }) {
               label="Start"
               defaultValue={keepValue(state.values, "startDate")}
               slotProps={{ inputLabel: { shrink: true } }}
+              error={!!state.fieldErrors?.startDate}
+              helperText={state.fieldErrors?.startDate}
             />
           </Grid>
           <Grid size={{ xs: 6, sm: 3 }}>
@@ -120,12 +129,15 @@ export default function ExperienceSection({ items }: { items: Item[] }) {
               type="date"
               label="End"
               defaultValue={keepValue(state.values, "endDate")}
+              disabled={current}
               slotProps={{ inputLabel: { shrink: true } }}
+              error={!current && !!state.fieldErrors?.endDate}
+              helperText={current ? "Not needed for a current role" : state.fieldErrors?.endDate}
             />
           </Grid>
           <Grid size={{ xs: 12, sm: 6 }} sx={{ display: "flex", alignItems: "center" }}>
             <FormControlLabel
-              control={<Checkbox name="current" defaultChecked={state.values?.current === "on"} />}
+              control={<Checkbox name="current" checked={current} onChange={(e) => setCurrent(e.target.checked)} />}
               label="I currently work here"
             />
           </Grid>

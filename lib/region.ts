@@ -51,6 +51,30 @@ export function regionFor(countryCode: string | null): Region {
   };
 }
 
+const COUNTRY_ALIASES: Record<string, string> = {
+  nigeria: "NG",
+  uk: "GB",
+  "great britain": "GB",
+  britain: "GB",
+  england: "GB",
+  scotland: "GB",
+  wales: "GB",
+  "northern ireland": "GB",
+  usa: "US",
+  us: "US",
+  "united states of america": "US",
+  america: "US",
+  uae: "AE",
+};
+
+/** ISO code for a country the employer typed in their profile, or null if unrecognised. */
+export function countryCodeFromName(name: string | null | undefined): string | null {
+  const key = (name ?? "").trim().toLowerCase().replace(/[.]/g, "");
+  if (!key) return null;
+  if (COUNTRY_ALIASES[key]) return COUNTRY_ALIASES[key];
+  return DIASPORA_COUNTRIES.find((c) => c.name.toLowerCase() === key)?.code ?? null;
+}
+
 export async function detectRegion(): Promise<{ region: Region; detected: boolean }> {
   const country = await detectCountry();
   return { region: regionFor(country), detected: country !== null };
@@ -58,7 +82,7 @@ export async function detectRegion(): Promise<{ region: Region; detected: boolea
 
 type RegionBearer = Pick<
   EmployerProfile,
-  "id" | "accountType" | "countryCode" | "currency" | "planTier" | "stripeSubscriptionId"
+  "id" | "accountType" | "countryCode" | "currency" | "planTier" | "stripeSubscriptionId" | "country"
 >;
 
 /**
@@ -70,7 +94,9 @@ type RegionBearer = Pick<
 export async function syncEmployerRegion<T extends RegionBearer>(employer: T): Promise<T> {
   if (employer.planTier || employer.stripeSubscriptionId) return employer;
 
-  const country = await detectCountry();
+  // The country the employer told us they live in beats where they happen to be
+  // browsing from (a UK family visiting Lagos is still a UK family).
+  const country = countryCodeFromName(employer.country) ?? (await detectCountry());
   if (!country) return employer;
 
   const region = regionFor(country);
@@ -82,7 +108,8 @@ export async function syncEmployerRegion<T extends RegionBearer>(employer: T): P
     return employer;
   }
 
-  const invoices = await prisma.invoice.count({ where: { employerId: employer.id } });
+  // A voided invoice was never charged, so it doesn't fix the region.
+  const invoices = await prisma.invoice.count({ where: { employerId: employer.id, status: { not: "VOID" } } });
   if (invoices > 0) return employer;
 
   await prisma.employerProfile.update({

@@ -8,7 +8,7 @@ import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import { savePersonal } from "@/app/worker/actions";
 import { initialFormState, keepValue } from "@/lib/forms";
-import { NIGERIAN_STATES } from "@/lib/constants";
+import { SERVICE_STATES, stateLabel } from "@/lib/constants";
 import SubmitButton from "@/components/SubmitButton";
 
 type Props = {
@@ -68,9 +68,9 @@ export default function PersonalForm({ defaults }: Props) {
             error={!!state.fieldErrors?.state}
             helperText={state.fieldErrors?.state}
           >
-            {NIGERIAN_STATES.map((s) => (
+            {SERVICE_STATES.map((s) => (
               <MenuItem key={s} value={s}>
-                {s}
+                {stateLabel(s)}
               </MenuItem>
             ))}
           </TextField>

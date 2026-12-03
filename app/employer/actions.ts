@@ -7,7 +7,8 @@ import { audit } from "@/lib/audit";
 import { storage } from "@/lib/storage";
 import { notifyAdmins } from "@/lib/notifications";
 import { employerOnboardingSchema } from "@/lib/validation/employer";
-import { zodFieldErrors, type FormState } from "@/lib/forms";
+import { zodFieldErrors, formValues, type FormState } from "@/lib/forms";
+import { syncEmployerRegion } from "@/lib/region";
 
 export async function saveEmployerOnboarding(
   _prev: FormState,
@@ -24,7 +25,9 @@ export async function saveEmployerOnboarding(
     sector: formData.get("sector") || undefined,
     cacNumber: formData.get("cacNumber") || undefined,
   });
-  if (!parsed.success) return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
+  if (!parsed.success) {
+    return { ok: false, fieldErrors: zodFieldErrors(parsed.error), values: formValues(formData) };
+  }
   const data = parsed.data;
 
   const existing = await prisma.employerProfile.findUnique({ where: { userId: user.id } });
@@ -34,7 +37,8 @@ export async function saveEmployerOnboarding(
     where: { kind: data.kind, active: true, deletedAt: null },
   });
 
-  const isNew = !existing;
+  // The profile row is created at signup, so "new" means the details have never been completed.
+  const isNew = !existing || !existing.address;
   // A previously declined employer editing their profile is resubmitting for
   // review: move them back into the admin's verification queue.
   const isResubmission = existing?.verificationStatus === "REJECTED";
@@ -66,6 +70,9 @@ export async function saveEmployerOnboarding(
     },
   });
 
+  // Plans and currency follow the country they live in, until they first pay.
+  await syncEmployerRegion(profile);
+
   // Handle CAC document upload for organizations.
   const cacFile = formData.get("cacFile");
   if (data.kind === "ORGANIZATION" && cacFile instanceof File && cacFile.size > 0) {
@@ -84,6 +91,7 @@ export async function saveEmployerOnboarding(
       return {
         ok: false,
         fieldErrors: { cacFile: err instanceof Error ? err.message : "CAC upload failed." },
+        values: formValues(formData),
       };
     }
   }
@@ -106,8 +114,7 @@ export async function saveEmployerOnboarding(
 
   if (isResubmission) revalidatePath("/admin/employers");
 
-  revalidatePath("/employer");
-  revalidatePath("/employer/onboarding");
+  revalidatePath("/employer", "layout");
   // Keep the downstream intake form in sync with the saved company profile
   // (fixes stale sector/kind copy appearing in the assessment form).
   revalidatePath("/employer/assessment");

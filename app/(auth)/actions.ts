@@ -8,8 +8,10 @@ import { signIn } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { notifyAdmins } from "@/lib/notifications";
 import { signupSchema, loginSchema } from "@/lib/validation/auth";
-import { zodFieldErrors, type FormState } from "@/lib/forms";
+import { zodFieldErrors, formValues, type FormState } from "@/lib/forms";
+import { roleHome, safeNextPath, pathAllowedFor } from "@/lib/session";
 import { detectRegion } from "@/lib/region";
+import { sendVerificationEmail } from "@/lib/email-verification";
 
 export async function signupAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const raw = {
@@ -22,15 +24,18 @@ export async function signupAction(_prev: FormState, formData: FormData): Promis
     referrerName: formData.get("referrerName") || undefined,
   };
 
+  const values = formValues(formData);
+  delete values.password;
+
   const parsed = signupSchema.safeParse(raw);
   if (!parsed.success) {
-    return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
+    return { ok: false, fieldErrors: zodFieldErrors(parsed.error), values };
   }
   const data = parsed.data;
 
   const existing = await prisma.user.findUnique({ where: { email: data.email } });
   if (existing) {
-    return { ok: false, fieldErrors: { email: "An account with this email already exists." } };
+    return { ok: false, fieldErrors: { email: "An account with this email already exists." }, values };
   }
 
   const passwordHash = await bcrypt.hash(data.password, 10);
@@ -76,6 +81,14 @@ export async function signupAction(_prev: FormState, formData: FormData): Promis
     meta: { role: data.role, ...(data.role === "EMPLOYER" ? { region: region.countryCode } : {}) },
   });
 
+  // Confirms they own the address. Sending can't block signup if the mail service is down.
+  try {
+    await sendVerificationEmail(user);
+    await audit({ userId: user.id, action: "user.verification_email_sent", entityType: "User", entityId: user.id });
+  } catch (err) {
+    console.error("verification email failed", err);
+  }
+
   if (data.role === "WORKER") {
     await notifyAdmins({
       type: "worker.signup",
@@ -95,37 +108,48 @@ export async function signupAction(_prev: FormState, formData: FormData): Promis
   redirect(data.role === "WORKER" ? "/worker/profile" : "/employer/onboarding");
 }
 
+/** Failed logins allowed per email inside the lockout window. */
+const MAX_FAILED_LOGINS = 5;
+const LOCKOUT_MINUTES = 15;
+
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const values = { email: String(formData.get("email") ?? "") };
   const parsed = loginSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
   });
   if (!parsed.success) {
-    return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
+    return { ok: false, fieldErrors: zodFieldErrors(parsed.error), values };
+  }
+  const email = parsed.data.email;
+
+  // Brute-force guard: recent failures for this email are counted from the audit log.
+  const since = new Date(Date.now() - LOCKOUT_MINUTES * 60_000);
+  const recentFailures = await prisma.auditLog.count({
+    where: { action: "user.login_failed", entityType: "LoginAttempt", entityId: email, createdAt: { gte: since } },
+  });
+  if (recentFailures >= MAX_FAILED_LOGINS) {
+    return {
+      ok: false,
+      message: `Too many failed attempts. Please wait ${LOCKOUT_MINUTES} minutes, or reset your password.`,
+      values,
+    };
   }
 
   try {
-    await signIn("credentials", {
-      email: parsed.data.email,
-      password: parsed.data.password,
-      redirect: false,
-    });
+    await signIn("credentials", { email, password: parsed.data.password, redirect: false });
   } catch (err) {
     if (err instanceof AuthError) {
-      return { ok: false, message: "Incorrect email or password." };
+      await audit({ action: "user.login_failed", entityType: "LoginAttempt", entityId: email });
+      return { ok: false, message: "Incorrect email or password.", values };
     }
     throw err;
   }
 
-  const user = await prisma.user.findUnique({ where: { email: parsed.data.email } });
+  const user = await prisma.user.findUnique({ where: { email } });
   await audit({ userId: user?.id, action: "user.login", entityType: "User", entityId: user?.id });
+  if (!user) redirect("/");
 
-  switch (user?.role) {
-    case "WORKER":
-      redirect("/worker");
-    case "EMPLOYER":
-      redirect("/employer");
-    default:
-      redirect("/admin");
-  }
+  const next = safeNextPath(formData.get("next"));
+  redirect(next && pathAllowedFor(user.role, next) ? next : roleHome(user.role));
 }

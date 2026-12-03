@@ -9,7 +9,7 @@ import { recomputeWorkerCompletion } from "@/lib/worker";
 import { recomputeMatchingWeights } from "@/lib/matching";
 import { nextCaseRef, slaDeadline, isSafeguarding, complaintUrgencyFor } from "@/lib/complaints";
 import { complaintCategoryLabels } from "@/lib/constants";
-import { zodFieldErrors, type FormState } from "@/lib/forms";
+import { zodFieldErrors, formValues, type FormState } from "@/lib/forms";
 import { z } from "zod";
 import type { ComplaintCategory } from "@/generated/prisma/client";
 
@@ -23,7 +23,7 @@ const schema = z.object({
     "EMPLOYER_NON_PAYMENT",
     "PLATFORM_DISPUTE",
     "DATA_PRIVACY",
-  ]),
+  ], { error: "Choose what the complaint is about." }),
   description: z.string().trim().min(50, "Please describe the issue in at least 50 characters."),
   placementId: z.string().optional(),
   incidentDate: z.string().optional(),
@@ -39,7 +39,7 @@ export async function raiseComplaint(_p: FormState, formData: FormData): Promise
     incidentDate: formData.get("incidentDate") || undefined,
     preferredResolution: formData.get("preferredResolution") || undefined,
   });
-  if (!parsed.success) return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
+  if (!parsed.success) return { ok: false, fieldErrors: zodFieldErrors(parsed.error), values: formValues(formData) };
 
   const category = parsed.data.category as ComplaintCategory;
   const urgency = complaintUrgencyFor(category);

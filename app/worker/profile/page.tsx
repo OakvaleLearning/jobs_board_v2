@@ -167,7 +167,13 @@ export default async function WorkerProfilePage() {
               <Box>
                 <Typography variant="subtitle1">Profile completion</Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                  Reach 70% to submit for review.
+                  {profile.profileStatus === "PENDING"
+                    ? "Submitted. Oakvale is reviewing your profile."
+                    : profile.profileStatus === "APPROVED"
+                      ? "Your profile is approved."
+                      : profile.completionPercent >= 70
+                        ? "Ready to submit for review."
+                        : "Reach 70% to submit for review."}
                 </Typography>
                 <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", gap: 1 }}>
                   <StatusBadge meta={profileStatusMeta[profile.profileStatus]} />

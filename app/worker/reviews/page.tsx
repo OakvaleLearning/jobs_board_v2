@@ -27,13 +27,16 @@ export default async function WorkerReviewsPage() {
         employers who view your profile.
       </Typography>
 
-      <Card sx={{ mb: 3 }}>
-        <CardContent sx={{ p: 3 }}>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-            <StarRating value={worker?.ratingAvg} count={worker?.ratingCount ?? 0} size="large" />
-          </Box>
-        </CardContent>
-      </Card>
+      {/* The overall rating only means something once there is at least one review. */}
+      {(worker?.ratingCount ?? 0) > 0 && (
+        <Card sx={{ mb: 3 }}>
+          <CardContent sx={{ p: 3 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <StarRating value={worker?.ratingAvg} count={worker?.ratingCount ?? 0} size="large" />
+            </Box>
+          </CardContent>
+        </Card>
+      )}
 
       <ReviewList
         reviews={reviews.map((r) => ({
@@ -43,7 +46,7 @@ export default async function WorkerReviewsPage() {
           createdAt: r.createdAt,
           contextLabel: r.placement?.roleTitle ?? null,
         }))}
-        emptyText="You have no reviews yet. They appear after an employer reviews a completed placement."
+        emptyText="They appear here after an employer reviews a completed placement."
       />
     </PageTransition>
   );

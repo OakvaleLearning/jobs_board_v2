@@ -9,12 +9,12 @@ import Alert from "@mui/material/Alert";
 import Link from "next/link";
 import MuiLink from "@mui/material/Link";
 import { loginAction } from "../actions";
-import { initialFormState } from "@/lib/forms";
+import { initialFormState, keepValue } from "@/lib/forms";
 import SubmitButton from "@/components/SubmitButton";
 import PasswordField from "@/components/PasswordField";
 import { PageTransition } from "@/components/motion";
 
-export default function LoginForm() {
+export default function LoginForm({ next, reset }: { next: string; reset: boolean }) {
   const [state, formAction] = useActionState(loginAction, initialFormState);
 
   return (
@@ -27,7 +27,12 @@ export default function LoginForm() {
       </Typography>
 
       <Box component="form" action={formAction}>
+        <input type="hidden" name="next" value={next} />
         <Stack spacing={2.5}>
+          {reset && !state.message && (
+            <Alert severity="success">Your password has been reset. Log in with your new password.</Alert>
+          )}
+          {next && !state.message && !reset && <Alert severity="info">Log in to continue.</Alert>}
           {state.message && <Alert severity="error">{state.message}</Alert>}
           <TextField
             name="email"
@@ -35,6 +40,9 @@ export default function LoginForm() {
             label="Email address"
             autoComplete="email"
             required
+            defaultValue={keepValue(state.values, "email")}
+            // Keep the label above the field so browser autofill never overlaps it.
+            slotProps={{ inputLabel: { shrink: true } }}
             error={!!state.fieldErrors?.email}
             helperText={state.fieldErrors?.email}
           />
@@ -43,9 +51,15 @@ export default function LoginForm() {
             label="Password"
             autoComplete="current-password"
             required
+            slotProps={{ inputLabel: { shrink: true } }}
             error={!!state.fieldErrors?.password}
             helperText={state.fieldErrors?.password}
           />
+          <Box sx={{ textAlign: "right", mt: -1 }}>
+            <MuiLink component={Link} href="/forgot-password" variant="body2" sx={{ fontWeight: 600 }}>
+              Forgot password?
+            </MuiLink>
+          </Box>
           <SubmitButton size="large" fullWidth>
             Log in
           </SubmitButton>

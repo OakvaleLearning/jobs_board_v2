@@ -1,4 +1,6 @@
 import DashboardShell from "@/components/shell/DashboardShell";
+import EmailVerifyBanner from "@/components/EmailVerifyBanner";
+import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/session";
 import { getBillingProfile } from "@/lib/subscription";
 import { syncEmployerRegion } from "@/lib/region";
@@ -34,15 +36,18 @@ const nav = [
 
 export default async function EmployerLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole("EMPLOYER");
+  const account = await prisma.user.findUnique({ where: { id: user.id }, select: { email: true, emailVerifiedAt: true } });
   const profile = await getBillingProfile(user.id);
   const employer = profile ? await syncEmployerRegion(profile) : null;
   // Remote care oversight only exists for accounts outside Nigeria.
-  const items =
-    employer?.accountType === "DIASPORA_GLOBAL"
-      ? nav
-      : nav.filter((item) => item.href !== "/employer/care-logs");
+  const items = nav
+    .filter((item) => employer?.accountType === "DIASPORA_GLOBAL" || item.href !== "/employer/care-logs")
+    .map((item) =>
+      item.href === "/employer/onboarding" && profile?.kind !== "ORGANIZATION" ? { ...item, label: "My Profile" } : item,
+    );
   return (
     <DashboardShell nav={items} roleLabel="Employer" userName={user.name ?? "Employer"}>
+      {account && !account.emailVerifiedAt && <EmailVerifyBanner email={account.email} />}
       {children}
     </DashboardShell>
   );

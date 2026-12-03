@@ -11,7 +11,7 @@ import PaymentsRoundedIcon from "@mui/icons-material/PaymentsRounded";
 import { requireRole } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { getWorkerProfileByUserId, applicationBlockReason } from "@/lib/worker";
-import { employmentTypeLabels, formatSalaryRange } from "@/lib/constants";
+import { employmentTypeLabels, formatSalaryRange, isServiceState, stateLabel } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import EmptyState from "@/components/EmptyState";
 import LinkButton from "@/components/LinkButton";
@@ -22,7 +22,8 @@ export default async function WorkerJobsPage({ searchParams }: PageProps<"/worke
   const user = await requireRole("WORKER");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
-  const state = typeof sp.state === "string" ? sp.state.trim() : "";
+  const rawState = typeof sp.state === "string" ? sp.state.trim() : "";
+  const state = isServiceState(rawState) ? rawState : "";
   const worker = await getWorkerProfileByUserId(user.id);
   const block = worker ? applicationBlockReason(worker) : "Complete your profile first.";
 
@@ -67,7 +68,7 @@ export default async function WorkerJobsPage({ searchParams }: PageProps<"/worke
             Showing results for
           </Typography>
           {q && <Chip label={`“${q}”`} size="small" />}
-          {state && <Chip label={state} size="small" icon={<PlaceRoundedIcon />} />}
+          {state && <Chip label={stateLabel(state)} size="small" icon={<PlaceRoundedIcon />} />}
           <LinkButton href="/worker/jobs" size="small">
             Clear
           </LinkButton>

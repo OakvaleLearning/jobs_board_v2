@@ -24,14 +24,14 @@ export type ReviewListItem = {
 export default function ReviewList({
   reviews,
   showStatus = false,
-  emptyText = "No reviews yet.",
+  emptyText = "Reviews appear here once a placement has been reviewed.",
 }: {
   reviews: ReviewListItem[];
   showStatus?: boolean;
   emptyText?: string;
 }) {
   if (reviews.length === 0) {
-    return <EmptyState title="No reviews" description={emptyText} />;
+    return <EmptyState title="No reviews yet" description={emptyText} />;
   }
   return (
     <Stack spacing={1.5}>

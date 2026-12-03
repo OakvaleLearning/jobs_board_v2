@@ -74,7 +74,13 @@ export async function subscribeToPlan(tier: string): Promise<CheckoutResponse> {
     };
   }
 
-  const invoice = await prisma.invoice.create({
+  // Reuse an unpaid invoice for the same plan (e.g. after a cancelled checkout)
+  // rather than raising a new one on every click.
+  const open = await findOpenInvoice(employer.id, "PLAN_SUBSCRIPTION", amount, employer.currency, {
+    path: ["tier"],
+    equals: planTier,
+  });
+  const invoice = open ?? await prisma.invoice.create({
     data: {
       number: await nextInvoiceNumber(),
       employerId: employer.id,
@@ -116,7 +122,11 @@ export async function buyInterviewCredits(quantity: number): Promise<CheckoutRes
   const unit = creditPrice(employer.currency);
   const amount = unit * qty;
 
-  const invoice = await prisma.invoice.create({
+  const open = await findOpenInvoice(employer.id, "INTERVIEW_CREDIT", amount, employer.currency, {
+    path: ["quantity"],
+    equals: qty,
+  });
+  const invoice = open ?? await prisma.invoice.create({
     data: {
       number: await nextInvoiceNumber(),
       employerId: employer.id,
@@ -139,6 +149,28 @@ export async function buyInterviewCredits(quantity: number): Promise<CheckoutRes
     description: `Oakvale interview credits ×${qty}`,
     purchase: { kind: "INTERVIEW_CREDIT", quantity: qty, unitAmount: unit },
     returnPath: "/employer/billing",
+  });
+}
+
+/** An unpaid, still-valid invoice for the same purchase, raised in the last day. */
+async function findOpenInvoice(
+  employerId: string,
+  type: Invoice["type"],
+  amount: number,
+  currency: Invoice["currency"],
+  purchase: { path: string[]; equals: string | number },
+) {
+  return prisma.invoice.findFirst({
+    where: {
+      employerId,
+      type,
+      amount,
+      currency,
+      status: "ISSUED",
+      purchase,
+      createdAt: { gte: new Date(Date.now() - 24 * 60 * 60_000) },
+    },
+    orderBy: { createdAt: "desc" },
   });
 }
 
@@ -187,8 +219,14 @@ async function startCheckout(
     revalidatePath("/employer/billing");
     return { done: true };
   } catch (e) {
-    await prisma.invoice.update({ where: { id: invoice.id }, data: { status: "VOID" } });
-    return { error: e instanceof Error ? e.message : "Could not start payment." };
+    // Leave the invoice open so "Pay now" (or choosing the plan again) can retry it.
+    console.error("checkout start failed", invoice.number, e);
+    return {
+      error:
+        "We couldn't open the payment page just now. Please try again in a moment. If it keeps happening, contact Oakvale support and quote " +
+        invoice.number +
+        ".",
+    };
   }
 }
 

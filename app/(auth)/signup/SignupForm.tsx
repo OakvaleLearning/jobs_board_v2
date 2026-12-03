@@ -15,7 +15,7 @@ import MuiLink from "@mui/material/Link";
 import BadgeRoundedIcon from "@mui/icons-material/BadgeRounded";
 import BusinessRoundedIcon from "@mui/icons-material/BusinessRounded";
 import { signupAction } from "../actions";
-import { initialFormState } from "@/lib/forms";
+import { initialFormState, keepValue } from "@/lib/forms";
 import { referralSourceLabels } from "@/lib/constants";
 import { referralSources } from "@/lib/validation/auth";
 import SubmitButton from "@/components/SubmitButton";
@@ -26,6 +26,8 @@ export default function SignupForm({ initialRole }: { initialRole: "WORKER" | "E
   const [state, formAction] = useActionState(signupAction, initialFormState);
   const [role, setRole] = useState<"WORKER" | "EMPLOYER">(initialRole);
   const [referral, setReferral] = useState<string>("");
+  // React resets the form after every submission; echoed values restore what was typed.
+  const v = (key: string) => keepValue(state.values, key);
 
   return (
     <PageTransition>
@@ -58,6 +60,7 @@ export default function SignupForm({ initialRole }: { initialRole: "WORKER" | "E
 
           <TextField
             name="name"
+            defaultValue={v("name")}
             label={role === "EMPLOYER" ? "Your full name" : "Full name"}
             autoComplete="name"
             required
@@ -66,6 +69,7 @@ export default function SignupForm({ initialRole }: { initialRole: "WORKER" | "E
           />
           <TextField
             name="email"
+            defaultValue={v("email")}
             type="email"
             label="Email address"
             autoComplete="email"
@@ -75,6 +79,7 @@ export default function SignupForm({ initialRole }: { initialRole: "WORKER" | "E
           />
           <TextField
             name="phone"
+            defaultValue={v("phone")}
             label="Phone number"
             autoComplete="tel"
             placeholder="+234…"
@@ -112,6 +117,7 @@ export default function SignupForm({ initialRole }: { initialRole: "WORKER" | "E
           <Collapse in={referral === "PERSONAL_REFERRAL"} unmountOnExit>
             <TextField
               name="referrerName"
+              defaultValue={v("referrerName")}
               label="Who referred you?"
               placeholder="Their full name"
               error={!!state.fieldErrors?.referrerName}

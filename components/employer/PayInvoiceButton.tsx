@@ -29,7 +29,7 @@ export default function PayInvoiceButton({ invoiceId, devMode }: { invoiceId: st
       >
         {devMode ? "Simulate payment" : "Pay now"}
       </Button>
-      <Snackbar open={!!error} autoHideDuration={5000} onClose={() => setError(null)}>
+      <Snackbar open={!!error} onClose={(_, reason) => reason !== "clickaway" && setError(null)}>
         <Alert severity="error" onClose={() => setError(null)}>
           {error}
         </Alert>

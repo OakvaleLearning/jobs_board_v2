@@ -13,7 +13,7 @@ import {
   currentFeatures,
   isDiasporaReady,
 } from "@/lib/subscription";
-import { NIGERIAN_STATES, LANGUAGES, employmentTypeLabels } from "@/lib/constants";
+import { SERVICE_STATES, LANGUAGES, employmentTypeLabels } from "@/lib/constants";
 import EmptyState from "@/components/EmptyState";
 import LinkButton from "@/components/LinkButton";
 import WorkerCard from "@/components/employer/WorkerCard";
@@ -159,7 +159,7 @@ export default async function EmployerWorkersPage({ searchParams }: PageProps<"/
             <CardContent sx={{ p: 2.5 }}>
               <WorkerFilters
                 categories={categories}
-                states={NIGERIAN_STATES}
+                states={[...SERVICE_STATES]}
                 languages={LANGUAGES}
                 employmentTypes={EMPLOYMENT_TYPES.map((t) => ({ value: t, label: employmentTypeLabels[t] }))}
                 values={{ category: categoryId, state, language, employmentType }}

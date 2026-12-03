@@ -3162,6 +3162,7 @@ export const UserScalarFieldEnum = {
   role: 'role',
   name: 'name',
   phone: 'phone',
+  emailVerifiedAt: 'emailVerifiedAt',
   referralSource: 'referralSource',
   referrerName: 'referrerName',
   createdAt: 'createdAt',
@@ -3866,20 +3867,6 @@ export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'ReferralSource'
- */
-export type EnumReferralSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferralSource'>
-    
-
-
-/**
- * Reference to a field of type 'ReferralSource[]'
- */
-export type ListEnumReferralSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferralSource[]'>
-    
-
-
-/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -3890,6 +3877,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ReferralSource'
+ */
+export type EnumReferralSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferralSource'>
+    
+
+
+/**
+ * Reference to a field of type 'ReferralSource[]'
+ */
+export type ListEnumReferralSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReferralSource[]'>
     
 
 

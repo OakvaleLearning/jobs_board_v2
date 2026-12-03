@@ -27,13 +27,26 @@ import type {
   ReviewStatus,
 } from "@/generated/prisma/client";
 
-export const NIGERIAN_STATES = [
-  "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue",
-  "Borno", "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu",
-  "FCT - Abuja", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina",
-  "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo",
-  "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara",
-];
+/**
+ * The only states Oakvale places care work in. Caregivers must live in one of
+ * these (and can relocate between them); employers can only post roles here,
+ * wherever the employer themselves is based. "FCT - Abuja" is the stored value;
+ * use stateLabel() for display.
+ */
+export const SERVICE_STATES = [
+  "FCT - Abuja", "Lagos", "Ogun", "Oyo", "Niger", "Kogi", "Nasarawa",
+] as const;
+
+export type ServiceState = (typeof SERVICE_STATES)[number];
+
+export function isServiceState(s: string | null | undefined): s is ServiceState {
+  return !!s && (SERVICE_STATES as readonly string[]).includes(s);
+}
+
+/** Display name for a stored state value. */
+export function stateLabel(s: string): string {
+  return s === "FCT - Abuja" ? "Abuja (FCT)" : s;
+}
 
 export const LANGUAGES = ["English", "Hausa", "Yoruba", "Igbo", "Pidgin"];
 

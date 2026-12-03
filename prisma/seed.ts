@@ -739,7 +739,7 @@ async function main() {
   // learner both signals so the outcome-tuned weights differ from the raw defaults.
   if (corpEmp && familyEmp3) {
     const james = await ensureWorker("worker.james@oakvale.test", "James Okoro", childcare.id, "Lagos", true);
-    const grace = await ensureWorker("worker.grace@oakvale.test", "Grace Abu", caregiver.id, "Kano", false);
+    const grace = await ensureWorker("worker.grace@oakvale.test", "Grace Abu", caregiver.id, "FCT - Abuja", false);
     await ensureEndedPlacement({
       worker: { id: james.id, userId: james.userId },
       employer: { id: corpEmp.id, userId: corpEmp.userId },

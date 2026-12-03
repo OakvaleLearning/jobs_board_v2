@@ -38,7 +38,10 @@ export async function payInvoice(invoiceId: string): Promise<PayResult> {
     await prisma.invoice.update({ where: { id: invoice.id }, data: { paystackRef: reference } });
     return { url: authorizationUrl };
   } catch (e) {
-    return { error: e instanceof Error ? e.message : "Could not start payment." };
+    console.error("invoice payment start failed", invoice.number, e);
+    return {
+      error: `We couldn't open the payment page just now. Please try again in a moment, or contact Oakvale support quoting ${invoice.number}.`,
+    };
   }
 }
 

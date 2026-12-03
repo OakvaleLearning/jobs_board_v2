@@ -173,16 +173,19 @@ export async function uploadWorkerDocument(_prev: FormState, formData: FormData)
     return { ok: false, fieldErrors: { file: err instanceof Error ? err.message : "Upload failed. Try again." } };
   }
 
-  // Replace any previous upload of the same document type.
-  await prisma.workerDocument.deleteMany({ where: { workerId: profile.id, type } });
-  await prisma.workerDocument.create({
-    data: {
-      workerId: profile.id,
-      type,
-      fileUrl: stored.url,
-      fileName: stored.fileName,
-    },
-  });
+  // Replace any previous upload of the same document type. Done atomically so a
+  // dropped connection can't leave the worker with neither the old nor the new file.
+  try {
+    await prisma.$transaction([
+      prisma.workerDocument.deleteMany({ where: { workerId: profile.id, type } }),
+      prisma.workerDocument.create({
+        data: { workerId: profile.id, type, fileUrl: stored.url, fileName: stored.fileName },
+      }),
+    ]);
+  } catch (err) {
+    console.error("worker document save failed", err);
+    return { ok: false, fieldErrors: { file: "We couldn't save your document just now. Please try again." } };
+  }
 
   // A certificate upload (re)enters the admin cross-check queue.
   if (type === "CERTIFICATE") {
@@ -218,6 +221,14 @@ export async function uploadWorkerDocument(_prev: FormState, formData: FormData)
 /** Worker submits their profile for admin approval. */
 export async function submitProfileForReview(): Promise<FormState> {
   const { user, profile } = await requireWorkerProfile();
+
+  const account = await prisma.user.findUnique({ where: { id: user.id }, select: { emailVerifiedAt: true } });
+  if (!account?.emailVerifiedAt) {
+    return {
+      ok: false,
+      message: "Please confirm your email address first. Use “Resend email” at the top of the page if you can't find the link.",
+    };
+  }
 
   const pct = await recomputeWorkerCompletion(profile.id);
   if ((pct ?? 0) < 70) {

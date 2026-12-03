@@ -1,11 +1,12 @@
-import { requireUser } from "@/lib/session";
+import { getSessionUser } from "@/lib/session";
 import { docsForRole, roleDocLabel } from "@/lib/docs/access";
 import DocsIndex from "@/components/docs/DocsIndex";
 import type { DocNavItem } from "@/components/docs/DocsShell";
 
 export default async function DocsHome() {
-  const user = await requireUser();
-  const items: DocNavItem[] = docsForRole(user.role).map((doc) => ({
+  const user = await getSessionUser();
+  const role = user?.role ?? null;
+  const items: DocNavItem[] = docsForRole(role).map((doc) => ({
     slug: doc.slug,
     title: doc.title,
     description: doc.description,
@@ -16,8 +17,8 @@ export default async function DocsHome() {
   return (
     <DocsIndex
       items={items}
-      roleLabel={roleDocLabel(user.role)}
-      welcomeName={user.name?.split(" ")[0] ?? ""}
+      roleLabel={roleDocLabel(role)}
+      welcomeName={user?.name?.split(" ")[0] ?? ""}
     />
   );
 }

@@ -314,6 +314,8 @@ model User {
   role         Role
   name         String
   phone        String?
+  /// Set when the user clicks the link in their verification email.
+  emailVerifiedAt DateTime?
 
   // Referral tracking (dropdown + conditional referrer name)
   referralSource ReferralSource?

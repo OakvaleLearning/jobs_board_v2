@@ -1,4 +1,6 @@
 import DashboardShell from "@/components/shell/DashboardShell";
+import EmailVerifyBanner from "@/components/EmailVerifyBanner";
+import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/session";
 import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
@@ -26,8 +28,10 @@ const nav = [
 
 export default async function WorkerLayout({ children }: { children: React.ReactNode }) {
   const user = await requireRole("WORKER");
+  const account = await prisma.user.findUnique({ where: { id: user.id }, select: { email: true, emailVerifiedAt: true } });
   return (
     <DashboardShell nav={nav} roleLabel="Care Worker" userName={user.name ?? "Worker"}>
+      {account && !account.emailVerifiedAt && <EmailVerifyBanner email={account.email} />}
       {children}
     </DashboardShell>
   );

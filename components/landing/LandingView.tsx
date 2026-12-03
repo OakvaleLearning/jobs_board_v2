@@ -31,7 +31,7 @@ import PersonAddAlt1RoundedIcon from "@mui/icons-material/PersonAddAlt1Rounded";
 import ManageSearchRoundedIcon from "@mui/icons-material/ManageSearchRounded";
 import WorkspacePremiumRoundedIcon from "@mui/icons-material/WorkspacePremiumRounded";
 import SupportAgentRoundedIcon from "@mui/icons-material/SupportAgentRounded";
-import { NIGERIAN_STATES, GUARANTEE_DAYS } from "@/lib/constants";
+import { SERVICE_STATES, GUARANTEE_DAYS, stateLabel } from "@/lib/constants";
 import { MotionBox, MotionItem, StaggerContainer, fadeUp, stagger } from "@/components/motion";
 
 export type LandingData = {
@@ -195,7 +195,7 @@ function Hero({ data }: { data: LandingData }) {
           <MotionItem>
             <Box
               component="form"
-              action="/worker/jobs"
+              action="/jobs"
               method="get"
               role="search"
               sx={{
@@ -230,9 +230,9 @@ function Hero({ data }: { data: LandingData }) {
                   sx={{ color: "text.secondary", "& select": { py: 1 } }}
                 >
                   <option value="">Any location</option>
-                  {NIGERIAN_STATES.map((s) => (
+                  {SERVICE_STATES.map((s) => (
                     <option key={s} value={s}>
-                      {s.replace("FCT - Abuja", "Abuja (FCT)")}
+                      {stateLabel(s)}
                     </option>
                   ))}
                 </NativeSelect>
@@ -267,7 +267,7 @@ function Hero({ data }: { data: LandingData }) {
                   <Box
                     key={c.slug}
                     component={Link}
-                    href={`/worker/jobs?q=${encodeURIComponent(c.name)}`}
+                    href={`/jobs?q=${encodeURIComponent(c.name)}`}
                     sx={{ textDecoration: "underline", textUnderlineOffset: 3, "&:hover": { color: FOREST } }}
                   >
                     {c.name}
@@ -373,7 +373,7 @@ function LatestRoles({ data }: { data: LandingData }) {
         <Typography component="h2" sx={sectionTitleSx}>
           Find your next care role
         </Typography>
-        <Button component={Link} href="/worker/jobs" variant="contained" size="small" sx={{ px: 2.5 }}>
+        <Button component={Link} href="/jobs" variant="contained" size="small" sx={{ px: 2.5 }}>
           View all jobs
         </Button>
       </Stack>
@@ -470,7 +470,7 @@ function LatestRoles({ data }: { data: LandingData }) {
                     <Box sx={{ mt: "auto" }}>
                       <Button
                         component={Link}
-                        href={`/worker/jobs/${job.id}`}
+                        href={`/jobs/${job.id}`}
                         size="small"
                         variant="contained"
                         sx={{ px: 2.5, background: `${FOREST_DEEP} !important`, boxShadow: "none !important" }}
@@ -648,7 +648,7 @@ function Marketplace({ data }: { data: LandingData }) {
                   <Grid key={name} size={6} sx={{ mt: { md: i % 2 === 1 && !tall ? 4 : 0 } }}>
                     <Box
                       component={Link}
-                      href={`/worker/jobs?q=${encodeURIComponent(name)}`}
+                      href={`/jobs?q=${encodeURIComponent(name)}`}
                       sx={{
                         position: "relative",
                         display: "flex",
@@ -713,7 +713,7 @@ function JobsByLocation({ data }: { data: LandingData }) {
             <Box
               key={s.name}
               component={Link}
-              href={`/worker/jobs?state=${encodeURIComponent(s.name)}`}
+              href={`/jobs?state=${encodeURIComponent(s.name)}`}
               sx={{ scrollSnapAlign: "start", "&:hover .tile": { transform: "translateY(-4px)" } }}
             >
               <Box
@@ -743,7 +743,7 @@ function JobsByLocation({ data }: { data: LandingData }) {
                   {s.name.replace("FCT - ", "")}
                 </Typography>
               </Box>
-              <Typography sx={{ mt: 1.5, fontWeight: 600 }}>{s.name.replace("FCT - Abuja", "Abuja (FCT)")}, Nigeria</Typography>
+              <Typography sx={{ mt: 1.5, fontWeight: 600 }}>{stateLabel(s.name)}, Nigeria</Typography>
               <Typography sx={{ fontSize: 13, color: "text.secondary" }}>
                 {s.jobs === 0 ? "New roles soon" : s.jobs === 1 ? "1 open role" : `${s.jobs} open roles`}
               </Typography>

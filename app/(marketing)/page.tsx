@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { employmentTypeLabels } from "@/lib/constants";
+import { employmentTypeLabels, SERVICE_STATES } from "@/lib/constants";
 import LandingView, { type LandingData } from "@/components/landing/LandingView";
 
 // Live counts and listings — never serve a stale build-time snapshot.
@@ -7,8 +7,6 @@ export const dynamic = "force-dynamic";
 
 const openJob = { status: "APPROVED", visibility: "PUBLIC", deletedAt: null } as const;
 
-/** Major hubs always shown in "Jobs by location", even before roles are posted there. */
-const FEATURED_STATES = ["Lagos", "FCT - Abuja", "Rivers", "Oyo", "Kano", "Enugu", "Delta", "Ogun"];
 
 function postedAgo(date: Date): string {
   const days = Math.floor((Date.now() - date.getTime()) / 86_400_000);
@@ -45,7 +43,7 @@ async function loadLandingData(): Promise<LandingData> {
     }),
     prisma.job.groupBy({
       by: ["state"],
-      where: { ...openJob, state: { not: null } },
+      where: { ...openJob, state: { in: [...SERVICE_STATES] } },
       _count: { _all: true },
     }),
     prisma.workerProfile.count({ where: { certStatus: "APPROVED", deletedAt: null } }),
@@ -54,10 +52,10 @@ async function loadLandingData(): Promise<LandingData> {
   ]);
 
   const countByState = new Map(stateGroups.map((g) => [g.state as string, g._count._all]));
-  const busiest = [...countByState.entries()].sort((a, b) => b[1] - a[1]).map(([s]) => s);
-  const states = [...new Set([...busiest, ...FEATURED_STATES])]
-    .slice(0, 8)
-    .map((name) => ({ name, jobs: countByState.get(name) ?? 0 }));
+  // Every service state is always shown, busiest first.
+  const states = SERVICE_STATES.map((name) => ({ name, jobs: countByState.get(name) ?? 0 })).sort(
+    (a, b) => b.jobs - a.jobs,
+  );
 
   return {
     jobs: jobs.map((j) => ({

@@ -112,6 +112,7 @@ export const UserScalarFieldEnum = {
   role: 'role',
   name: 'name',
   phone: 'phone',
+  emailVerifiedAt: 'emailVerifiedAt',
   referralSource: 'referralSource',
   referrerName: 'referrerName',
   createdAt: 'createdAt',

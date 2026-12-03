@@ -16,8 +16,16 @@ function feeFromConfig(config: unknown, key: string, fallback: number): number {
 
 /** Next sequential invoice number, e.g. OAK-INV-0007. */
 export async function nextInvoiceNumber(): Promise<string> {
+  // Continue from the highest number issued so far (counting rows would reuse a
+  // number if one were ever removed).
+  const latest = await prisma.invoice.findMany({
+    select: { number: true },
+    orderBy: { createdAt: "desc" },
+    take: 50,
+  });
+  const highest = latest.reduce((max, i) => Math.max(max, Number(i.number.replace(/\D/g, "")) || 0), 0);
   const count = await prisma.invoice.count();
-  return `OAK-INV-${String(count + 1).padStart(4, "0")}`;
+  return `OAK-INV-${String(Math.max(highest, count) + 1).padStart(4, "0")}`;
 }
 
 /**

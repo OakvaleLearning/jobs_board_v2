@@ -6,9 +6,9 @@ import Divider from "@mui/material/Divider";
 import Link from "@mui/material/Link";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions · Oakvale Learning",
+  title: "Terms & Conditions | Oakvale Jobs",
   description:
-    "The terms and conditions governing use of the Oakvale Learning Educational Platform.",
+    "The terms and conditions governing use of Oakvale Jobs, operated by Oakvale Learning Ltd.",
 };
 
 const LAST_UPDATED = "3 September 2026";
@@ -35,7 +35,7 @@ export default function TermsPage() {
         }}
       >
         <Typography component="p" sx={{ mb: 2 }}>
-          Welcome to the Oakvale Learning Educational Platform! By accessing or using our services, you
+          Welcome to Oakvale Jobs, the care work marketplace operated by Oakvale Learning Ltd. By accessing or using our services, you
           agree to comply with these terms and conditions. Please read them carefully. If you do not agree
           with any part of these terms, you must refrain from using our platform.
         </Typography>

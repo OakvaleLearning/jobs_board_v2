@@ -8,7 +8,8 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import PeopleAltRoundedIcon from "@mui/icons-material/PeopleAltRounded";
 import { requireRole } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
-import { getEmployerProfileByUserId } from "@/lib/employer";
+import { getEmployerProfileByUserId, employerBlockReason } from "@/lib/employer";
+import Alert from "@mui/material/Alert";
 import { jobStatusMeta, employmentTypeLabels, formatSalaryRange } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import StatusBadge from "@/components/StatusBadge";
@@ -19,6 +20,8 @@ import { PageTransition } from "@/components/motion";
 export default async function EmployerJobsPage() {
   const user = await requireRole("EMPLOYER");
   const profile = await getEmployerProfileByUserId(user.id);
+  // Posting unlocks after verification; until then, explain instead of offering a dead end.
+  const block = employerBlockReason(profile);
 
   const jobs = profile
     ? await prisma.job.findMany({
@@ -38,19 +41,33 @@ export default async function EmployerJobsPage() {
           <Typography variant="h4">My jobs</Typography>
           <Typography color="text.secondary">Manage your posts and review applicants.</Typography>
         </Box>
-        <LinkButton href="/employer/jobs/new" variant="contained" startIcon={<AddRoundedIcon />}>
-          Post a job
-        </LinkButton>
+        {!block && (
+          <LinkButton href="/employer/jobs/new" variant="contained" startIcon={<AddRoundedIcon />}>
+            Post a job
+          </LinkButton>
+        )}
       </Box>
+
+      {block && (
+        <Alert severity="info" sx={{ mb: 3 }}>
+          {block} You&apos;ll be able to post jobs once you&apos;re verified.
+        </Alert>
+      )}
 
       {jobs.length === 0 ? (
         <EmptyState
           title="No jobs yet"
-          description="Post your first job to start receiving applications from verified workers."
+          description={
+            block
+              ? "Your jobs will appear here once your account is verified and you post your first role."
+              : "Post your first job to start receiving applications from verified workers."
+          }
           action={
-            <LinkButton href="/employer/jobs/new" variant="contained" startIcon={<AddRoundedIcon />}>
-              Post a job
-            </LinkButton>
+            block ? undefined : (
+              <LinkButton href="/employer/jobs/new" variant="contained" startIcon={<AddRoundedIcon />}>
+                Post a job
+              </LinkButton>
+            )
           }
         />
       ) : (

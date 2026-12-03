@@ -61,12 +61,21 @@ async function processUpload(
   const buffer = Buffer.from(await file.arrayBuffer());
 
   if (IMAGE_TYPES.includes(file.type)) {
-    const outBuffer = await sharp(buffer)
-      .rotate()
-      .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 78 })
-      .toBuffer();
-    return { buffer: outBuffer, ext: "webp", contentType: "image/webp" };
+    try {
+      const outBuffer = await sharp(buffer)
+        .rotate()
+        .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
+        .webp({ quality: 78 })
+        .toBuffer();
+      return { buffer: outBuffer, ext: "webp", contentType: "image/webp" };
+    } catch {
+      throw new Error("We couldn't read that image. It may be damaged. Try a different photo or a PDF.");
+    }
+  }
+
+  // The browser-reported type can't be trusted, so check the file really is a PDF.
+  if (file.type === "application/pdf" && buffer.subarray(0, 5).toString("latin1") !== "%PDF-") {
+    throw new Error("That file isn't a valid PDF. Upload a JPG, PNG, WEBP, or PDF.");
   }
 
   return { buffer, ext: extFromType(file.type), contentType: file.type };
