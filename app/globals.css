@@ -14,6 +14,7 @@ body {
 
 body {
   min-height: 100%;
+  font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -34,9 +35,14 @@ a {
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(31, 122, 31, 0.25);
+  background: rgba(36, 64, 52, 0.25);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(31, 122, 31, 0.4);
+  background: rgba(36, 64, 52, 0.4);
+}
+
+::selection {
+  background: #d2f34c;
+  color: #162620;
 }

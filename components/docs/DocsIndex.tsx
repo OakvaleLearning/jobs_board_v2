@@ -110,7 +110,7 @@ export default function DocsIndex({
                         transition: "border-color .2s, box-shadow .2s",
                         "&:hover": {
                           borderColor: (t) => alpha(t.palette.primary.main, 0.4),
-                          boxShadow: "0 16px 40px rgba(16,40,16,0.1)",
+                          boxShadow: "0 16px 40px rgba(22,38,32,0.1)",
                         },
                       }}
                     >

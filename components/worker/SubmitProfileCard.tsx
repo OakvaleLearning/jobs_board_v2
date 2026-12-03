@@ -31,7 +31,7 @@ export default function SubmitProfileCard({
   };
 
   return (
-    <Card sx={{ background: "linear-gradient(135deg,#F4F9F2,#fff)" }}>
+    <Card sx={{ background: "linear-gradient(135deg,#F2F9D8,#fff)" }}>
       <CardContent sx={{ p: 3 }}>
         <Typography variant="h6" gutterBottom>
           Submit for verification

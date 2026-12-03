@@ -37,7 +37,7 @@ export default function UserMenu({
       >
         <Avatar
           src={image ?? undefined}
-          sx={{ width: 36, height: 36, bgcolor: "primary.main", fontSize: "0.95rem" }}
+          sx={{ width: 36, height: 36, bgcolor: "secondary.main", color: "secondary.contrastText", fontWeight: 600, fontSize: "0.95rem" }}
         >
           {userName.slice(0, 1).toUpperCase()}
         </Avatar>

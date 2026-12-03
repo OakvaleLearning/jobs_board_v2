@@ -15,7 +15,7 @@ export async function sendVerificationEmail(user: { id: string; email: string; n
       "Confirm your email address",
       `<p>Hi ${user.name.split(" ")[0]},</p>
        <p>Thanks for joining Oakvale Jobs. Please confirm this is your email address so we can keep your account secure and reach you about your applications.</p>
-       <p style="margin:24px 0"><a href="${link}" style="background:#1F7A1F;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Confirm my email</a></p>
+       <p style="margin:24px 0"><a href="${link}" style="background:#244034;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Confirm my email</a></p>
        <p>The link works for 7 days. If you didn't create an account, you can ignore this email.</p>`,
     ),
   });

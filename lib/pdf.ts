@@ -1,7 +1,7 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
-const OAKVALE_GREEN = rgb(0.106, 0.369, 0.125); // #1F7A1F
-const GOLD = rgb(0.788, 0.635, 0.153); // #C9A227
+const OAKVALE_GREEN = rgb(0.141, 0.251, 0.204); // #244034
+const GOLD = rgb(0.612, 0.769, 0.09); // #9CC417, lime accent dark enough for print
 const INK = rgb(0.13, 0.13, 0.13);
 
 type Block =

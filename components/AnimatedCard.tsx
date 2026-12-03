@@ -16,7 +16,7 @@ const MotionCard = motion.create(Card) as FC<MotionCardProps>;
 export default function AnimatedCard({ children, sx, ...props }: MotionCardProps) {
   return (
     <MotionCard
-      whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(16,40,16,0.12)" }}
+      whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(22,38,32,0.12)" }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
       sx={{ height: "100%", ...sx }}
       {...props}

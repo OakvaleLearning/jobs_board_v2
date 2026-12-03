@@ -8,6 +8,7 @@ import ShieldRoundedIcon from "@mui/icons-material/ShieldRounded";
 import HandshakeRoundedIcon from "@mui/icons-material/HandshakeRounded";
 import Logo from "@/components/Logo";
 import AuthBrandSlider from "@/components/AuthBrandSlider";
+import { BRAND, SERIF } from "@/lib/brand";
 
 const points = [
   { icon: <VerifiedRoundedIcon />, text: "Every worker is Oakvale-certified and admin-verified." },
@@ -39,7 +40,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             position: "absolute",
             inset: 0,
             background:
-              "radial-gradient(900px 400px at 20% 0%, rgba(201,162,39,0.32), transparent 60%), linear-gradient(160deg, rgba(31, 122, 31,0.9), rgba(15,61,20,0.88))",
+              "linear-gradient(160deg, rgba(36,64,52,0.92), rgba(22,38,32,0.9))",
           }}
         />
 
@@ -58,8 +59,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <Logo dark />
           </Link>
           <Box>
-            <Typography variant="h3" sx={{ mb: 3, maxWidth: 420 }}>
-              Care work you can trust  verified end to end.
+            <Typography variant="h3" sx={{ mb: 3, maxWidth: 420, fontFamily: SERIF, fontWeight: 500 }}>
+              Care work you can trust,{" "}
+              <Box component="span" sx={{ color: BRAND.lime, fontWeight: 700 }}>
+                verified end to end.
+              </Box>
             </Typography>
             <Stack spacing={2.5}>
               {points.map((p) => (
@@ -71,7 +75,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
                       borderRadius: 2.5,
                       display: "grid",
                       placeItems: "center",
-                      bgcolor: "rgba(255,255,255,0.14)",
+                      bgcolor: "rgba(210,243,76,0.16)",
+                      color: BRAND.lime,
                       flexShrink: 0,
                     }}
                   >
@@ -96,6 +101,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           alignItems: "center",
           justifyContent: "center",
           p: { xs: 3, sm: 6 },
+          bgcolor: BRAND.mist,
         }}
       >
         <Container maxWidth="sm" disableGutters>

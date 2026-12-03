@@ -64,7 +64,7 @@ export default function ContractCard({ contractId, type, status, pdfUrl, canSign
         </Stack>
 
         {canSign && status === "AWAITING_SIGNATURE" && (
-          <Box sx={{ mt: 2, p: 2, bgcolor: "rgba(31, 122, 31,0.04)", borderRadius: 2 }}>
+          <Box sx={{ mt: 2, p: 2, bgcolor: "rgba(242,249,216,0.6)", borderRadius: 2 }}>
             <FormControlLabel
               control={<Checkbox checked={consent} onChange={(e) => setConsent(e.target.checked)} />}
               label="I have read and agree to the terms of this agreement."

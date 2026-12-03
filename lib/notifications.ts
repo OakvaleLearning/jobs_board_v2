@@ -22,7 +22,7 @@ export async function notify({ userId, type, title, body, link, email }: NotifyA
     const user = await prisma.user.findUnique({ where: { id: userId } });
     if (user?.email) {
       const linkHtml = link
-        ? `<p style="margin-top:16px"><a href="${appUrl(link)}" style="background:#1F7A1F;color:#fff;padding:10px 18px;border-radius:999px;display:inline-block;font-weight:600">Open in Oakvale Jobs</a></p>`
+        ? `<p style="margin-top:16px"><a href="${appUrl(link)}" style="background:#244034;color:#fff;padding:10px 18px;border-radius:999px;display:inline-block;font-weight:600">Open in Oakvale Jobs</a></p>`
         : "";
       await sendEmail({
         to: user.email,

@@ -25,6 +25,7 @@ import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
 import Logo from "@/components/Logo";
 import NotificationsBell from "@/components/shell/NotificationsBell";
 import type { ReactNode } from "react";
+import { BRAND } from "@/lib/brand";
 
 export type NavItem = {
   label: string;
@@ -53,10 +54,10 @@ export default function DashboardShell({
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%" }}>
       <Box sx={{ px: 3, py: 2.5 }}>
         <Link href="/">
-          <Logo size={22} />
+          <Logo size={22} dark />
         </Link>
       </Box>
-      <Divider />
+      <Divider sx={{ borderColor: "rgba(255,255,255,0.12)" }} />
       <List sx={{ px: 1.5, py: 2, flexGrow: 1 }}>
         {nav.map((item) => {
           const active =
@@ -71,10 +72,10 @@ export default function DashboardShell({
               sx={{
                 borderRadius: 2.5,
                 mb: 0.5,
-                color: active ? "primary.main" : "text.secondary",
-                bgcolor: active ? "rgba(31, 122, 31,0.08)" : "transparent",
-                fontWeight: active ? 700 : 500,
-                "&:hover": { bgcolor: "rgba(31, 122, 31,0.06)" },
+                color: active ? BRAND.ink : "rgba(255,255,255,0.78)",
+                bgcolor: active ? BRAND.lime : "transparent",
+                fontWeight: active ? 600 : 400,
+                "&:hover": { bgcolor: active ? BRAND.lime : "rgba(255,255,255,0.08)", color: active ? BRAND.ink : "#fff" },
               }}
             >
               <ListItemIcon sx={{ minWidth: 40, color: "inherit" }}>{item.icon}</ListItemIcon>
@@ -87,7 +88,7 @@ export default function DashboardShell({
         })}
       </List>
       <Box sx={{ p: 2 }}>
-        <Chip label={roleLabel} size="small" color="primary" variant="outlined" />
+        <Chip label={roleLabel} size="small" sx={{ color: BRAND.lime, borderColor: "rgba(210,243,76,0.5)" }} variant="outlined" />
       </Box>
     </Box>
   );
@@ -103,9 +104,9 @@ export default function DashboardShell({
           flexShrink: 0,
           "& .MuiDrawer-paper": {
             width: DRAWER_WIDTH,
-            borderRight: "1px solid",
-            borderColor: "divider",
-            bgcolor: "background.paper",
+            borderRight: "none",
+            bgcolor: BRAND.forest,
+            color: "#fff",
           },
         }}
         open
@@ -120,7 +121,7 @@ export default function DashboardShell({
         ModalProps={{ keepMounted: true }}
         sx={{
           display: { xs: "block", md: "none" },
-          "& .MuiDrawer-paper": { width: DRAWER_WIDTH },
+          "& .MuiDrawer-paper": { width: DRAWER_WIDTH, bgcolor: BRAND.forest, color: "#fff" },
         }}
       >
         {drawer}
@@ -140,7 +141,7 @@ export default function DashboardShell({
             <Box sx={{ flexGrow: 1 }} />
             <NotificationsBell />
             <IconButton onClick={(e) => setAnchorEl(e.currentTarget)} aria-label="Account menu">
-              <Avatar sx={{ width: 34, height: 34, bgcolor: "primary.main", fontSize: "0.9rem" }}>
+              <Avatar sx={{ width: 34, height: 34, bgcolor: "secondary.main", color: "secondary.contrastText", fontWeight: 600, fontSize: "0.9rem" }}>
                 {userName.slice(0, 1).toUpperCase()}
               </Avatar>
             </IconButton>

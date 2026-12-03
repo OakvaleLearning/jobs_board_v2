@@ -27,7 +27,7 @@ export default function CompletionRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(31, 122, 31,0.12)"
+          stroke="rgba(36,64,52,0.12)"
           strokeWidth={stroke}
         />
         <motion.circle
@@ -46,8 +46,8 @@ export default function CompletionRing({
         />
         <defs>
           <linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2E7D32" />
-            <stop offset="100%" stopColor="#C9A227" />
+            <stop offset="0%" stopColor="#244034" />
+            <stop offset="100%" stopColor="#9CC417" />
           </linearGradient>
         </defs>
       </svg>

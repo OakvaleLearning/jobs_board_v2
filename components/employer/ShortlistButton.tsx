@@ -21,7 +21,6 @@ export default function ShortlistButton({
       disabled={pending}
       startIcon={shortlisted ? <BookmarkRoundedIcon /> : <BookmarkBorderRoundedIcon />}
       onClick={() => startTransition(() => toggleShortlist(workerId))}
-      sx={shortlisted ? { color: "#3A2E00" } : undefined}
     >
       {shortlisted ? "Shortlisted" : "Save to shortlist"}
     </Button>

@@ -46,7 +46,7 @@ export async function requestPasswordReset(_prev: FormState, formData: FormData)
         "Reset your password",
         `<p>Hi ${user.name.split(" ")[0]},</p>
          <p>We received a request to reset your password. Click the button below to choose a new one. The link expires in 1 hour and can only be used once.</p>
-         <p style="margin:24px 0"><a href="${link}" style="background:#1F7A1F;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Choose a new password</a></p>
+         <p style="margin:24px 0"><a href="${link}" style="background:#244034;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700">Choose a new password</a></p>
          <p>If you didn't ask for this, you can ignore this email. Your password won't change.</p>`,
       ),
     });

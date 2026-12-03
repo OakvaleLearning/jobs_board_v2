@@ -35,7 +35,7 @@ export default function Thread({
       </Box>
       <Divider />
 
-      <Box sx={{ flexGrow: 1, overflowY: "auto", p: 2, bgcolor: "rgba(31, 122, 31,0.02)" }}>
+      <Box sx={{ flexGrow: 1, overflowY: "auto", p: 2, bgcolor: "rgba(242,249,216,0.5)" }}>
         {messages.length === 0 ? (
           <EmptyState title="No messages yet" description="Say hello — Oakvale can see this conversation." />
         ) : (

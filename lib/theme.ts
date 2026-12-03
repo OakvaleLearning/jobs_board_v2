@@ -2,52 +2,50 @@
 
 import { createTheme, responsiveFontSizes, alpha } from "@mui/material/styles";
 
-// Oakvale brand: forest green + gold, light theme only (no dark mode).
-const OAKVALE_GREEN = "#1F7A1F";
-const OAKVALE_GREEN_LIGHT = "#2B8C2B";
-const OAKVALE_GOLD = "#C9A227";
+import { BRAND, SERIF, SANS } from "@/lib/brand";
 
+// Oakvale brand: deep green + lime, light theme only (no dark mode).
 const theme = createTheme({
   cssVariables: true,
   palette: {
     mode: "light",
     primary: {
-      main: OAKVALE_GREEN,
-      light: OAKVALE_GREEN_LIGHT,
-      dark: "#145214",
+      main: BRAND.forest,
+      light: "#33584A",
+      dark: BRAND.ink,
       contrastText: "#FFFFFF",
     },
     secondary: {
-      main: OAKVALE_GOLD,
-      light: "#E0C158",
-      dark: "#9C7B12",
-      contrastText: "#3A2E00",
+      main: BRAND.lime,
+      light: "#E1F78A",
+      dark: "#B5D62E",
+      contrastText: BRAND.ink,
     },
     success: { main: "#2E7D32" },
     warning: { main: "#ED6C02" },
     error: { main: "#C62828" },
     info: { main: "#0277BD" },
     background: {
-      default: "#F6F9F5",
+      default: "#F8FBEE",
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#1A2419",
-      secondary: "#586055",
+      primary: BRAND.ink,
+      secondary: BRAND.grey,
     },
-    divider: alpha("#1F7A1F", 0.12),
+    divider: alpha(BRAND.forest, 0.12),
   },
   shape: { borderRadius: 14 },
   typography: {
-    fontFamily: "var(--font-geist-sans), system-ui, -apple-system, sans-serif",
-    h1: { fontWeight: 800, letterSpacing: "-0.02em", fontSize: "3.5rem", lineHeight: 1.1 },
-    h2: { fontWeight: 800, letterSpacing: "-0.02em", fontSize: "2.75rem", lineHeight: 1.15 },
-    h3: { fontWeight: 700, letterSpacing: "-0.01em", fontSize: "2.25rem", lineHeight: 1.2 },
-    h4: { fontWeight: 700, letterSpacing: "-0.01em", fontSize: "1.75rem", lineHeight: 1.25 },
-    h5: { fontWeight: 700, fontSize: "1.4rem", lineHeight: 1.3 },
-    h6: { fontWeight: 700, fontSize: "1.15rem", lineHeight: 1.35 },
-    button: { fontWeight: 600, textTransform: "none" },
-    subtitle1: { fontWeight: 600 },
+    fontFamily: SANS,
+    h1: { fontFamily: SERIF, fontWeight: 500, fontSize: "3.5rem", lineHeight: 1.1 },
+    h2: { fontFamily: SERIF, fontWeight: 500, fontSize: "2.75rem", lineHeight: 1.15 },
+    h3: { fontFamily: SERIF, fontWeight: 500, fontSize: "2.25rem", lineHeight: 1.2 },
+    h4: { fontFamily: SERIF, fontWeight: 600, fontSize: "1.85rem", lineHeight: 1.25 },
+    h5: { fontFamily: SERIF, fontWeight: 600, fontSize: "1.5rem", lineHeight: 1.3 },
+    h6: { fontFamily: SERIF, fontWeight: 600, fontSize: "1.25rem", lineHeight: 1.35 },
+    button: { fontWeight: 500, textTransform: "none", letterSpacing: 0 },
+    subtitle1: { fontWeight: 500 },
   },
   components: {
     MuiButton: {
@@ -57,23 +55,37 @@ const theme = createTheme({
           borderRadius: 999,
           paddingInline: 20,
           paddingBlock: 8,
-          "&.MuiButton-containedPrimary": {
-            background: `linear-gradient(135deg, ${OAKVALE_GREEN_LIGHT}, ${OAKVALE_GREEN})`,
-            boxShadow: `0 8px 20px ${alpha(OAKVALE_GREEN, 0.28)}`,
-            "&:hover": {
-              boxShadow: `0 10px 26px ${alpha(OAKVALE_GREEN, 0.36)}`,
-            },
+          "&.MuiButton-containedPrimary:hover": { backgroundColor: BRAND.ink },
+          "&.MuiButton-containedSecondary:hover": { backgroundColor: "#C4E83A" },
+          // Lime text is unreadable on light backgrounds, so outlined/text
+          // secondary buttons keep dark text and use lime only as the accent.
+          "&.MuiButton-outlinedSecondary": {
+            color: BRAND.ink,
+            borderColor: "#B5D62E",
+            "&:hover": { borderColor: BRAND.forest, backgroundColor: alpha(BRAND.lime, 0.25) },
+          },
+          "&.MuiButton-textSecondary": {
+            color: BRAND.forest,
+            "&:hover": { backgroundColor: alpha(BRAND.lime, 0.25) },
           },
         },
         sizeLarge: { paddingInline: 28, paddingBlock: 12, fontSize: "1rem" },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        colorSecondary: {
+          color: BRAND.forest,
+          "&:hover": { backgroundColor: alpha(BRAND.lime, 0.35) },
+        },
       },
     },
     MuiCard: {
       defaultProps: { elevation: 0 },
       styleOverrides: {
         root: {
-          border: `1px solid ${alpha("#1F7A1F", 0.1)}`,
-          boxShadow: "0 1px 2px rgba(16,40,16,0.04), 0 8px 24px rgba(16,40,16,0.05)",
+          border: `1px solid ${alpha(BRAND.forest, 0.1)}`,
+          boxShadow: "0 1px 2px rgba(22,38,32,0.04), 0 8px 24px rgba(22,38,32,0.05)",
         },
       },
     },
@@ -84,7 +96,11 @@ const theme = createTheme({
     },
     MuiChip: {
       styleOverrides: {
-        root: { fontWeight: 600, borderRadius: 8 },
+        root: {
+          fontWeight: 500,
+          borderRadius: 999,
+          "&.MuiChip-outlinedSecondary": { color: BRAND.ink, borderColor: "#B5D62E" },
+        },
       },
     },
     MuiTextField: {
@@ -92,7 +108,12 @@ const theme = createTheme({
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        root: { borderRadius: 12 },
+        root: { borderRadius: 12, backgroundColor: "#FFFFFF" },
+      },
+    },
+    MuiLinearProgress: {
+      styleOverrides: {
+        root: { borderRadius: 999 },
       },
     },
     MuiAppBar: {
@@ -100,8 +121,8 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           backdropFilter: "saturate(180%) blur(10px)",
-          backgroundColor: alpha("#FFFFFF", 0.8),
-          borderBottom: `1px solid ${alpha("#1F7A1F", 0.1)}`,
+          backgroundColor: alpha("#FFFFFF", 0.85),
+          borderBottom: `1px solid ${alpha(BRAND.forest, 0.1)}`,
         },
       },
     },

@@ -13,6 +13,7 @@ import LinkButton from "@/components/LinkButton";
 import UserMenu from "@/components/shell/UserMenu";
 import { getSessionUser, roleHome } from "@/lib/session";
 import type { Role } from "@/generated/prisma/client";
+import { BRAND } from "@/lib/brand";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -57,11 +58,14 @@ export default async function MarketingLayout({
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
-      <AppBar position="sticky">
+      <AppBar
+        position="sticky"
+        sx={{ bgcolor: `${BRAND.forest} !important`, color: "#fff", borderBottom: "none", backdropFilter: "none" }}
+      >
         <Container maxWidth="lg">
           <Toolbar disableGutters sx={{ gap: { xs: 1, sm: 2 }, minHeight: { md: 72 } }}>
             <Link href="/" aria-label="Oakvale Jobs home">
-              <Logo />
+              <Logo dark />
             </Link>
             <Box sx={{ flexGrow: 1, display: "flex", justifyContent: "center" }}>
               <Stack component="nav" direction="row" spacing={4} sx={{ display: { xs: "none", md: "flex" } }}>
@@ -71,9 +75,10 @@ export default async function MarketingLayout({
                       component="span"
                       sx={{
                         fontSize: 14,
-                        fontWeight: 500,
+                        fontWeight: 400,
+                        opacity: 0.9,
                         transition: "color .2s",
-                        "&:hover": { color: "primary.main" },
+                        "&:hover": { color: BRAND.lime, opacity: 1 },
                       }}
                     >
                       {l.label}
@@ -98,20 +103,16 @@ export default async function MarketingLayout({
                     color="inherit"
                     size="small"
                     startIcon={<PersonOutlineRoundedIcon sx={{ display: { xs: "none", sm: "block" } }} />}
-                    sx={{ px: { xs: 1.5, sm: 2 }, whiteSpace: "nowrap", borderColor: "divider" }}
+                    sx={{ px: { xs: 1.5, sm: 2 }, whiteSpace: "nowrap", borderColor: "rgba(255,255,255,0.3)" }}
                   >
                     Log in
                   </LinkButton>
                   <LinkButton
                     href="/signup?role=employer"
                     variant="contained"
+                    color="secondary"
                     size="small"
-                    sx={{
-                      px: { xs: 1.75, sm: 2.25 },
-                      whiteSpace: "nowrap",
-                      background: "#0E2B12 !important",
-                      boxShadow: "none !important",
-                    }}
+                    sx={{ px: { xs: 1.75, sm: 2.25 }, whiteSpace: "nowrap", fontWeight: 600 }}
                   >
                     Post a job
                   </LinkButton>
@@ -122,7 +123,7 @@ export default async function MarketingLayout({
         </Container>
       </AppBar>
 
-      <Box component="main" sx={{ flexGrow: 1, pb: 8, bgcolor: "#fff" }}>
+      <Box component="main" sx={{ flexGrow: 1, pb: 8, bgcolor: BRAND.mist }}>
         {children}
       </Box>
 
@@ -132,7 +133,7 @@ export default async function MarketingLayout({
           color: "#fff",
           pt: { xs: 18, md: 20 },
           pb: 4,
-          background: "radial-gradient(800px 400px at 15% 0%, rgba(31,122,31,0.35), transparent 70%), #0E2B12",
+          background: BRAND.ink,
         }}
       >
         <Container maxWidth="lg">
@@ -146,7 +147,7 @@ export default async function MarketingLayout({
             </Grid>
             {footerColumns.map((col) => (
               <Grid key={col.title} size={{ xs: 6, md: 2 }}>
-                <Typography sx={{ fontWeight: 600, mb: 2 }}>{col.title}</Typography>
+                <Typography sx={{ fontWeight: 500, mb: 2, color: BRAND.lime }}>{col.title}</Typography>
                 <Stack spacing={1.25}>
                   {col.links.map((l) => (
                     <Link key={l.href} href={l.href}>
@@ -162,11 +163,11 @@ export default async function MarketingLayout({
               </Grid>
             ))}
             <Grid size={{ xs: 12, md: 4 }}>
-              <Typography sx={{ fontWeight: 600, mb: 2 }}>Ready to get started?</Typography>
+              <Typography sx={{ fontWeight: 500, mb: 2, color: BRAND.lime }}>Ready to get started?</Typography>
               <Typography sx={{ fontSize: 14, opacity: 0.7, mb: 2.5 }}>
                 Create a free account in minutes as a care worker or an employer.
               </Typography>
-              <LinkButton href="/signup" variant="contained" size="small" sx={{ px: 2.5 }}>
+              <LinkButton href="/signup" variant="contained" color="secondary" size="small" sx={{ px: 2.5, fontWeight: 600 }}>
                 Create an account
               </LinkButton>
             </Grid>

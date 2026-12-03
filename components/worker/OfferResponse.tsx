@@ -37,7 +37,7 @@ export default function OfferResponse({
   const [pending, startTransition] = useTransition();
 
   return (
-    <Box sx={{ p: 2, border: "1px solid", borderColor: "secondary.main", borderRadius: 2, bgcolor: "rgba(201,162,39,0.06)" }}>
+    <Box sx={{ p: 2, border: "1px solid", borderColor: "secondary.dark", borderRadius: 2, bgcolor: "rgba(242,249,216,0.7)" }}>
       <Typography variant="subtitle1" gutterBottom>
         Job offer: {roleTitle}
       </Typography>
